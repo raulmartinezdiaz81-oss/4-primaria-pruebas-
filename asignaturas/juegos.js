@@ -561,17 +561,17 @@
     }
   ));
 
-  // 11. CIUDAD EURO TYCOON 4º: Gran Ciudad con Mapa Desplegable, Personas & Animales
+  // 11. CIUDAD EURO TYCOON 4º PRO: Gran Metrópolis con Vestuario Comprable, Avatar Paseante y Ciudad Viva
   window.JUEGOS_EDUCATIVOS.push({
     id: 'ciudad_euro_tycoon',
     icon: '🏙️',
-    name: 'Ciudad Euro · Gran Metrópolis 4º',
-    desc: 'Abre el Mapa de Ciudad Euro con calles y construcción, compra personas y mascotas que pasean y supera retos de mates, relojes, áreas y compras.',
-    badge: '€ · Ciudad Viva',
+    name: 'Ciudad Euro · Gran Metrópolis 4º PRO',
+    desc: 'Personaliza y compra gorros, peinados, ropa y accesorios, ve a tu avatar paseando por las calles junto a personas y mascotas, y supera retos de mates, relojes, áreas y compras con selección inmediata al primer toque.',
+    badge: '€ · PRO Viva',
     subj: 'mates',
     bg: 'bg-mates',
     mount: function (container, api) {
-      const SAVE_KEY = 'ciudad_euro_tycoon_4p_v3';
+      const SAVE_KEY = 'ciudad_euro_tycoon_4p_pro_v5';
       const AVATAR_STYLES = [
         { id: 'cap_blue', face: '😄', hat: '🧢', hatBg: '#2563eb', badge: 'Alcalde_4º' },
         { id: 'crown_gold', face: '😎', hat: '👑', hatBg: '#d97706', badge: 'Magnate_4º' },
@@ -579,7 +579,46 @@
         { id: 'star_purple', face: '🧠', hat: '🎓', hatBg: '#7c3aed', badge: 'Genio_4º' }
       ];
 
-      // 13 parcelas repartidas por los barrios y avenidas de Ciudad Euro
+      const SKIN_PALETTES = [
+        { id: 'classic', label: 'Clásico', bg: '#fde68a', border: '#d97706' },
+        { id: 'sky', label: 'Cielo', bg: '#bae6fd', border: '#0284c7' },
+        { id: 'mint', label: 'Esmeralda', bg: '#bbf7d0', border: '#16a34a' },
+        { id: 'lilac', label: 'Lila', bg: '#e9d5ff', border: '#9333ea' },
+        { id: 'coral', label: 'Coral', bg: '#fecaca', border: '#e11d48' },
+        { id: 'gold', label: 'Oro Real', bg: '#fef08a', border: '#ca8a04' }
+      ];
+
+      const OUTFIT_PRESETS = [
+        { id: 'tee', label: 'Camiseta', icon: '👕', aura: '#38bdf8' },
+        { id: 'coat', label: 'Abrigo', icon: '🧥', aura: '#14b8a6' },
+        { id: 'sport', label: 'Deportivo', icon: '🎽', aura: '#f97316' },
+        { id: 'gala', label: 'Gala', icon: '👔', aura: '#a855f7' }
+      ];
+
+      const WARDROBE_DEF = [
+        { id: 'hat_party', slot: 'hat', icon: '🥳', name: 'Gorro de Fiesta', desc: 'Celebra cada acierto en la plaza.', cost: 16 },
+        { id: 'hat_top', slot: 'hat', icon: '🎩', name: 'Sombrero de Copa', desc: 'Elegancia clásica por el bulevar.', cost: 24 },
+        { id: 'hat_cowboy', slot: 'hat', icon: '🤠', name: 'Sombrero Vaquero', desc: 'Aventura pura en las avenidas.', cost: 32 },
+        { id: 'hat_chef', slot: 'hat', icon: '👨‍🍳', name: 'Gorro de Chef', desc: 'Listo para las tiendas y hornos.', cost: 40 },
+        { id: 'hat_pilot', slot: 'hat', icon: '🪖', name: 'Casco de Expedición', desc: 'Explorador urbano de 4º.', cost: 52 },
+
+        { id: 'hair_curly', slot: 'hair', icon: '🦱', name: 'Rizos con Estilo', desc: 'Volumen rizado sobre la cabeza.', cost: 15 },
+        { id: 'hair_blond', slot: 'hair', icon: '👱', name: 'Melena Rubia', desc: 'Peinado luminoso para pasear.', cost: 22 },
+        { id: 'hair_red', slot: 'hair', icon: '🧑‍🦰', name: 'Pelo Pelirrojo', desc: 'Toque pelirrojo muy llamativo.', cost: 30 },
+        { id: 'hair_snow', slot: 'hair', icon: '🦳', name: 'Pelo Plateado', desc: 'Look sabio y veterano.', cost: 38 },
+        { id: 'hair_bun', slot: 'hair', icon: '💁', name: 'Moño / Flequillo Pro', desc: 'Peinado ágil para recorrer calles.', cost: 46 },
+
+        { id: 'cloth_hoodie', slot: 'cloth', icon: '🧥', name: 'Cazadora Urbana', desc: 'Abrigo cómodo para toda la ciudad.', cost: 18 },
+        { id: 'cloth_jersey', slot: 'cloth', icon: '🎽', name: 'Equipación Deportiva', desc: 'Ideal para correr hacia el estadio.', cost: 26 },
+        { id: 'cloth_tie', slot: 'cloth', icon: '👔', name: 'Traje de Alcaldía', desc: 'Etiqueta oficial en Ciudad Euro.', cost: 36 },
+        { id: 'cloth_lab', slot: 'cloth', icon: '🥼', name: 'Bata Científica', desc: 'Lista para el Eco-Lab y Mates.', cost: 45 },
+        { id: 'cloth_vest', slot: 'cloth', icon: '🦺', name: 'Chaleco de Obras', desc: 'Supervisa nuevas construcciones.', cost: 56 },
+
+        { id: 'acc_glasses', slot: 'acc', icon: '🕶️', name: 'Gafas de Sol', desc: 'Estilo fresco bajo el sol del Euro.', cost: 20 },
+        { id: 'acc_medal', slot: 'acc', icon: '🏅', name: 'Medalla de Honor', desc: 'Distinción por logros en 4º.', cost: 34 },
+        { id: 'acc_backpack', slot: 'acc', icon: '🎒', name: 'Mochila de Retos', desc: 'Siempre cargada de cuadernos y euros.', cost: 48 }
+      ];
+
       const PLOTS_DEF = [
         { id: 'mates', name: 'Banco de Mates', short: 'BANCO MATES', subj: 'mates', icon: '🧮', baseCost: 12, growth: 1.48, perHit: 2.5, x: 13, y: 17 },
         { id: 'supermercado', name: 'Supermercado Euro', short: 'SUPERMERCADO', subj: 'mates', icon: '🛒', baseCost: 16, growth: 1.48, perHit: 3.0, x: 37, y: 15 },
@@ -596,7 +635,6 @@
         { id: 'torre_euro', name: 'Torre del Euro', short: 'TORRE EURO', subj: 'religion', icon: '🏛️', baseCost: 175, growth: 1.65, perHit: 12.0, x: 50, y: 76 }
       ];
 
-      // Personas y animales que compran y pasean por las calles de Ciudad Euro
       const CITIZENS_DEF = [
         { id: 'vecino_bici', kind: 'person', emoji: '🚴', name: 'Ciclista de la Calle Mayor', desc: 'Recorre las avenidas y suma +1,00 € por acierto.', baseCost: 14, mult: 1.45, bonusHit: 1.0 },
         { id: 'profesora_4', kind: 'person', emoji: '👩‍🏫', name: 'Profesora de 4º', desc: 'Pasea por el barrio escolar y suma +1,50 € por acierto.', baseCost: 24, mult: 1.5, bonusHit: 1.5 },
@@ -621,9 +659,11 @@
         CITIZENS_DEF.forEach(function (c) { citizens[c.id] = 0; });
         const upg = {};
         UPGRADES_DEF.forEach(function (u) { upg[u.id] = 0; });
+        const ownedWardrobe = {};
+        WARDROBE_DEF.forEach(function (w) { ownedWardrobe[w.id] = false; });
         return {
-          euros: 20.0,
-          totalEarned: 20.0,
+          euros: 25.0,
+          totalEarned: 25.0,
           totalSpent: 0.0,
           streak: 0,
           bestStreak: 0,
@@ -631,12 +671,17 @@
           uniqueCount: 0,
           avatarIdx: 0,
           mayorName: 'Alcalde_4º',
+          skinIdx: 0,
+          outfitIdx: 0,
+          showMayorWalker: true,
+          ownedWardrobe: ownedWardrobe,
+          equippedWardrobe: { hat: null, hair: null, cloth: null, acc: null },
           soundOn: true,
           mapExpanded: true,
           levels: levels,
           citizens: citizens,
           upgrades: upg,
-          history: ['Inicio en Ciudad Euro con 20,00 €']
+          history: ['Inicio en Ciudad Euro PRO con 25,00 €']
         };
       }
 
@@ -650,16 +695,38 @@
           tycoon.levels = Object.assign({}, def.levels, parsed.levels || {});
           tycoon.citizens = Object.assign({}, def.citizens, parsed.citizens || {});
           tycoon.upgrades = Object.assign({}, def.upgrades, parsed.upgrades || {});
+          tycoon.ownedWardrobe = Object.assign({}, def.ownedWardrobe, parsed.ownedWardrobe || {});
+          tycoon.equippedWardrobe = Object.assign({}, def.equippedWardrobe, parsed.equippedWardrobe || {});
+          if (typeof tycoon.skinIdx !== 'number') tycoon.skinIdx = 0;
+          if (typeof tycoon.outfitIdx !== 'number') tycoon.outfitIdx = 0;
+          if (typeof tycoon.showMayorWalker !== 'boolean') tycoon.showMayorWalker = true;
           tycoon.history = Array.isArray(parsed.history) ? parsed.history.slice(0, 8) : def.history;
         }
       } catch (e) {}
 
       const seenSignatures = new Set();
       let activeTab = 'city';
+      let shopSection = 'wardrobe';
       let currentChallenge = null;
       let modalType = null;
       let walkerEntities = [];
       let animFrameId = null;
+      let lastMapClickMsg = '';
+
+      // Helper para enlazar selección al primer toque/clic sin esperar doble tap ni perder eventos en móviles/escritorio
+      function bindInstantTap(el, handler) {
+        if (!el) return;
+        let lastFireTs = 0;
+        const trigger = function (ev) {
+          const now = Date.now();
+          if (now - lastFireTs < 180) return;
+          lastFireTs = now;
+          if (ev && ev.cancelable) ev.preventDefault();
+          handler(ev);
+        };
+        el.addEventListener('pointerup', trigger, { passive: false });
+        el.addEventListener('click', trigger, { passive: false });
+      }
 
       function fmtEur(val) {
         return Number(val || 0).toFixed(2).replace('.', ',') + ' €';
@@ -705,6 +772,46 @@
         } catch (e) {}
       }
 
+      function getEquippedSummary() {
+        const baseAv = AVATAR_STYLES[tycoon.avatarIdx % AVATAR_STYLES.length];
+        const skin = SKIN_PALETTES[(tycoon.skinIdx || 0) % SKIN_PALETTES.length];
+        const outfit = OUTFIT_PRESETS[(tycoon.outfitIdx || 0) % OUTFIT_PRESETS.length];
+
+        const hatItem = tycoon.equippedWardrobe.hat
+          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.hat; })
+          : null;
+        const hairItem = tycoon.equippedWardrobe.hair
+          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.hair; })
+          : null;
+        const clothItem = tycoon.equippedWardrobe.cloth
+          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.cloth; })
+          : null;
+        const accItem = tycoon.equippedWardrobe.acc
+          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.acc; })
+          : null;
+
+        return {
+          baseAv: baseAv,
+          skin: skin,
+          outfit: outfit,
+          hatIcon: hatItem ? hatItem.icon : baseAv.hat,
+          hatName: hatItem ? hatItem.name : 'Gorra Base',
+          hairIcon: hairItem ? hairItem.icon : '',
+          hairName: hairItem ? hairItem.name : 'Sin peinado extra',
+          clothIcon: clothItem ? clothItem.icon : outfit.icon,
+          clothName: clothItem ? clothItem.name : outfit.label,
+          accIcon: accItem ? accItem.icon : '',
+          accName: accItem ? accItem.name : 'Sin complemento',
+          walkerEmoji: hatItem ? hatItem.icon : (hairItem ? hairItem.icon : (clothItem ? clothItem.icon : baseAv.face))
+        };
+      }
+
+      function getOwnedWardrobeCount() {
+        return Object.keys(tycoon.ownedWardrobe || {}).filter(function (k) {
+          return !!tycoon.ownedWardrobe[k];
+        }).length;
+      }
+
       function getPlotCost(plot) {
         const lv = tycoon.levels[plot.id] || 0;
         return Math.round(plot.baseCost * Math.pow(plot.growth, lv) * 100) / 100;
@@ -741,14 +848,14 @@
       }
 
       function getCityAdvanceInfo() {
-        const score = getTotalBuildingLevels() * 3 + getPeopleCount() * 2 + getAnimalsCount() * 2;
+        const score = getTotalBuildingLevels() * 3 + getPeopleCount() * 2 + getAnimalsCount() * 2 + getOwnedWardrobeCount() * 2;
         const stages = [
-          { min: 0, max: 5, label: 'Aldea en Obras', icon: '🚧', nextTarget: 6 },
-          { min: 6, max: 14, label: 'Pueblo del Euro', icon: '🏘️', nextTarget: 15 },
-          { min: 15, max: 28, label: 'Villa Comercial', icon: '🏙️', nextTarget: 29 },
-          { min: 29, max: 46, label: 'Ciudad Próspera', icon: '🌆', nextTarget: 47 },
-          { min: 47, max: 70, label: 'Gran Metrópolis Euro', icon: '🌃', nextTarget: 71 },
-          { min: 71, max: 9999, label: 'Capital Legendaria 4º', icon: '👑', nextTarget: 100 }
+          { min: 0, max: 6, label: 'Aldea en Obras', icon: '🚧', nextTarget: 7 },
+          { min: 7, max: 16, label: 'Pueblo del Euro', icon: '🏘️', nextTarget: 17 },
+          { min: 17, max: 32, label: 'Villa Comercial', icon: '🏙️', nextTarget: 33 },
+          { min: 33, max: 52, label: 'Ciudad Próspera', icon: '🌆', nextTarget: 53 },
+          { min: 53, max: 78, label: 'Gran Metrópolis Euro', icon: '🌃', nextTarget: 79 },
+          { min: 79, max: 9999, label: 'Capital Legendaria 4º PRO', icon: '👑', nextTarget: 120 }
         ];
         const st = stages.find(function (s) { return score >= s.min && score <= s.max; }) || stages[0];
         const span = Math.max(1, st.nextTarget - st.min);
@@ -772,6 +879,8 @@
           const cnt = tycoon.citizens[c.id] || 0;
           if (cnt > 0) base += c.bonusHit * cnt;
         });
+        base += getOwnedWardrobeCount() * 0.25;
+
         const cajaLv = tycoon.upgrades.caja_rapida || 0;
         const rachaLv = tycoon.upgrades.racha_turbo || 0;
         const shopLv = tycoon.upgrades.recompensa_euro || 0;
@@ -835,7 +944,7 @@
               { name: 'flauta dulce', price: 7.3 },
               { name: 'estuche completo', price: 6.45 },
               { name: 'correa para mascota', price: 8.2 },
-              { name: 'golosinas para perro', price: 4.35 }
+              { name: 'sombrero de moda', price: 11.4 }
             ];
             const item = items[api.randInt(0, items.length - 1)];
             const paid = item.price <= 10 ? api.pick([10, 20]) : api.pick([20, 50]);
@@ -949,7 +1058,6 @@
                   exp: 'El perímetro de un cuadrado es 4 × ' + side + ' cm = ' + perim + ' cm.'
                 };
               } else if (kind === 5) {
-                // Lectura de relojes analógicos / digitales y duraciones
                 const clocks = [
                   { h: 3, m: 15, txt: 'Las tres y cuarto (3:15)' },
                   { h: 6, m: 30, txt: 'Las seis y media (6:30)' },
@@ -975,7 +1083,6 @@
                   exp: String(cl.h).padStart(2, '0') + ':' + String(cl.m).padStart(2, '0') + ' corresponde a "' + cl.txt + '".'
                 };
               } else {
-                // Área de rectángulo o cuadrado en cuadrícula
                 const w = api.randInt(4, 12);
                 const h = api.randInt(3, 10);
                 const area = w * h;
@@ -1057,7 +1164,6 @@
         return { stage: 'NV. ' + lv, art: '🏙️', color: '#facc15', badgeBg: 'rgba(113,63,18,0.94)' };
       }
 
-      // Crea entidades paseantes (personas y animales) según las compras realizadas
       function rebuildWalkers() {
         const list = [];
         const waypoints = [
@@ -1066,6 +1172,25 @@
           { x: 28, y: 50 }, { x: 73, y: 50 }
         ];
         let idxCounter = 0;
+
+        if (tycoon.showMayorWalker) {
+          const eq = getEquippedSummary();
+          list.push({
+            id: 'mayor_avatar_0',
+            emoji: eq.walkerEmoji,
+            kind: 'mayor',
+            label: tycoon.mayorName,
+            x: 50,
+            y: 34,
+            tx: 88,
+            ty: 34,
+            speed: 0.16,
+            wpIndex: 4,
+            waypoints: waypoints
+          });
+          idxCounter++;
+        }
+
         CITIZENS_DEF.forEach(function (cit) {
           const cnt = Math.min(4, tycoon.citizens[cit.id] || 0);
           for (let i = 0; i < cnt; i++) {
@@ -1075,6 +1200,7 @@
               id: cit.id + '_' + i,
               emoji: cit.emoji,
               kind: cit.kind,
+              label: cit.name,
               x: wpStart.x,
               y: wpStart.y,
               tx: wpTarget.x,
@@ -1130,16 +1256,18 @@
 
       container.innerHTML = [
         '<style>',
+          '.tyc4-shell,.tyc4-shell button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}',
           '.tyc4-shell{background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border:2px solid #334155;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;}',
-          '.tyc4-mayor{background:rgba(15,23,42,0.82);border:1.5px solid #475569;border-radius:16px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}',
+          '.tyc4-mayor{background:rgba(15,23,42,0.85);border:1.5px solid #475569;border-radius:16px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}',
           '.tyc4-mayor-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1;}',
-          '.tyc4-avatar-box{position:relative;width:54px;height:54px;border-radius:14px;background:#fef08a;border:2.5px solid #0f172a;display:flex;align-items:center;justify-content:center;font-size:1.75rem;flex-shrink:0;box-shadow:0 3px 0 #0f172a;}',
-          '.tyc4-hat-pill{position:absolute;top:-8px;right:-6px;font-size:0.95rem;border-radius:99px;padding:1px 4px;border:1.5px solid #0f172a;}',
+          '.tyc4-avatar-box{position:relative;width:58px;height:62px;border-radius:14px;background:#fef08a;border:2.5px solid #0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 0 #0f172a;}',
+          '.tyc4-hat-pill{position:absolute;top:-9px;right:-7px;font-size:0.95rem;border-radius:99px;padding:1px 4px;border:1.5px solid #0f172a;}',
+          '.tyc4-acc-pill{position:absolute;bottom:-7px;right:-6px;font-size:0.8rem;background:#0f172a;color:#fff;border-radius:99px;padding:1px 4px;border:1.5px solid #fde047;}',
           '.tyc4-advance-box{background:rgba(15,23,42,0.88);border:1.5px solid #38bdf8;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;}',
           '.tyc4-progress-track{width:100%;height:12px;border-radius:99px;background:#090d16;border:1px solid #334155;overflow:hidden;}',
           '.tyc4-progress-fill{height:100%;background:linear-gradient(90deg,#22c55e 0%,#38bdf8 60%,#facc15 100%);border-radius:99px;transition:width 0.35s ease;}',
           '.tyc4-hud-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}',
-          '.tyc4-hud-card{border-radius:14px;padding:9px 8px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;transition:transform 0.12s ease;}',
+          '.tyc4-hud-card{border-radius:14px;padding:9px 8px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;transition:transform 0.1s ease;}',
           '.tyc4-hud-card:active{transform:scale(0.98);}',
           '.tyc4-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#090d16;padding:6px;border-radius:14px;border:1px solid #334155;}',
           '.tyc4-tab{border:none;border-radius:10px;padding:8px 6px;font-weight:900;font-size:0.78rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#1e293b;color:#cbd5e1;}',
@@ -1151,10 +1279,14 @@
           '.tyc4-road-v1{position:absolute;top:0;bottom:0;left:26%;width:16px;background:#334155;border-left:2px solid #94a3b8;border-right:2px solid #94a3b8;}',
           '.tyc4-road-v2{position:absolute;top:0;bottom:0;left:74%;width:16px;background:#334155;border-left:2px solid #94a3b8;border-right:2px solid #94a3b8;}',
           '.tyc4-roundabout{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:99px;background:#475569;border:3px dashed #fde047;display:flex;align-items:center;justify-content:center;font-size:0.85rem;z-index:2;}',
-          '.tyc4-plot-pin{position:absolute;transform:translate(-50%,-50%);z-index:4;border:2px solid #fde047;border-radius:11px;padding:3px 5px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:60px;max-width:86px;box-shadow:0 4px 10px rgba(0,0,0,0.35);transition:transform 0.14s ease;}',
+          '.tyc4-plot-pin{position:absolute;transform:translate(-50%,-50%);z-index:4;border:2px solid #fde047;border-radius:11px;padding:3px 5px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:60px;max-width:86px;box-shadow:0 4px 10px rgba(0,0,0,0.35);transition:transform 0.1s ease;}',
           '.tyc4-plot-pin:hover{transform:translate(-50%,-54%) scale(1.05);}',
           '.tyc4-walker{position:absolute;z-index:6;font-size:1.25rem;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.45));}',
+          '.tyc4-walker.is-mayor{font-size:1.45rem;z-index:7;filter:drop-shadow(0 0 6px rgba(250,204,21,0.95));}',
           '.tyc4-plots-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;}',
+          '.tyc4-subnav{display:flex;gap:6px;flex-wrap:wrap;}',
+          '.tyc4-subbtn{padding:7px 11px;border-radius:10px;border:1.5px solid #475569;background:#1e293b;color:#e2e8f0;font-weight:900;font-size:0.74rem;cursor:pointer;}',
+          '.tyc4-subbtn.is-active{background:#0284c7;border-color:#7dd3fc;color:#fff;}',
           '@media (max-width:540px){',
             '.tyc4-hud-card{flex-direction:column;align-items:flex-start;gap:3px;padding:8px 6px;}',
             '.tyc4-hud-val{font-size:0.86rem !important;}',
@@ -1170,20 +1302,15 @@
         '<div class="tyc4-shell">',
           '<div class="tyc4-mayor">',
             '<div class="tyc4-mayor-left">',
-              '<div id="tyc-avatar-badge" class="tyc4-avatar-box">',
-                '<span>' + AVATAR_STYLES[tycoon.avatarIdx % AVATAR_STYLES.length].face + '</span>',
-                '<span id="tyc-hat-badge" class="tyc4-hat-pill" style="background:' + AVATAR_STYLES[tycoon.avatarIdx % AVATAR_STYLES.length].hatBg + ';">' + AVATAR_STYLES[tycoon.avatarIdx % AVATAR_STYLES.length].hat + '</span>',
-              '</div>',
+              '<div id="tyc-avatar-badge" class="tyc4-avatar-box"></div>',
               '<div style="min-width:0;flex:1;">',
                 '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">',
                   '<span id="tyc-mayor-name" style="font-weight:900;font-size:0.98rem;color:#fff;">' + tycoon.mayorName + '</span>',
                   '<button type="button" id="tyc-open-avatar" style="background:#0284c7;color:#fff;border:none;border-radius:7px;padding:2px 7px;font-size:0.68rem;font-weight:900;cursor:pointer;">AVATAR</button>',
+                  '<button type="button" id="tyc-open-wardrobe" style="background:#7c3aed;color:#fff;border:none;border-radius:7px;padding:2px 7px;font-size:0.68rem;font-weight:900;cursor:pointer;">👗 ROPA (' + getOwnedWardrobeCount() + '/' + WARDROBE_DEF.length + ')</button>',
                   '<span id="tyc-unique-badge" style="background:#1e3a8a;color:#bfdbfe;padding:2px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">🧠 Únicas: ' + tycoon.uniqueCount + '</span>',
                 '</div>',
-                '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:0.76rem;font-weight:800;color:#cbd5e1;">',
-                  '<span id="tyc-mayor-prestige">⭐ Prestigio ×' + tycoon.prestige + '</span>',
-                  '<span id="tyc-mayor-pop">🚶 ' + getPeopleCount() + ' · 🐾 ' + getAnimalsCount() + '</span>',
-                '</div>',
+                '<div id="tyc-mayor-subline" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:0.75rem;font-weight:800;color:#cbd5e1;"></div>',
               '</div>',
             '</div>',
             '<button type="button" id="tyc-sound-btn" style="background:#1e293b;border:1.5px solid #64748b;color:#f8fafc;border-radius:12px;width:40px;height:40px;font-size:1.1rem;cursor:pointer;flex-shrink:0;" title="Sonido">' + (tycoon.soundOn ? '🔊' : '🔇') + '</button>',
@@ -1218,7 +1345,7 @@
           '<div class="tyc4-tabs">',
             '<button type="button" class="tyc4-tab is-active" data-tyctab="city">🏙️ Ciudad</button>',
             '<button type="button" class="tyc4-tab" data-tyctab="challenge">🎯 Reto (€)</button>',
-            '<button type="button" class="tyc4-tab" data-tyctab="shop">🐾 Gente/Tienda</button>',
+            '<button type="button" class="tyc4-tab" data-tyctab="shop">👗 Tienda PRO</button>',
             '<button type="button" class="tyc4-tab" data-tyctab="prestige">👑 ×' + tycoon.prestige + '</button>',
           '</div>',
 
@@ -1246,26 +1373,40 @@
       }
 
       function refreshTopHud() {
-        const av = AVATAR_STYLES[tycoon.avatarIdx % AVATAR_STYLES.length];
+        const eq = getEquippedSummary();
         const eurEl = container.querySelector('#tyc-hud-euros');
         const hitEl = container.querySelector('#tyc-hud-hit');
         const builtEl = container.querySelector('#tyc-hud-built');
         const uniqEl = container.querySelector('#tyc-unique-badge');
         const nameEl = container.querySelector('#tyc-mayor-name');
-        const presEl = container.querySelector('#tyc-mayor-prestige');
-        const popEl = container.querySelector('#tyc-mayor-pop');
+        const subEl = container.querySelector('#tyc-mayor-subline');
         const avBadge = container.querySelector('#tyc-avatar-badge');
         const sndBtn = container.querySelector('#tyc-sound-btn');
+        const wardBtn = container.querySelector('#tyc-open-wardrobe');
 
         if (eurEl) eurEl.textContent = fmtEur(tycoon.euros);
         if (hitEl) hitEl.textContent = '+' + fmtEur(getRewardPerHit(false)) + ' · 🔥' + tycoon.streak;
         if (builtEl) builtEl.textContent = getBuiltCount() + '/' + PLOTS_DEF.length + ' · Nv.' + getTotalBuildingLevels();
         if (uniqEl) uniqEl.textContent = '🧠 Únicas: ' + tycoon.uniqueCount;
         if (nameEl) nameEl.textContent = tycoon.mayorName;
-        if (presEl) presEl.textContent = '⭐ Prestigio ×' + tycoon.prestige;
-        if (popEl) popEl.textContent = '🚶 ' + getPeopleCount() + ' · 🐾 ' + getAnimalsCount();
+        if (wardBtn) wardBtn.textContent = '👗 ROPA (' + getOwnedWardrobeCount() + '/' + WARDROBE_DEF.length + ')';
+        if (subEl) {
+          subEl.innerHTML = [
+            '<span>⭐ Prestigio ×' + tycoon.prestige + '</span>',
+            '<span>🚶 ' + getPeopleCount() + ' · 🐾 ' + getAnimalsCount() + '</span>',
+            '<span style="color:#fde047;">' + eq.hatIcon + ' ' + eq.clothIcon + (eq.hairIcon ? (' ' + eq.hairIcon) : '') + (eq.accIcon ? (' ' + eq.accIcon) : '') + '</span>'
+          ].join('');
+        }
         if (avBadge) {
-          avBadge.innerHTML = '<span>' + av.face + '</span><span id="tyc-hat-badge" class="tyc4-hat-pill" style="background:' + av.hatBg + ';">' + av.hat + '</span>';
+          avBadge.style.background = eq.skin.bg;
+          avBadge.style.borderColor = eq.skin.border;
+          avBadge.innerHTML = [
+            (eq.hairIcon ? '<span style="font-size:0.78rem;line-height:0.9;">' + eq.hairIcon + '</span>' : ''),
+            '<span style="font-size:1.45rem;line-height:1;">' + eq.baseAv.face + '</span>',
+            '<span style="font-size:0.85rem;line-height:1;">' + eq.clothIcon + '</span>',
+            '<span id="tyc-hat-badge" class="tyc4-hat-pill" style="background:' + eq.baseAv.hatBg + ';">' + eq.hatIcon + '</span>',
+            (eq.accIcon ? '<span class="tyc4-acc-pill">' + eq.accIcon + '</span>' : '')
+          ].join('');
         }
         if (sndBtn) sndBtn.textContent = tycoon.soundOn ? '🔊' : '🔇';
         refreshAdvancePanel();
@@ -1277,6 +1418,7 @@
         if (!plot) return;
         const cost = getPlotCost(plot);
         if (tycoon.euros + 0.0001 < cost) {
+          lastMapClickMsg = 'Te faltan ' + fmtEur(cost - tycoon.euros) + ' para ' + plot.name + '. ¡Abre un Reto (€) para ganarlos!';
           activeTab = 'challenge';
           currentChallenge = generateUniqueChallenge(plot.subj);
           renderAll();
@@ -1285,6 +1427,7 @@
         tycoon.euros = Math.round((tycoon.euros - cost) * 100) / 100;
         tycoon.totalSpent = Math.round((tycoon.totalSpent + cost) * 100) / 100;
         tycoon.levels[plot.id] = (tycoon.levels[plot.id] || 0) + 1;
+        lastMapClickMsg = '¡' + plot.name + ' ahora está en Nivel ' + tycoon.levels[plot.id] + '!';
         logHistory('Construido/mejorado ' + plot.name + ' (Nv.' + tycoon.levels[plot.id] + ') por ' + fmtEur(cost));
         playTone('build');
         api.addPoints(12, plot.subj);
@@ -1303,6 +1446,34 @@
         rebuildWalkers();
         playTone('build');
         api.addPoints(12, 'cmedio');
+        renderAll();
+      }
+
+      function buyOrEquipWardrobe(itemId) {
+        const item = WARDROBE_DEF.find(function (w) { return w.id === itemId; });
+        if (!item) return;
+        if (!tycoon.ownedWardrobe[item.id]) {
+          if (tycoon.euros + 0.0001 < item.cost) return;
+          tycoon.euros = Math.round((tycoon.euros - item.cost) * 100) / 100;
+          tycoon.totalSpent = Math.round((tycoon.totalSpent + item.cost) * 100) / 100;
+          tycoon.ownedWardrobe[item.id] = true;
+          tycoon.equippedWardrobe[item.slot] = item.id;
+          logHistory('Comprado y equipado: ' + item.icon + ' ' + item.name + ' (' + fmtEur(item.cost) + ')');
+          rebuildWalkers();
+          playTone('build');
+          api.addPoints(15, 'plastica');
+          renderAll();
+          return;
+        }
+        if (tycoon.equippedWardrobe[item.slot] === item.id) {
+          tycoon.equippedWardrobe[item.slot] = null;
+          logHistory('Guardado en armario: ' + item.name);
+        } else {
+          tycoon.equippedWardrobe[item.slot] = item.id;
+          logHistory('Equipado: ' + item.icon + ' ' + item.name);
+        }
+        rebuildWalkers();
+        playTone('ok');
         renderAll();
       }
 
@@ -1364,69 +1535,147 @@
             '</div>'
           ].join('');
         } else if (modalType === 'avatar') {
+          const eq = getEquippedSummary();
+          const ownedList = WARDROBE_DEF.filter(function (w) { return !!tycoon.ownedWardrobe[w.id]; });
+
           innerHtml = [
-            '<div style="font-size:1.05rem;font-weight:900;color:#0f172a;margin-bottom:8px;">🧢 Personalizar Alcalde / Avatar</div>',
-            '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">',
+            '<div style="font-size:1.05rem;font-weight:900;color:#0f172a;margin-bottom:8px;">🧱 Estudio de Avatar PRO</div>',
+            '<div style="display:flex;align-items:center;gap:12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:10px;margin-bottom:10px;">',
+              '<div style="position:relative;width:66px;height:74px;border-radius:14px;background:' + eq.skin.bg + ';border:2.5px solid ' + eq.skin.border + ';display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #0f172a;">',
+                (eq.hairIcon ? '<span style="font-size:0.85rem;line-height:1;">' + eq.hairIcon + '</span>' : ''),
+                '<span style="font-size:1.45rem;line-height:1;">' + eq.baseAv.face + '</span>',
+                '<span style="font-size:0.92rem;line-height:1;margin-top:1px;">' + eq.clothIcon + '</span>',
+                '<span style="position:absolute;top:-8px;right:-6px;font-size:0.95rem;background:' + eq.baseAv.hatBg + ';border-radius:99px;padding:1px 4px;border:1.5px solid #0f172a;">' + eq.hatIcon + '</span>',
+                (eq.accIcon ? '<span style="position:absolute;bottom:-6px;right:-5px;font-size:0.82rem;background:#0f172a;color:#fff;border-radius:99px;padding:1px 4px;">' + eq.accIcon + '</span>' : ''),
+              '</div>',
+              '<div style="flex:1;min-width:0;">',
+                '<div style="font-weight:900;font-size:0.92rem;color:#0f172a;">' + tycoon.mayorName + '</div>',
+                '<div style="font-size:0.72rem;font-weight:700;color:#475569;">Gorro: ' + eq.hatName + ' · Ropa: ' + eq.clothName + '</div>',
+                '<div style="font-size:0.72rem;font-weight:700;color:#475569;">Peinado: ' + eq.hairName + ' · Extra: ' + eq.accName + '</div>',
+                '<button type="button" id="tyc-toggle-walker" style="margin-top:5px;padding:4px 8px;border-radius:8px;border:1px solid #0284c7;background:' + (tycoon.showMayorWalker ? '#e0f2fe' : '#f1f5f9') + ';color:#0f172a;font-size:0.7rem;font-weight:900;cursor:pointer;">',
+                  (tycoon.showMayorWalker ? '🚶 Paseando en Mapa: SÍ' : '🚶 Paseando en Mapa: NO'),
+                '</button>',
+              '</div>',
+            '</div>',
+
+            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Título y expresión base:</div>',
+            '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px;">',
               AVATAR_STYLES.map(function (av, idx) {
                 const selected = idx === (tycoon.avatarIdx % AVATAR_STYLES.length);
-                return '<button type="button" data-pickav="' + idx + '" style="padding:10px;border-radius:12px;border:2px solid ' + (selected ? '#16a34a' : '#cbd5e1') + ';background:' + (selected ? '#f0fdf4' : '#f8fafc') + ';color:#0f172a;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:8px;">' +
-                  '<span style="font-size:1.4rem;">' + av.hat + av.face + '</span>' +
-                  '<span style="font-size:0.78rem;">' + av.badge + '</span>' +
+                return '<button type="button" data-pickav="' + idx + '" style="padding:7px;border-radius:10px;border:2px solid ' + (selected ? '#16a34a' : '#cbd5e1') + ';background:' + (selected ? '#f0fdf4' : '#f8fafc') + ';color:#0f172a;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:0.74rem;">' +
+                  '<span style="font-size:1.15rem;">' + av.hat + av.face + '</span>' +
+                  '<span>' + av.badge + '</span>' +
                 '</button>';
               }).join(''),
             '</div>',
-            '<button type="button" class="btn-secondary" id="tyc-m-close" style="width:100%;">Cerrar</button>'
+
+            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Color de bloque:</div>',
+            '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px;">',
+              SKIN_PALETTES.map(function (sk, idx) {
+                const selected = idx === ((tycoon.skinIdx || 0) % SKIN_PALETTES.length);
+                return '<button type="button" data-picksk="' + idx + '" style="padding:5px 4px;border-radius:9px;border:2px solid ' + (selected ? '#0f172a' : '#cbd5e1') + ';background:' + sk.bg + ';color:#0f172a;font-weight:900;cursor:pointer;font-size:0.7rem;">' + sk.label + '</button>';
+              }).join(''),
+            '</div>',
+
+            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Conjunto base:</div>',
+            '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px;">',
+              OUTFIT_PRESETS.map(function (ot, idx) {
+                const selected = idx === ((tycoon.outfitIdx || 0) % OUTFIT_PRESETS.length);
+                return '<button type="button" data-pickot="' + idx + '" style="padding:5px 4px;border-radius:9px;border:2px solid ' + (selected ? '#0f172a' : '#cbd5e1') + ';background:' + (selected ? '#f0fdf4' : '#f8fafc') + ';color:#0f172a;font-weight:900;cursor:pointer;font-size:0.68rem;">' + ot.icon + ' ' + ot.label + '</button>';
+              }).join(''),
+            '</div>',
+
+            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Armario comprado (' + ownedList.length + ' prendas):</div>',
+            ownedList.length
+              ? ('<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">' +
+                  ownedList.map(function (w) {
+                    const isEq = tycoon.equippedWardrobe[w.slot] === w.id;
+                    return '<button type="button" data-equipw="' + w.id + '" style="padding:5px 8px;border-radius:9px;border:1.5px solid ' + (isEq ? '#16a34a' : '#cbd5e1') + ';background:' + (isEq ? '#dcfce7' : '#f8fafc') + ';color:#0f172a;font-size:0.7rem;font-weight:900;cursor:pointer;">' +
+                      w.icon + ' ' + w.name + (isEq ? ' ✓' : '') +
+                    '</button>';
+                  }).join('') +
+                '</div>')
+              : '<div style="font-size:0.72rem;color:#64748b;margin-bottom:10px;">Aún no has comprado ropa o gorros extra. Ve a <strong>👗 Tienda PRO</strong> para desbloquear muchos estilos.</div>',
+
+            '<div style="display:flex;gap:8px;">',
+              '<button type="button" class="btn-primary" id="tyc-m-goshop" style="flex:1;">👗 Ir a Tienda PRO</button>',
+              '<button type="button" class="btn-secondary" id="tyc-m-close" style="flex:1;">Cerrar</button>',
+            '</div>'
           ].join('');
         }
 
         modalSlot.innerHTML = [
           '<div style="position:fixed;inset:0;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10000;">',
-            '<div style="background:#ffffff;color:#0f172a;border-radius:20px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,0.35);">',
+            '<div style="background:#ffffff;color:#0f172a;border-radius:20px;padding:18px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,0.35);">',
               innerHtml,
             '</div>',
           '</div>'
         ].join('');
 
-        const closeBtn = modalSlot.querySelector('#tyc-m-close');
-        if (closeBtn) {
-          closeBtn.addEventListener('click', function () {
-            modalType = null;
-            renderDetailModal();
-          });
-        }
-        const shopRetoBtn = modalSlot.querySelector('#tyc-m-shopreto');
-        if (shopRetoBtn) {
-          shopRetoBtn.addEventListener('click', function () {
-            modalType = null;
-            activeTab = 'challenge';
-            currentChallenge = generateUniqueChallenge('mates');
-            renderAll();
-          });
-        }
-        const playBtn = modalSlot.querySelector('#tyc-m-play');
-        if (playBtn) {
-          playBtn.addEventListener('click', function () {
-            modalType = null;
-            activeTab = 'challenge';
-            currentChallenge = generateUniqueChallenge();
-            renderAll();
-          });
-        }
-        const buyBtn = modalSlot.querySelector('#tyc-m-buy');
-        if (buyBtn) {
-          buyBtn.addEventListener('click', function () {
-            const targetId = getNextRecommendedPlot().id;
-            modalType = null;
-            buyOrUpgradePlot(targetId);
-          });
-        }
+        bindInstantTap(modalSlot.querySelector('#tyc-m-close'), function () {
+          modalType = null;
+          renderDetailModal();
+        });
+        bindInstantTap(modalSlot.querySelector('#tyc-m-shopreto'), function () {
+          modalType = null;
+          activeTab = 'challenge';
+          currentChallenge = generateUniqueChallenge('mates');
+          renderAll();
+        });
+        bindInstantTap(modalSlot.querySelector('#tyc-m-play'), function () {
+          modalType = null;
+          activeTab = 'challenge';
+          currentChallenge = generateUniqueChallenge();
+          renderAll();
+        });
+        bindInstantTap(modalSlot.querySelector('#tyc-m-buy'), function () {
+          const targetId = getNextRecommendedPlot().id;
+          modalType = null;
+          buyOrUpgradePlot(targetId);
+        });
+        bindInstantTap(modalSlot.querySelector('#tyc-m-goshop'), function () {
+          modalType = null;
+          activeTab = 'shop';
+          shopSection = 'wardrobe';
+          renderAll();
+        });
+        bindInstantTap(modalSlot.querySelector('#tyc-toggle-walker'), function () {
+          tycoon.showMayorWalker = !tycoon.showMayorWalker;
+          rebuildWalkers();
+          refreshTopHud();
+          renderDetailModal();
+        });
         modalSlot.querySelectorAll('[data-pickav]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
+          bindInstantTap(btn, function () {
             const idx = parseInt(btn.getAttribute('data-pickav'), 10);
             tycoon.avatarIdx = idx;
             tycoon.mayorName = AVATAR_STYLES[idx].badge;
+            rebuildWalkers();
             playTone('build');
             refreshTopHud();
+            renderDetailModal();
+          });
+        });
+        modalSlot.querySelectorAll('[data-picksk]').forEach(function (btn) {
+          bindInstantTap(btn, function () {
+            tycoon.skinIdx = parseInt(btn.getAttribute('data-picksk'), 10);
+            playTone('build');
+            refreshTopHud();
+            renderDetailModal();
+          });
+        });
+        modalSlot.querySelectorAll('[data-pickot]').forEach(function (btn) {
+          bindInstantTap(btn, function () {
+            tycoon.outfitIdx = parseInt(btn.getAttribute('data-pickot'), 10);
+            rebuildWalkers();
+            playTone('build');
+            refreshTopHud();
+            renderDetailModal();
+          });
+        });
+        modalSlot.querySelectorAll('[data-equipw]').forEach(function (btn) {
+          bindInstantTap(btn, function () {
+            buyOrEquipWardrobe(btn.getAttribute('data-equipw'));
             renderDetailModal();
           });
         });
@@ -1449,7 +1698,8 @@
         }).join('');
 
         const walkersHtml = walkerEntities.map(function (w) {
-          return '<div class="tyc4-walker" data-walker="1" style="left:' + w.x + '%;top:' + w.y + '%;">' + w.emoji + '</div>';
+          const mayorCls = w.kind === 'mayor' ? ' is-mayor' : '';
+          return '<div class="tyc4-walker' + mayorCls + '" data-walker="1" title="' + (w.label || '') + '" style="left:' + w.x + '%;top:' + w.y + '%;">' + w.emoji + '</div>';
         }).join('');
 
         const mapToggleBtn = [
@@ -1463,9 +1713,10 @@
           ? [
               '<div style="background:rgba(15,23,42,0.78);border:1.5px solid #334155;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;">',
                 '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">',
-                  '<span style="font-size:0.8rem;font-weight:900;color:#bbf7d0;">🛣️ Calles y Construcción · Toca una parcela o ve a Gente/Tienda</span>',
-                  '<span style="font-size:0.72rem;font-weight:800;color:#fde047;">🚶 ' + getPeopleCount() + ' personas · 🐾 ' + getAnimalsCount() + ' animales paseando</span>',
+                  '<span style="font-size:0.8rem;font-weight:900;color:#bbf7d0;">🛣️ Calles y Construcción · ' + (tycoon.showMayorWalker ? 'Tu avatar pasea con brillo dorado' : 'Avatar oculto en el mapa') + '</span>',
+                  '<span style="font-size:0.72rem;font-weight:800;color:#fde047;">🚶 ' + getPeopleCount() + ' personas · 🐾 ' + getAnimalsCount() + ' animales</span>',
                 '</div>',
+                (lastMapClickMsg ? '<div style="background:#172554;border:1px solid #60a5fa;color:#dbeafe;border-radius:10px;padding:6px 10px;font-size:0.75rem;font-weight:800;">' + lastMapClickMsg + '</div>' : ''),
                 '<div class="tyc4-map-frame">',
                   '<div class="tyc4-road-h1"></div>',
                   '<div class="tyc4-road-h2"></div>',
@@ -1513,22 +1764,19 @@
 
         bodyEl.innerHTML = mapToggleBtn + mapFrameHtml + cardsHeaderHtml + cardsHtml;
 
-        const toggleBtn = bodyEl.querySelector('#tyc-toggle-map');
-        if (toggleBtn) {
-          toggleBtn.addEventListener('click', function () {
-            tycoon.mapExpanded = !tycoon.mapExpanded;
-            saveTycoon();
-            renderCityView();
-          });
-        }
+        bindInstantTap(bodyEl.querySelector('#tyc-toggle-map'), function () {
+          tycoon.mapExpanded = !tycoon.mapExpanded;
+          saveTycoon();
+          renderCityView();
+        });
 
         bodyEl.querySelectorAll('[data-mapplot]').forEach(function (b) {
-          b.addEventListener('click', function () {
+          bindInstantTap(b, function () {
             buyOrUpgradePlot(b.getAttribute('data-mapplot'));
           });
         });
         bodyEl.querySelectorAll('[data-buyplot]').forEach(function (b) {
-          b.addEventListener('click', function () {
+          bindInstantTap(b, function () {
             buyOrUpgradePlot(b.getAttribute('data-buyplot'));
           });
         });
@@ -1557,20 +1805,19 @@
           '</div>'
         ].join('');
 
-        bodyEl.querySelector('#tyc-only-mates').addEventListener('click', function () {
+        bindInstantTap(bodyEl.querySelector('#tyc-only-mates'), function () {
           currentChallenge = generateUniqueChallenge('mates');
           renderChallengeView();
         });
 
-        bodyEl.querySelector('#tyc-new-q').addEventListener('click', function () {
+        bindInstantTap(bodyEl.querySelector('#tyc-new-q'), function () {
           currentChallenge = generateUniqueChallenge();
           renderChallengeView();
         });
 
         let answered = false;
         bodyEl.querySelectorAll('[data-topt]').forEach(function (btn) {
-          btn.addEventListener('click', function (ev) {
-            ev.preventDefault();
+          bindInstantTap(btn, function () {
             if (answered) return;
             answered = true;
             bodyEl.querySelectorAll('[data-topt]').forEach(function (x) { x.disabled = true; });
@@ -1603,7 +1850,7 @@
             refreshTopHud();
             const nxt = fb.querySelector('#tyc-next-q');
             if (nxt) {
-              nxt.addEventListener('click', function () {
+              bindInstantTap(nxt, function () {
                 currentChallenge = generateUniqueChallenge();
                 renderChallengeView();
               });
@@ -1613,62 +1860,106 @@
       }
 
       function renderShopView() {
-        const citizensHtml = CITIZENS_DEF.map(function (c) {
-          const cnt = tycoon.citizens[c.id] || 0;
-          const cost = getCitizenCost(c);
-          const ok = tycoon.euros + 0.0001 >= cost;
-          const tagText = c.kind === 'animal' ? 'MASCOTA' : 'PERSONA';
-          return [
-            '<div style="background:#0f172a;border:1.5px solid ' + (ok ? '#38bdf8' : '#334155') + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
-              '<div style="flex:1;min-width:170px;">',
-                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">',
-                  '<span style="font-size:1.3rem;">' + c.emoji + '</span>',
-                  '<span style="font-weight:900;color:#fff;font-size:0.9rem;">' + c.name + '</span>',
-                  '<span style="background:#1e293b;color:#fde047;padding:1px 7px;border-radius:99px;font-size:0.65rem;font-weight:900;">' + tagText + ' · ×' + cnt + '</span>',
-                '</div>',
-                '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-top:2px;">' + c.desc + '</div>',
-              '</div>',
-              '<button type="button" data-buycit="' + c.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (ok ? '#0284c7' : '#475569') + ';color:#fff;">',
-                'Comprar · ' + fmtEur(cost),
-              '</button>',
-            '</div>'
-          ].join('');
-        }).join('');
-
-        const upgHtml = UPGRADES_DEF.map(function (u) {
-          const lv = tycoon.upgrades[u.id] || 0;
-          const cost = getUpgradeCost(u);
-          const ok = tycoon.euros + 0.0001 >= cost;
-          return [
-            '<div style="background:#0f172a;border:1.5px solid ' + (ok ? '#22c55e' : '#334155') + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
-              '<div style="flex:1;min-width:160px;">',
-                '<div style="font-weight:900;color:#fff;font-size:0.9rem;">' + u.name + ' <span style="color:#93c5fd;font-size:0.74rem;">(Nv.' + lv + ')</span></div>',
-                '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;">' + u.desc + '</div>',
-              '</div>',
-              '<button type="button" data-buyupg="' + u.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (ok ? '#16a34a' : '#475569') + ';color:#fff;">',
-                'Comprar · ' + fmtEur(cost),
-              '</button>',
-            '</div>'
-          ].join('');
-        }).join('');
-
-        bodyEl.innerHTML = [
-          '<div style="display:flex;flex-direction:column;gap:10px;">',
-            '<div style="font-weight:900;font-size:0.92rem;color:#bae6fd;">🚶🐾 Personas y Animales que pasean por Ciudad Euro</div>',
-            citizensHtml,
-            '<div style="font-weight:900;font-size:0.92rem;color:#bbf7d0;margin-top:4px;">⚙️ Mejoras de Caja, Racha y Compras</div>',
-            upgHtml,
+        const subNavHtml = [
+          '<div class="tyc4-subnav">',
+            '<button type="button" class="tyc4-subbtn ' + (shopSection === 'wardrobe' ? 'is-active' : '') + '" data-shopsec="wardrobe">👗 Gorros, Pelo y Ropa (' + getOwnedWardrobeCount() + '/' + WARDROBE_DEF.length + ')</button>',
+            '<button type="button" class="tyc4-subbtn ' + (shopSection === 'citizens' ? 'is-active' : '') + '" data-shopsec="citizens">🚶🐾 Personas y Mascotas</button>',
+            '<button type="button" class="tyc4-subbtn ' + (shopSection === 'upgrades' ? 'is-active' : '') + '" data-shopsec="upgrades">⚙️ Mejoras Urbanas</button>',
           '</div>'
         ].join('');
 
+        let sectionHtml = '';
+        if (shopSection === 'wardrobe') {
+          const slotLabels = { hat: '🧢 Gorros y Sombreros', hair: '💇 Peinados', cloth: '👕 Ropa', acc: '🕶️ Complementos' };
+          sectionHtml = WARDROBE_DEF.map(function (w) {
+            const owned = !!tycoon.ownedWardrobe[w.id];
+            const equipped = tycoon.equippedWardrobe[w.slot] === w.id;
+            const canAfford = tycoon.euros + 0.0001 >= w.cost;
+            const btnBg = owned ? (equipped ? '#16a34a' : '#2563eb') : (canAfford ? '#7c3aed' : '#475569');
+            const btnTxt = owned ? (equipped ? 'Equipado ✓ (Quitar)' : 'Equipar') : ('Comprar · ' + fmtEur(w.cost));
+            return [
+              '<div style="background:#0f172a;border:1.5px solid ' + (equipped ? '#4ade80' : (owned ? '#38bdf8' : (canAfford ? '#a855f7' : '#334155'))) + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
+                '<div style="flex:1;min-width:170px;">',
+                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">',
+                    '<span style="font-size:1.35rem;">' + w.icon + '</span>',
+                    '<span style="font-weight:900;color:#fff;font-size:0.9rem;">' + w.name + '</span>',
+                    '<span style="background:#1e293b;color:#fde047;padding:1px 7px;border-radius:99px;font-size:0.65rem;font-weight:900;">' + (slotLabels[w.slot] || w.slot) + '</span>',
+                  '</div>',
+                  '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-top:2px;">' + w.desc + '</div>',
+                '</div>',
+                '<button type="button" data-buyward="' + w.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + btnBg + ';color:#fff;">' + btnTxt + '</button>',
+              '</div>'
+            ].join('');
+          }).join('');
+        } else if (shopSection === 'citizens') {
+          sectionHtml = CITIZENS_DEF.map(function (c) {
+            const cnt = tycoon.citizens[c.id] || 0;
+            const cost = getCitizenCost(c);
+            const ok = tycoon.euros + 0.0001 >= cost;
+            const tagText = c.kind === 'animal' ? 'MASCOTA' : 'PERSONA';
+            return [
+              '<div style="background:#0f172a;border:1.5px solid ' + (ok ? '#38bdf8' : '#334155') + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
+                '<div style="flex:1;min-width:170px;">',
+                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">',
+                    '<span style="font-size:1.3rem;">' + c.emoji + '</span>',
+                    '<span style="font-weight:900;color:#fff;font-size:0.9rem;">' + c.name + '</span>',
+                    '<span style="background:#1e293b;color:#fde047;padding:1px 7px;border-radius:99px;font-size:0.65rem;font-weight:900;">' + tagText + ' · ×' + cnt + '</span>',
+                  '</div>',
+                  '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-top:2px;">' + c.desc + '</div>',
+                '</div>',
+                '<button type="button" data-buycit="' + c.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (ok ? '#0284c7' : '#475569') + ';color:#fff;">',
+                  'Comprar · ' + fmtEur(cost),
+                '</button>',
+              '</div>'
+            ].join('');
+          }).join('');
+        } else {
+          sectionHtml = UPGRADES_DEF.map(function (u) {
+            const lv = tycoon.upgrades[u.id] || 0;
+            const cost = getUpgradeCost(u);
+            const ok = tycoon.euros + 0.0001 >= cost;
+            return [
+              '<div style="background:#0f172a;border:1.5px solid ' + (ok ? '#22c55e' : '#334155') + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
+                '<div style="flex:1;min-width:160px;">',
+                  '<div style="font-weight:900;color:#fff;font-size:0.9rem;">' + u.name + ' <span style="color:#93c5fd;font-size:0.74rem;">(Nv.' + lv + ')</span></div>',
+                  '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;">' + u.desc + '</div>',
+                '</div>',
+                '<button type="button" data-buyupg="' + u.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (ok ? '#16a34a' : '#475569') + ';color:#fff;">',
+                  'Comprar · ' + fmtEur(cost),
+                '</button>',
+              '</div>'
+            ].join('');
+          }).join('');
+        }
+
+        bodyEl.innerHTML = [
+          '<div style="display:flex;flex-direction:column;gap:10px;">',
+            subNavHtml,
+            sectionHtml,
+          '</div>'
+        ].join('');
+
+        bodyEl.querySelectorAll('[data-shopsec]').forEach(function (b) {
+          bindInstantTap(b, function () {
+            shopSection = b.getAttribute('data-shopsec');
+            renderShopView();
+          });
+        });
+
+        bodyEl.querySelectorAll('[data-buyward]').forEach(function (b) {
+          bindInstantTap(b, function () {
+            buyOrEquipWardrobe(b.getAttribute('data-buyward'));
+          });
+        });
+
         bodyEl.querySelectorAll('[data-buycit]').forEach(function (b) {
-          b.addEventListener('click', function () {
+          bindInstantTap(b, function () {
             buyCitizen(b.getAttribute('data-buycit'));
           });
         });
 
         bodyEl.querySelectorAll('[data-buyupg]').forEach(function (b) {
-          b.addEventListener('click', function () {
+          bindInstantTap(b, function () {
             const upg = UPGRADES_DEF.find(function (x) { return x.id === b.getAttribute('data-buyupg'); });
             if (!upg) return;
             const cost = getUpgradeCost(upg);
@@ -1698,12 +1989,16 @@
           '</div>'
         ].join('');
 
-        bodyEl.querySelector('#tyc-do-prestige').addEventListener('click', function () {
+        bindInstantTap(bodyEl.querySelector('#tyc-do-prestige'), function () {
           if (!canP) return;
           const nextP = tycoon.prestige + 1;
+          const savedWardrobe = Object.assign({}, tycoon.ownedWardrobe);
+          const savedEquipped = Object.assign({}, tycoon.equippedWardrobe);
           tycoon = defaultState();
           tycoon.prestige = nextP;
-          tycoon.euros = 20.0;
+          tycoon.euros = 25.0;
+          tycoon.ownedWardrobe = savedWardrobe;
+          tycoon.equippedWardrobe = savedEquipped;
           logHistory('¡Ascenso a Prestigio ×' + nextP + '!');
           rebuildWalkers();
           playTone('ok');
@@ -1725,29 +2020,34 @@
       }
 
       container.querySelectorAll('[data-tyctab]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        bindInstantTap(btn, function () {
           activeTab = btn.getAttribute('data-tyctab');
           renderAll();
         });
       });
 
-      container.querySelector('#tyc-open-wallet').addEventListener('click', function () {
+      bindInstantTap(container.querySelector('#tyc-open-wallet'), function () {
         modalType = 'wallet';
         renderDetailModal();
       });
-      container.querySelector('#tyc-open-streak').addEventListener('click', function () {
+      bindInstantTap(container.querySelector('#tyc-open-streak'), function () {
         modalType = 'streak';
         renderDetailModal();
       });
-      container.querySelector('#tyc-open-build').addEventListener('click', function () {
+      bindInstantTap(container.querySelector('#tyc-open-build'), function () {
         modalType = 'build';
         renderDetailModal();
       });
-      container.querySelector('#tyc-open-avatar').addEventListener('click', function () {
+      bindInstantTap(container.querySelector('#tyc-open-avatar'), function () {
         modalType = 'avatar';
         renderDetailModal();
       });
-      container.querySelector('#tyc-sound-btn').addEventListener('click', function () {
+      bindInstantTap(container.querySelector('#tyc-open-wardrobe'), function () {
+        activeTab = 'shop';
+        shopSection = 'wardrobe';
+        renderAll();
+      });
+      bindInstantTap(container.querySelector('#tyc-sound-btn'), function () {
         tycoon.soundOn = !tycoon.soundOn;
         refreshTopHud();
       });

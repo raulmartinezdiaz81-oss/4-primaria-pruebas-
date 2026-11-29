@@ -3,8 +3,8 @@
    - Conecta con window.JUEGOS_EDUCATIVOS y suma puntos al perfil de 4º.
    - Botón dedicado "🗺️ Mapa Ciudad Euro" con calles, rotonda, edificios
      progresivos, personas y animales paseando en tiempo real y avance visual.
-   - Gran banco de preguntas sin repetición + pruebas de mates, compras y
-     vueltas + tienda de personas, mascotas y mejoras urbanas.
+   - Gran banco de preguntas sin repetición + pruebas de mates, relojes, áreas,
+     compras y vueltas + tienda de personas, mascotas y mejoras urbanas.
    ========================================================================= */
 (function () {
   window.JUEGOS_EDUCATIVOS = window.JUEGOS_EDUCATIVOS || [];
@@ -22,7 +22,7 @@
         let round = 1;
         const maxRounds = 6;
         let score = 0;
-        let timeLeft = 65;
+        let timeLeft = 70;
         const usedIndices = new Set();
         let locked = false;
 
@@ -34,7 +34,7 @@
                 '<span id="g4-round" style="font-weight:800;color:var(--muted);font-size:0.86rem;">Ronda 1/' + maxRounds + '</span>',
               '</div>',
               '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">',
-                '<span id="g4-timer" style="font-weight:900;color:#ea580c;">⏱ 65s</span>',
+                '<span id="g4-timer" style="font-weight:900;color:#ea580c;">⏱ 70s</span>',
                 '<span id="g4-score" style="font-weight:900;color:#15803d;">⭐ +0 pts</span>',
               '</div>',
             '</div>',
@@ -183,7 +183,7 @@
     };
   }
 
-  // 1. Tablas y Divisiones Exprés (1 al 12) - 24 combinaciones únicas por partida
+  // 1. Tablas y Divisiones Exprés (1 al 12)
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'tablas_reto', icon: '✖️', name: 'Tablas y Divisiones (1-12)', desc: 'Multiplicaciones hasta el 12 y divisiones exactas sin repetir.', badge: '+15 pts', subj: 'mates', bg: 'bg-mates' },
     function (ctx) {
@@ -208,7 +208,7 @@
     }
   ));
 
-  // 2. Memory Trilingüe 4º - 12 parejas en el banco
+  // 2. Memory Trilingüe 4º
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'memory_vocab', icon: '🃏', name: 'Memory Trilingüe 4º', desc: 'Empareja conceptos de Castellano, Valencià e Inglés.', badge: '+25 pts', subj: 'valencia', bg: 'bg-valencia' },
     function (ctx) {
@@ -282,7 +282,7 @@
     }
   ));
 
-  // 3. Sopa de Letras 4º (10 palabras variadas)
+  // 3. Sopa de Letras 4º
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'sopa_letras', icon: '🔤', name: 'Sopa de Letras 4º', desc: 'Localiza términos de Ciencias, Lengua, Mates y Valencià.', badge: '+20 pts', subj: 'lengua', bg: 'bg-lengua' },
     function (ctx) {
@@ -345,7 +345,7 @@
     }
   ));
 
-  // 4. El Intruso 4º - 12 grupos variados
+  // 4. El Intruso 4º
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'el_intruso', icon: '🕵️', name: 'El Intruso 4º', desc: 'Descubre el elemento que no encaja en el grupo.', badge: '+15 pts', subj: 'cmedio', bg: 'bg-cmedio' },
     function (ctx) {
@@ -368,7 +368,7 @@
     }
   ));
 
-  // 5. Escalera de Cálculo 4º - Banco amplio sin repetición
+  // 5. Escalera de Cálculo 4º
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'escalera_calculo', icon: '🪜', name: 'Escalera de Cálculo 4º', desc: 'Supera 6 peldaños de cálculo mental, jerarquía y compras.', badge: '+15 pts', subj: 'mates', bg: 'bg-mates' },
     function (ctx) {
@@ -397,7 +397,7 @@
     }
   ));
 
-  // 6. Ordena la Frase (Castellano, Valencià, Inglés) - 12 oraciones
+  // 6. Ordena la Frase (Castellano, Valencià, Inglés)
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'ordena_frase', icon: '🧩', name: 'Ordena la Frase 4º', desc: 'Construye oraciones en Castellano, Valencià e Inglés.', badge: '+15 pts', subj: 'lengua', bg: 'bg-lectura' },
     function (ctx) {
@@ -468,7 +468,7 @@
     }
   ));
 
-  // 7. Verdadero o Falso 4º - 12 afirmaciones
+  // 7. Verdadero o Falso 4º
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'verdadero_falso', icon: '✅', name: 'Verdadero o Falso 4º', desc: 'Afirmaciones clave de Ciencias, Mates, Lengua y Valencià.', badge: '+15 pts', subj: 'cmedio', bg: 'bg-musica' },
     function (ctx) {
@@ -491,7 +491,7 @@
     }
   ));
 
-  // 8. Completa el Hueco 4º - 12 retos
+  // 8. Completa el Hueco 4º
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'completa_hueco', icon: '✍️', name: 'Completa el Hueco 4º', desc: 'Elige la forma exacta de gramática, ortografía o cálculo.', badge: '+15 pts', subj: 'ingles', bg: 'bg-ingles' },
     function (ctx) {
@@ -514,7 +514,7 @@
     }
   ));
 
-  // 9. Mayor, Menor o Igual - 12 comparaciones
+  // 9. Mayor, Menor o Igual
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'mayor_menor', icon: '⚖️', name: 'Mayor, Menor o Igual 4º', desc: 'Compara decimales, fracciones, medidas y números romanos.', badge: '+15 pts', subj: 'mates', bg: 'bg-plastica' },
     function (ctx) {
@@ -538,7 +538,7 @@
     }
   ));
 
-  // 10. Reto Relámpago 4º - 12 preguntas rápidas
+  // 10. Reto Relámpago 4º
   window.JUEGOS_EDUCATIVOS.push(createMiniGame(
     { id: 'reto_relampago', icon: '⚡', name: 'Reto Relámpago 4º', desc: 'Preguntas rápidas de todas las asignaturas de 4º.', badge: '+20 pts', subj: 'lectura', bg: 'bg-efisica' },
     function (ctx) {
@@ -566,12 +566,12 @@
     id: 'ciudad_euro_tycoon',
     icon: '🏙️',
     name: 'Ciudad Euro · Gran Metrópolis 4º',
-    desc: 'Abre el Mapa de Ciudad Euro con calles y construcción, compra personas y mascotas que pasean y supera retos de mates y compras.',
+    desc: 'Abre el Mapa de Ciudad Euro con calles y construcción, compra personas y mascotas que pasean y supera retos de mates, relojes, áreas y compras.',
     badge: '€ · Ciudad Viva',
     subj: 'mates',
     bg: 'bg-mates',
     mount: function (container, api) {
-      const SAVE_KEY = 'ciudad_euro_tycoon_4p_v2';
+      const SAVE_KEY = 'ciudad_euro_tycoon_4p_v3';
       const AVATAR_STYLES = [
         { id: 'cap_blue', face: '😄', hat: '🧢', hatBg: '#2563eb', badge: 'Alcalde_4º' },
         { id: 'crown_gold', face: '😎', hat: '👑', hatBg: '#d97706', badge: 'Magnate_4º' },
@@ -579,7 +579,7 @@
         { id: 'star_purple', face: '🧠', hat: '🎓', hatBg: '#7c3aed', badge: 'Genio_4º' }
       ];
 
-      // 12 parcelas repartidas por los barrios y avenidas de Ciudad Euro
+      // 13 parcelas repartidas por los barrios y avenidas de Ciudad Euro
       const PLOTS_DEF = [
         { id: 'mates', name: 'Banco de Mates', short: 'BANCO MATES', subj: 'mates', icon: '🧮', baseCost: 12, growth: 1.48, perHit: 2.5, x: 13, y: 17 },
         { id: 'supermercado', name: 'Supermercado Euro', short: 'SUPERMERCADO', subj: 'mates', icon: '🛒', baseCost: 16, growth: 1.48, perHit: 3.0, x: 37, y: 15 },
@@ -592,7 +592,8 @@
         { id: 'plastica', name: 'Gran Galería Arte', short: 'ARTE', subj: 'plastica', icon: '🎨', baseCost: 90, growth: 1.58, perHit: 7.5, x: 63, y: 84 },
         { id: 'efisica', name: 'Estadio Ciudad Euro', short: 'ESTADIO', subj: 'efisica', icon: '⚽', baseCost: 112, growth: 1.6, perHit: 8.5, x: 87, y: 81 },
         { id: 'parque_mascotas', name: 'Parque de Mascotas', short: 'MASCOTAS', subj: 'cmedio', icon: '🐾', baseCost: 135, growth: 1.62, perHit: 9.5, x: 50, y: 24 },
-        { id: 'torre_euro', name: 'Torre del Euro', short: 'TORRE EURO', subj: 'religion', icon: '🏛️', baseCost: 170, growth: 1.65, perHit: 12.0, x: 50, y: 76 }
+        { id: 'relojeria_central', name: 'Torre del Reloj', short: 'TORRE RELOJ', subj: 'mates', icon: '⏰', baseCost: 152, growth: 1.63, perHit: 10.5, x: 37, y: 52 },
+        { id: 'torre_euro', name: 'Torre del Euro', short: 'TORRE EURO', subj: 'religion', icon: '🏛️', baseCost: 175, growth: 1.65, perHit: 12.0, x: 50, y: 76 }
       ];
 
       // Personas y animales que compran y pasean por las calles de Ciudad Euro
@@ -600,9 +601,11 @@
         { id: 'vecino_bici', kind: 'person', emoji: '🚴', name: 'Ciclista de la Calle Mayor', desc: 'Recorre las avenidas y suma +1,00 € por acierto.', baseCost: 14, mult: 1.45, bonusHit: 1.0 },
         { id: 'profesora_4', kind: 'person', emoji: '👩‍🏫', name: 'Profesora de 4º', desc: 'Pasea por el barrio escolar y suma +1,50 € por acierto.', baseCost: 24, mult: 1.5, bonusHit: 1.5 },
         { id: 'bombero_euro', kind: 'person', emoji: '🧑‍🚒', name: 'Bombero de Ciudad Euro', desc: 'Patrulla con seguridad y suma +2,20 € por acierto.', baseCost: 38, mult: 1.55, bonusHit: 2.2 },
+        { id: 'panadero_euro', kind: 'person', emoji: '🧑‍🍳', name: 'Panadero del Bulevar', desc: 'Reparte por las tiendas y suma +2,80 € por acierto.', baseCost: 54, mult: 1.58, bonusHit: 2.8 },
         { id: 'perrito_max', kind: 'animal', emoji: '🐕', name: 'Perrito Max', desc: 'Corre feliz por las aceras y suma +1,20 € por acierto.', baseCost: 18, mult: 1.48, bonusHit: 1.2 },
         { id: 'gatito_misi', kind: 'animal', emoji: '🐈', name: 'Gatito Misi', desc: 'Merodea junto a las tiendas y suma +1,60 € por acierto.', baseCost: 28, mult: 1.52, bonusHit: 1.6 },
-        { id: 'patito_lago', kind: 'animal', emoji: '🦆', name: 'Patito del Bulevar', desc: 'Acompaña a los paseantes y suma +2,50 € por acierto.', baseCost: 46, mult: 1.58, bonusHit: 2.5 }
+        { id: 'patito_lago', kind: 'animal', emoji: '🦆', name: 'Patito del Bulevar', desc: 'Acompaña a los paseantes y suma +2,50 € por acierto.', baseCost: 46, mult: 1.58, bonusHit: 2.5 },
+        { id: 'conejito_lulu', kind: 'animal', emoji: '🐇', name: 'Conejito Lulú', desc: 'Salta por las zonas verdes y suma +3,10 € por acierto.', baseCost: 66, mult: 1.62, bonusHit: 3.1 }
       ];
 
       const UPGRADES_DEF = [
@@ -737,7 +740,6 @@
           .reduce(function (acc, c) { return acc + (tycoon.citizens[c.id] || 0); }, 0);
       }
 
-      // Avance importante de ciudad: de Aldea Euro (0) a Gran Metrópolis del Euro (60+)
       function getCityAdvanceInfo() {
         const score = getTotalBuildingLevels() * 3 + getPeopleCount() * 2 + getAnimalsCount() * 2;
         const stages = [
@@ -822,7 +824,7 @@
           const modeRoll = api.randInt(1, 100);
           let ch = null;
 
-          if (modeRoll <= 36) {
+          if (modeRoll <= 34) {
             const items = [
               { name: 'cuaderno de 4º', price: 3.4 },
               { name: 'caja de rotuladores', price: 4.8 },
@@ -859,7 +861,7 @@
           } else {
             const subj = preferredSubj || PLOTS_DEF[api.randInt(0, PLOTS_DEF.length - 1)].subj;
             if (subj === 'mates') {
-              const kind = api.randInt(1, 4);
+              const kind = api.randInt(1, 6);
               if (kind === 1) {
                 const a = api.randInt(12, 95);
                 const b = api.randInt(4, 12);
@@ -927,7 +929,7 @@
                   ans: opts.indexOf(ansStr),
                   exp: 'Mismo denominador (' + den + '): sumamos ' + n1 + ' + ' + n2 + ' = ' + sum + '/' + den + '.'
                 };
-              } else {
+              } else if (kind === 4) {
                 const side = api.randInt(6, 24);
                 const perim = side * 4;
                 const pool = new Set([perim]);
@@ -945,6 +947,54 @@
                   opts: opts,
                   ans: opts.indexOf(perim),
                   exp: 'El perímetro de un cuadrado es 4 × ' + side + ' cm = ' + perim + ' cm.'
+                };
+              } else if (kind === 5) {
+                // Lectura de relojes analógicos / digitales y duraciones
+                const clocks = [
+                  { h: 3, m: 15, txt: 'Las tres y cuarto (3:15)' },
+                  { h: 6, m: 30, txt: 'Las seis y media (6:30)' },
+                  { h: 8, m: 45, txt: 'Las nueve menos cuarto (8:45)' },
+                  { h: 11, m: 10, txt: 'Las once y diez (11:10)' },
+                  { h: 4, m: 50, txt: 'Las cinco menos diez (4:50)' },
+                  { h: 7, m: 20, txt: 'Las siete y veinte (7:20)' }
+                ];
+                const cl = clocks[api.randInt(0, clocks.length - 1)];
+                const pool = new Set([cl.txt]);
+                clocks.forEach(function (other) {
+                  if (pool.size < 4 && other.txt !== cl.txt) pool.add(other.txt);
+                });
+                const opts = api.shuffle(Array.from(pool));
+                ch = {
+                  sig: 'm_clock_' + cl.h + '_' + cl.m,
+                  subj: 'mates',
+                  isShop: false,
+                  tag: '⏰ Relojes y Horas · 4º',
+                  q: 'Un reloj digital marca ' + String(cl.h).padStart(2, '0') + ':' + String(cl.m).padStart(2, '0') + '. ¿Cómo se lee?',
+                  opts: opts,
+                  ans: opts.indexOf(cl.txt),
+                  exp: String(cl.h).padStart(2, '0') + ':' + String(cl.m).padStart(2, '0') + ' corresponde a "' + cl.txt + '".'
+                };
+              } else {
+                // Área de rectángulo o cuadrado en cuadrícula
+                const w = api.randInt(4, 12);
+                const h = api.randInt(3, 10);
+                const area = w * h;
+                const ansStr = area + ' cm²';
+                const pool = new Set([ansStr]);
+                while (pool.size < 4) {
+                  const altA = area + api.pick([-12, -8, -4, 4, 8, 10, 14]);
+                  if (altA > 0) pool.add(altA + ' cm²');
+                }
+                const opts = api.shuffle(Array.from(pool));
+                ch = {
+                  sig: 'm_area_' + w + '_' + h,
+                  subj: 'mates',
+                  isShop: false,
+                  tag: '🟩 Área de Figuras · 4º',
+                  q: '¿Cuál es el área de un rectángulo de ' + w + ' cm de base por ' + h + ' cm de altura?',
+                  opts: opts,
+                  ans: opts.indexOf(ansStr),
+                  exp: 'Área = base × altura = ' + w + ' × ' + h + ' = ' + area + ' cm².'
                 };
               }
             } else if (subj === 'valencia') {
@@ -1432,7 +1482,7 @@
         const cardsHeaderHtml = [
           '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:rgba(22,101,52,0.45);border:1.5px solid #4ade80;border-radius:14px;padding:10px 12px;">',
             '<div style="font-weight:900;font-size:0.92rem;color:#fff;">🏗️ Parcelas de Construcción (4º Primaria)</div>',
-            '<div style="font-size:0.76rem;font-weight:800;color:#dcfce7;">12 edificios · Cada nivel sube tu premio por acierto</div>',
+            '<div style="font-size:0.76rem;font-weight:800;color:#dcfce7;">' + PLOTS_DEF.length + ' edificios · Cada nivel sube tu premio por acierto</div>',
           '</div>'
         ].join('');
 

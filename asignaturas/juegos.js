@@ -2,7 +2,7 @@
    MÓDULO DE JUEGOS EDUCATIVOS · 4º PRIMARIA (asignaturas/juegos.js)
    - Conecta con window.JUEGOS_EDUCATIVOS y suma puntos al perfil de 4º.
    - Incorpora selección sin repetición de retos por partida y el Tycoon
-     infinito "Ciudad del Euro" estilo Roblox.
+     infinito "Ciudad del Euro" estilo Roblox con diseño compacto y limpio.
    ========================================================================= */
 (function () {
   window.JUEGOS_EDUCATIVOS = window.JUEGOS_EDUCATIVOS || [];
@@ -788,46 +788,46 @@
       }
 
       function getBuildingVisual(lv) {
-        if (lv <= 0) return { stage: 'SOLAR', art: '🚧', height: '24px' };
-        if (lv === 1) return { stage: 'BASE NV.1', art: '🏠', height: '34px' };
-        if (lv === 2) return { stage: 'EDIFICIO NV.2', art: '🏢', height: '46px' };
-        if (lv === 3) return { stage: 'TORRE NV.3', art: '🏬', height: '58px' };
-        return { stage: 'MEGA NV.' + lv, art: '🏙️', height: '70px' };
+        if (lv <= 0) return { stage: 'SOLAR', art: '🚧' };
+        if (lv === 1) return { stage: 'BASE NV.1', art: '🏠' };
+        if (lv === 2) return { stage: 'EDIFICIO NV.2', art: '🏢' };
+        if (lv === 3) return { stage: 'TORRE NV.3', art: '🏬' };
+        return { stage: 'MEGA NV.' + lv, art: '🏙️' };
       }
 
       container.innerHTML = [
-        '<div class="card" style="gap:14px;background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border-color:#334155;">',
-          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">',
-            '<div>',
-              '<div style="font-size:1.1rem;font-weight:900;">🏙️ Roblox Tycoon · Ciudad del Euro (4º)</div>',
-              '<div style="font-size:0.78rem;color:#94a3b8;font-weight:700;">Sin generación automática: responde pruebas para ganar € y construir tu ciudad</div>',
+        '<div class="card" style="gap:10px;padding:14px;background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border-color:#334155;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;">',
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">',
+            '<div style="min-width:0;flex:1;">',
+              '<div style="font-size:1.02rem;font-weight:900;line-height:1.25;">🏙️ Roblox Tycoon · Ciudad del Euro (4º)</div>',
+              '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-top:2px;">Responde pruebas sin repetir para ganar € y construir tu ciudad</div>',
             '</div>',
-            '<span id="tyc-unique-badge" style="background:#1e3a8a;color:#bfdbfe;padding:5px 10px;border-radius:99px;font-size:0.76rem;font-weight:800;">🧠 Únicas: ' + tycoon.uniqueCount + '</span>',
+            '<span id="tyc-unique-badge" style="background:#1e3a8a;color:#bfdbfe;padding:4px 9px;border-radius:99px;font-size:0.72rem;font-weight:800;white-space:nowrap;">🧠 Únicas: ' + tycoon.uniqueCount + '</span>',
           '</div>',
 
-          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">',
-            '<button type="button" id="tyc-open-wallet" style="background:#064e3b;border:2px solid #10b981;border-radius:14px;padding:10px 8px;color:#ecfdf5;cursor:pointer;text-align:left;">',
-              '<div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;">💶 Tu Cartera ▸</div>',
-              '<div id="tyc-hud-euros" style="font-size:1.05rem;font-weight:900;margin-top:2px;white-space:nowrap;">' + fmtEur(tycoon.euros) + '</div>',
+          '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">',
+            '<button type="button" id="tyc-open-wallet" style="background:#064e3b;border:1.5px solid #10b981;border-radius:12px;padding:8px 6px;color:#ecfdf5;cursor:pointer;text-align:left;min-width:0;overflow:hidden;">',
+              '<div style="font-size:0.62rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">💶 Cartera ▸</div>',
+              '<div id="tyc-hud-euros" style="font-size:0.92rem;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + fmtEur(tycoon.euros) + '</div>',
             '</button>',
-            '<button type="button" id="tyc-open-streak" style="background:#451a03;border:2px solid #f59e0b;border-radius:14px;padding:10px 8px;color:#fffbeb;cursor:pointer;text-align:left;">',
-              '<div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;color:#fcd34d;">⚡ Acierto / Racha ▸</div>',
-              '<div id="tyc-hud-hit" style="font-size:0.98rem;font-weight:900;margin-top:2px;white-space:nowrap;">+' + fmtEur(getRewardPerHit(false)) + ' · 🔥' + tycoon.streak + '</div>',
+            '<button type="button" id="tyc-open-streak" style="background:#451a03;border:1.5px solid #f59e0b;border-radius:12px;padding:8px 6px;color:#fffbeb;cursor:pointer;text-align:left;min-width:0;overflow:hidden;">',
+              '<div style="font-size:0.62rem;font-weight:800;text-transform:uppercase;color:#fcd34d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⚡ Acierto / Racha ▸</div>',
+              '<div id="tyc-hud-hit" style="font-size:0.86rem;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">+' + fmtEur(getRewardPerHit(false)) + ' · 🔥' + tycoon.streak + '</div>',
             '</button>',
-            '<button type="button" id="tyc-open-build" style="background:#1e1b4b;border:2px solid #818cf8;border-radius:14px;padding:10px 8px;color:#eef2ff;cursor:pointer;text-align:left;">',
-              '<div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;color:#a5b4fc;">🏗️ Construir ▸</div>',
-              '<div id="tyc-hud-built" style="font-size:1.05rem;font-weight:900;margin-top:2px;white-space:nowrap;">' + getBuiltCount() + '/10 · Nv.' + getTotalBuildingLevels() + '</div>',
+            '<button type="button" id="tyc-open-build" style="background:#1e1b4b;border:1.5px solid #818cf8;border-radius:12px;padding:8px 6px;color:#eef2ff;cursor:pointer;text-align:left;min-width:0;overflow:hidden;">',
+              '<div style="font-size:0.62rem;font-weight:800;text-transform:uppercase;color:#a5b4fc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🏗️ Obras ▸</div>',
+              '<div id="tyc-hud-built" style="font-size:0.9rem;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + getBuiltCount() + '/10 · Nv.' + getTotalBuildingLevels() + '</div>',
             '</button>',
           '</div>',
 
-          '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0f172a;padding:6px;border-radius:14px;">',
-            '<button type="button" class="mode-btn active" data-tyctab="city" style="font-size:0.78rem;">🗺️ Ciudad</button>',
-            '<button type="button" class="mode-btn" data-tyctab="challenge" style="font-size:0.78rem;">🎯 Reto (€)</button>',
-            '<button type="button" class="mode-btn" data-tyctab="shop" style="font-size:0.78rem;">🛒 Mejoras</button>',
-            '<button type="button" class="mode-btn" data-tyctab="prestige" style="font-size:0.78rem;">👑 Prestigio ×' + tycoon.prestige + '</button>',
+          '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#0f172a;padding:5px;border-radius:12px;">',
+            '<button type="button" class="mode-btn active" data-tyctab="city" style="font-size:0.72rem;padding:7px 4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;">🗺️ Ciudad</button>',
+            '<button type="button" class="mode-btn" data-tyctab="challenge" style="font-size:0.72rem;padding:7px 4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;">🎯 Reto (€)</button>',
+            '<button type="button" class="mode-btn" data-tyctab="shop" style="font-size:0.72rem;padding:7px 4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;">🛒 Mejoras</button>',
+            '<button type="button" class="mode-btn" data-tyctab="prestige" style="font-size:0.72rem;padding:7px 4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;">👑 ×' + tycoon.prestige + '</button>',
           '</div>',
 
-          '<div id="tyc-body" style="display:flex;flex-direction:column;gap:12px;"></div>',
+          '<div id="tyc-body" style="display:flex;flex-direction:column;gap:10px;min-width:0;"></div>',
           '<div id="tyc-modal-slot"></div>',
         '</div>'
       ].join('');
@@ -969,17 +969,17 @@
 
       function renderCityView() {
         const mapHtml = [
-          '<div style="background:linear-gradient(180deg,#166534 0%,#15803d 100%);border-radius:16px;padding:12px;border:2px solid #4ade80;">',
-            '<div style="font-size:0.78rem;font-weight:900;color:#dcfce7;margin-bottom:8px;">🗺️ Mapa de la Ciudad (toca una parcela para construir o mejorar)</div>',
-            '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">',
+          '<div style="background:linear-gradient(180deg,#166534 0%,#15803d 100%);border-radius:14px;padding:10px;border:1.5px solid #4ade80;min-width:0;">',
+            '<div style="font-size:0.74rem;font-weight:900;color:#dcfce7;margin-bottom:7px;">🗺️ Mapa de la Ciudad (toca una parcela para construir o mejorar)</div>',
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;">',
               PLOTS_DEF.map(function (p) {
                 const lv = tycoon.levels[p.id] || 0;
                 const vis = getBuildingVisual(lv);
                 return [
-                  '<button type="button" data-mapplot="' + p.id + '" style="background:rgba(15,23,42,0.72);border:2px solid ' + (lv > 0 ? '#4ade80' : '#94a3b8') + ';border-radius:12px;padding:8px 4px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;">',
-                    '<span style="font-size:0.62rem;font-weight:900;color:#fde047;">' + vis.stage + '</span>',
-                    '<span style="font-size:1.35rem;line-height:1;">' + vis.art + '</span>',
-                    '<span style="font-size:0.68rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">' + p.icon + ' ' + p.subj.toUpperCase() + '</span>',
+                  '<button type="button" data-mapplot="' + p.id + '" style="background:rgba(15,23,42,0.75);border:1.5px solid ' + (lv > 0 ? '#4ade80' : '#94a3b8') + ';border-radius:10px;padding:6px 4px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;">',
+                    '<span style="font-size:0.58rem;font-weight:900;color:#fde047;white-space:nowrap;">' + vis.stage + '</span>',
+                    '<span style="font-size:1.15rem;line-height:1.1;">' + vis.art + '</span>',
+                    '<span style="font-size:0.62rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">' + p.icon + ' ' + p.subj.toUpperCase() + '</span>',
                   '</button>'
                 ].join('');
               }).join(''),
@@ -988,22 +988,22 @@
         ].join('');
 
         const cardsHtml = [
-          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">',
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;min-width:0;">',
             PLOTS_DEF.map(function (p) {
               const lv = tycoon.levels[p.id] || 0;
               const cost = getPlotCost(p);
               const canAfford = tycoon.euros + 0.0001 >= cost;
               return [
-                '<div style="background:#0f172a;border:2px solid ' + (canAfford ? '#22c55e' : '#334155') + ';border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">',
+                '<div style="background:#0f172a;border:1.5px solid ' + (canAfford ? '#22c55e' : '#334155') + ';border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;">',
                   '<div>',
                     '<div style="display:flex;justify-content:space-between;align-items:center;">',
-                      '<span style="font-size:1.25rem;">' + p.icon + '</span>',
-                      '<span style="background:#1e293b;color:#f8fafc;padding:3px 8px;border-radius:99px;font-size:0.72rem;font-weight:800;">Nv. ' + lv + '</span>',
+                      '<span style="font-size:1.15rem;">' + p.icon + '</span>',
+                      '<span style="background:#1e293b;color:#f8fafc;padding:2px 7px;border-radius:99px;font-size:0.68rem;font-weight:800;">Nv. ' + lv + '</span>',
                     '</div>',
-                    '<div style="font-size:0.95rem;font-weight:900;color:#fff;margin-top:4px;">' + p.name + '</div>',
-                    '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;">Suma +' + fmtEur(p.perHit) + ' por acierto</div>',
+                    '<div style="font-size:0.88rem;font-weight:900;color:#fff;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + p.name + '</div>',
+                    '<div style="font-size:0.7rem;color:#94a3b8;font-weight:700;">Suma +' + fmtEur(p.perHit) + ' por acierto</div>',
                   '</div>',
-                  '<button type="button" data-buyplot="' + p.id + '" style="width:100%;padding:9px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.82rem;background:' + (canAfford ? '#16a34a' : '#2563eb') + ';color:#fff;">',
+                  '<button type="button" data-buyplot="' + p.id + '" style="width:100%;padding:8px 6px;border-radius:9px;border:none;cursor:pointer;font-weight:900;font-size:0.75rem;background:' + (canAfford ? '#16a34a' : '#2563eb') + ';color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">',
                     (canAfford ? (lv === 0 ? 'Construir · ' : 'Mejorar · ') + fmtEur(cost) : 'Reto ' + p.icon + ' (Faltan ' + fmtEur(cost - tycoon.euros) + ')'),
                   '</button>',
                 '</div>'
@@ -1031,12 +1031,12 @@
         const letters = ['A', 'B', 'C', 'D'];
 
         bodyEl.innerHTML = [
-          '<div style="background:#0f172a;border:2px solid #334155;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;">',
-            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">',
-              '<span style="background:#1d4ed8;color:#fff;padding:4px 10px;border-radius:99px;font-size:0.76rem;font-weight:800;">' + currentChallenge.tag + '</span>',
-              '<button type="button" id="tyc-new-q" class="mode-btn" style="padding:6px 12px;font-size:0.78rem;">🔀 Otra pregunta</button>',
+          '<div style="background:#0f172a;border:1.5px solid #334155;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;">',
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">',
+              '<span style="background:#1d4ed8;color:#fff;padding:4px 9px;border-radius:99px;font-size:0.72rem;font-weight:800;">' + currentChallenge.tag + '</span>',
+              '<button type="button" id="tyc-new-q" class="mode-btn" style="padding:5px 10px;font-size:0.74rem;">🔀 Otra pregunta</button>',
             '</div>',
-            '<div style="font-size:1.12rem;font-weight:900;color:#f8fafc;">' + currentChallenge.q + '</div>',
+            '<div style="font-size:1.02rem;font-weight:900;color:#f8fafc;">' + currentChallenge.q + '</div>',
             '<div class="options-grid" id="tyc-opts">',
               currentChallenge.opts.map(function (opt, idx) {
                 return '<button type="button" class="option-btn" data-topt="' + idx + '"><span class="option-letter">' + letters[idx] + '</span><span>' + opt + '</span></button>';
@@ -1092,18 +1092,18 @@
 
       function renderShopView() {
         bodyEl.innerHTML = [
-          '<div style="display:flex;flex-direction:column;gap:10px;">',
+          '<div style="display:flex;flex-direction:column;gap:8px;">',
             UPGRADES_DEF.map(function (u) {
               const lv = tycoon.upgrades[u.id] || 0;
               const cost = getUpgradeCost(u);
               const ok = tycoon.euros + 0.0001 >= cost;
               return [
-                '<div style="background:#0f172a;border:2px solid ' + (ok ? '#22c55e' : '#334155') + ';border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">',
-                  '<div style="flex:1;min-width:180px;">',
-                    '<div style="font-weight:900;color:#fff;">' + u.name + ' <span style="color:#93c5fd;font-size:0.8rem;">(Nv.' + lv + ')</span></div>',
-                    '<div style="font-size:0.78rem;color:#94a3b8;font-weight:700;">' + u.desc + '</div>',
+                '<div style="background:#0f172a;border:1.5px solid ' + (ok ? '#22c55e' : '#334155') + ';border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
+                  '<div style="flex:1;min-width:160px;">',
+                    '<div style="font-weight:900;color:#fff;font-size:0.88rem;">' + u.name + ' <span style="color:#93c5fd;font-size:0.74rem;">(Nv.' + lv + ')</span></div>',
+                    '<div style="font-size:0.72rem;color:#94a3b8;font-weight:700;">' + u.desc + '</div>',
                   '</div>',
-                  '<button type="button" data-buyupg="' + u.id + '" style="padding:9px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:900;background:' + (ok ? '#16a34a' : '#475569') + ';color:#fff;">',
+                  '<button type="button" data-buyupg="' + u.id + '" style="padding:8px 12px;border-radius:9px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (ok ? '#16a34a' : '#475569') + ';color:#fff;">',
                     'Comprar · ' + fmtEur(cost),
                   '</button>',
                 '</div>'
@@ -1132,11 +1132,11 @@
         const pCost = getPrestigeCost();
         const canP = tycoon.euros + 0.0001 >= pCost;
         bodyEl.innerHTML = [
-          '<div style="background:#0f172a;border:2px solid #a855f7;border-radius:16px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:10px;">',
-            '<div style="font-size:2.2rem;">👑</div>',
-            '<div style="font-size:1.15rem;font-weight:900;color:#fff;">Prestigio Actual: ×' + tycoon.prestige + '</div>',
-            '<p style="margin:0;font-size:0.84rem;color:#cbd5e1;font-weight:700;">Sube tu multiplicador permanente de euros a <strong>×' + (tycoon.prestige + 1) + '</strong>. Reinicia tus edificios pero conservas tu multiplicador y progreso de preguntas únicas.</p>',
-            '<button type="button" id="tyc-do-prestige" style="padding:11px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:900;background:' + (canP ? '#9333ea' : '#334155') + ';color:#fff;">',
+          '<div style="background:#0f172a;border:1.5px solid #a855f7;border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px;">',
+            '<div style="font-size:2rem;">👑</div>',
+            '<div style="font-size:1.05rem;font-weight:900;color:#fff;">Prestigio Actual: ×' + tycoon.prestige + '</div>',
+            '<p style="margin:0;font-size:0.78rem;color:#cbd5e1;font-weight:700;">Sube tu multiplicador permanente de euros a <strong>×' + (tycoon.prestige + 1) + '</strong>. Reinicia tus edificios pero conservas tu multiplicador y progreso de preguntas únicas.</p>',
+            '<button type="button" id="tyc-do-prestige" style="padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.8rem;background:' + (canP ? '#9333ea' : '#334155') + ';color:#fff;">',
               'Subir a Prestigio ×' + (tycoon.prestige + 1) + ' · Requiere ' + fmtEur(pCost),
             '</button>',
           '</div>'

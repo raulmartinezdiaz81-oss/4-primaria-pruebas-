@@ -9,7 +9,9 @@
      demostrativo, posesivo o sujeto) y preguntas de elección múltiple
      ('choice') con juegos variados.
    - Al pulsar un tema o bloque, generateQuestion devuelve preguntas de ese
-     tema/bloque y evita repetir hasta agotar el bloque.
+     tema/bloque y evita repetir hasta agotar el bloque de forma estricta
+     (sin reciclar preguntas ya vistas hasta terminar todas las del pool
+     activo y con barajado Fisher-Yates para evitar repeticiones seguidas).
    ========================================================================= */
 window.ASIGNATURAS_MODULOS.lengua = {
   id: 'lengua',
@@ -114,6 +116,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
   ],
 
   _questionBank: [
+    // ================= AGUDAS (18 preguntas) =================
     {
       block: 'acentuacion',
       subtopic: 'agudas',
@@ -122,12 +125,12 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'balon',
       placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "balon" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "balon" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['balon', 'balón'],
       acceptTypes: ['aguda'],
       ok: 'balón — aguda',
       bad: ['balon — llana', 'balón — esdrújula', 'balon — aguda'],
-      e: '"Balon" (balón) es una palabra aguda (sílaba tónica en la última) y lleva tilde porque termina en -n.'
+      e: '"Balón" es una palabra aguda (sílaba tónica en la última) y lleva tilde porque termina en -n.'
     },
     {
       block: 'acentuacion',
@@ -137,12 +140,12 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'camion',
       placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "camion" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "camion" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['camion', 'camión'],
       acceptTypes: ['aguda'],
       ok: 'camión — aguda',
       bad: ['camion — llana', 'camión — esdrújula', 'camion — aguda'],
-      e: '"Camion" (camión) es aguda y lleva tilde por terminar en -n.'
+      e: '"Camión" es aguda y lleva tilde por terminar en -n.'
     },
     {
       block: 'acentuacion',
@@ -152,12 +155,12 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'reloj',
       placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "reloj" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "reloj" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['reloj'],
       acceptTypes: ['aguda'],
       ok: 'reloj — aguda',
       bad: ['relój — aguda', 'reloj — llana', 'reloj — esdrújula'],
-      e: '"Reloj" es aguda (fuerza en la última sílaba) y no lleva tilde porque termina en -j (no en vocal, -n ni -s).'
+      e: '"Reloj" es aguda (fuerza en la última sílaba) y no lleva tilde porque termina en -j.'
     },
     {
       block: 'acentuacion',
@@ -165,14 +168,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras agudas',
       type: 'fill',
       prompt: 'sofa',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "sofa" con su tilde correspondiente e indica qué tipo de palabra es:',
+      q: 'Escribe "sofa" con tilde si corresponde e indica qué tipo de palabra es:',
       acceptWords: ['sofa', 'sofá'],
       acceptTypes: ['aguda'],
       ok: 'sofá — aguda',
       bad: ['sofa — llana', 'sofá — esdrújula', 'sofa — aguda'],
-      e: '"Sofa" (sofá) es aguda y lleva tilde porque termina en vocal (-a).'
+      e: '"Sofá" es aguda y lleva tilde porque termina en vocal (-a).'
     },
     {
       block: 'acentuacion',
@@ -182,7 +185,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'pared',
       placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "pared" (sin tilde porque acaba en -d) e indica qué tipo de palabra es:',
+      q: 'Escribe "pared" con tilde si corresponde e indica qué tipo de palabra es:',
       acceptWords: ['pared'],
       acceptTypes: ['aguda'],
       ok: 'pared — aguda',
@@ -195,14 +198,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras agudas',
       type: 'fill',
       prompt: 'almacen',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Pon tilde si corresponde y clasifica la palabra "almacen":',
       acceptWords: ['almacen', 'almacén'],
       acceptTypes: ['aguda'],
       ok: 'almacén — aguda',
       bad: ['almacen — llana', 'almacén — esdrújula', 'almacen — aguda'],
-      e: '"Almacen" (almacén) es aguda y lleva tilde por terminar en -n.'
+      e: '"Almacén" es aguda y lleva tilde por terminar en -n.'
     },
     {
       block: 'acentuacion',
@@ -210,14 +213,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras agudas',
       type: 'fill',
       prompt: 'corazon',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Pon tilde si corresponde y clasifica la palabra "corazon":',
       acceptWords: ['corazon', 'corazón'],
       acceptTypes: ['aguda'],
       ok: 'corazón — aguda',
       bad: ['corazon — llana', 'corazón — esdrújula', 'corazon — aguda'],
-      e: '"Corazon" (corazón) es aguda y lleva tilde por terminar en -n.'
+      e: '"Corazón" es aguda y lleva tilde por terminar en -n.'
     },
     {
       block: 'acentuacion',
@@ -225,14 +228,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras agudas',
       type: 'fill',
       prompt: 'bambu',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Pon tilde si corresponde y clasifica la palabra "bambu":',
       acceptWords: ['bambu', 'bambú'],
       acceptTypes: ['aguda'],
       ok: 'bambú — aguda',
       bad: ['bambu — llana', 'bambú — esdrújula', 'bambu — aguda'],
-      e: '"Bambu" (bambú) es aguda y lleva tilde porque termina en vocal (-u).'
+      e: '"Bambú" es aguda y lleva tilde porque termina en vocal (-u).'
     },
     {
       block: 'acentuacion',
@@ -240,14 +243,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras agudas',
       type: 'fill',
       prompt: 'calcetin',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Pon tilde si corresponde y clasifica la palabra "calcetin":',
       acceptWords: ['calcetin', 'calcetín'],
       acceptTypes: ['aguda'],
       ok: 'calcetín — aguda',
       bad: ['calcetin — llana', 'calcetín — esdrújula', 'calcetin — aguda'],
-      e: '"Calcetin" (calcetín) es aguda y lleva tilde porque acaba en -n.'
+      e: '"Calcetín" es aguda y lleva tilde porque acaba en -n.'
     },
     {
       block: 'acentuacion',
@@ -255,14 +258,44 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras agudas',
       type: 'fill',
       prompt: 'amistad',
-      placeholderWord: 'Escribe la palabra (sin tilde)',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "amistad" (sin tilde porque acaba en -d) e indica de qué tipo es:',
+      q: 'Escribe "amistad" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['amistad'],
       acceptTypes: ['aguda'],
       ok: 'amistad — aguda',
       bad: ['amistád — aguda', 'amistad — llana', 'amistad — esdrújula'],
       e: '"Amistad" es aguda (a-mis-TAD) y no lleva tilde por terminar en -d.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      type: 'fill',
+      prompt: 'pantalon',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "pantalon" con tilde si corresponde e indica de qué tipo es:',
+      acceptWords: ['pantalon', 'pantalón'],
+      acceptTypes: ['aguda'],
+      ok: 'pantalón — aguda',
+      bad: ['pantalon — llana', 'pantalón — esdrújula', 'pantalon — aguda'],
+      e: '"Pantalón" es aguda y lleva tilde porque termina en -n.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      type: 'fill',
+      prompt: 'andador',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "andador" con tilde si corresponde e indica de qué tipo es:',
+      acceptWords: ['andador'],
+      acceptTypes: ['aguda'],
+      ok: 'andador — aguda',
+      bad: ['andadór — aguda', 'andador — llana', 'andador — esdrújula'],
+      e: '"Andador" es aguda y no lleva tilde porque termina en -r.'
     },
     {
       block: 'acentuacion',
@@ -286,10 +319,28 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'acentuacion',
       subtopic: 'agudas',
       topic: 'Acentuación de palabras agudas',
-      q: 'Completa la oración del examen: "En el ___ guardamos las cajas."',
+      q: 'Completa la oración: "En el ___ guardamos las cajas del trastero."',
       ok: 'almacén',
       bad: ['alcázar', 'fútbol', 'helicóptero'],
       e: '"Almacén" es aguda terminada en -n y lleva tilde.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      q: 'Completa la oración: "Nos preparamos un ___ muy rico para cenar."',
+      ok: 'menú',
+      bad: ['lápiz', 'árbol', 'brújula'],
+      e: '"Menú" es palabra aguda terminada en vocal (-ú) y lleva tilde.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      q: 'Completa la oración: "El abuelo se apoya en su ___ al pasear."',
+      ok: 'bastón',
+      bad: ['lápiz', 'fútbol', 'sábado'],
+      e: '"Bastón" es palabra aguda terminada en -n y lleva tilde.'
     },
     {
       block: 'acentuacion',
@@ -318,20 +369,22 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['camión', 'reloj', 'sofá'],
       e: '"Lámpara" es esdrújula (LÁM-pa-ra); "camión", "reloj" y "sofá" son agudas.'
     },
+
+    // ================= LLANAS (20 preguntas) =================
     {
       block: 'acentuacion',
       subtopic: 'llanas',
       topic: 'Acentuación de palabras llanas',
       type: 'fill',
       prompt: 'arbol',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "arbol" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "arbol" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['arbol', 'árbol'],
       acceptTypes: ['llana'],
       ok: 'árbol — llana',
       bad: ['arbol — aguda', 'árbol — esdrújula', 'arbol — llana'],
-      e: '"Arbol" (árbol) es llana y lleva tilde por acabar en -l.'
+      e: '"Árbol" es llana y lleva tilde por acabar en -l.'
     },
     {
       block: 'acentuacion',
@@ -341,7 +394,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'cuaderno',
       placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "cuaderno" (sin tilde porque acaba en vocal) e indica de qué tipo es:',
+      q: 'Escribe "cuaderno" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['cuaderno'],
       acceptTypes: ['llana'],
       ok: 'cuaderno — llana',
@@ -354,14 +407,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras llanas',
       type: 'fill',
       prompt: 'lapiz',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "lapiz" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "lapiz" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['lapiz', 'lápiz'],
       acceptTypes: ['llana'],
       ok: 'lápiz — llana',
       bad: ['lapiz — aguda', 'lápiz — esdrújula', 'lapiz — llana'],
-      e: '"Lapiz" (lápiz) es llana y lleva tilde por terminar en -z.'
+      e: '"Lápiz" es llana y lleva tilde por terminar en -z.'
     },
     {
       block: 'acentuacion',
@@ -369,14 +422,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras llanas',
       type: 'fill',
       prompt: 'facil',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Escribe "facil" con tilde si corresponde e indica qué tipo de palabra es:',
       acceptWords: ['facil', 'fácil'],
       acceptTypes: ['llana'],
       ok: 'fácil — llana',
       bad: ['facil — aguda', 'fácil — esdrújula', 'facil — llana'],
-      e: '"Facil" (fácil) es llana y lleva tilde por terminar en -l.'
+      e: '"Fácil" es llana y lleva tilde por terminar en -l.'
     },
     {
       block: 'acentuacion',
@@ -386,7 +439,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'mesa',
       placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "mesa" (sin tilde porque acaba en vocal) e indica qué tipo de palabra es:',
+      q: 'Escribe "mesa" con tilde si corresponde e indica qué tipo de palabra es:',
       acceptWords: ['mesa'],
       acceptTypes: ['llana'],
       ok: 'mesa — llana',
@@ -399,14 +452,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras llanas',
       type: 'fill',
       prompt: 'futbol',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Pon tilde si corresponde y clasifica la palabra "futbol":',
       acceptWords: ['futbol', 'fútbol'],
       acceptTypes: ['llana'],
       ok: 'fútbol — llana',
       bad: ['futbol — aguda', 'fútbol — esdrújula', 'futbol — llana'],
-      e: '"Futbol" (fútbol) es llana y lleva tilde por terminar en -l.'
+      e: '"Fútbol" es llana y lleva tilde por terminar en -l.'
     },
     {
       block: 'acentuacion',
@@ -414,14 +467,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras llanas',
       type: 'fill',
       prompt: 'azucar',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Pon tilde si corresponde y clasifica la palabra "azucar":',
       acceptWords: ['azucar', 'azúcar'],
       acceptTypes: ['llana'],
       ok: 'azúcar — llana',
       bad: ['azucar — aguda', 'azúcar — esdrújula', 'azucar — llana'],
-      e: '"Azucar" (azúcar) es llana y lleva tilde porque termina en -r.'
+      e: '"Azúcar" es llana y lleva tilde porque termina en -r.'
     },
     {
       block: 'acentuacion',
@@ -429,14 +482,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras llanas',
       type: 'fill',
       prompt: 'album',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
       q: 'Pon tilde si corresponde y clasifica la palabra "album":',
       acceptWords: ['album', 'álbum'],
       acceptTypes: ['llana'],
       ok: 'álbum — llana',
       bad: ['album — aguda', 'álbum — esdrújula', 'album — llana'],
-      e: '"Album" (álbum) es llana y lleva tilde porque termina en -m.'
+      e: '"Álbum" es llana y lleva tilde porque termina en -m.'
     },
     {
       block: 'acentuacion',
@@ -444,14 +497,44 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras llanas',
       type: 'fill',
       prompt: 'examen',
-      placeholderWord: 'Escribe la palabra (sin tilde)',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "examen" (sin tilde porque acaba en -n) e indica de qué tipo es:',
+      q: 'Escribe "examen" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['examen'],
       acceptTypes: ['llana'],
       ok: 'examen — llana',
       bad: ['exámen — llana', 'examen — aguda', 'examen — esdrújula'],
       e: '"Examen" es llana y no lleva tilde porque termina en -n.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      type: 'fill',
+      prompt: 'debil',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "debil" con tilde si corresponde e indica de qué tipo es:',
+      acceptWords: ['debil', 'débil'],
+      acceptTypes: ['llana'],
+      ok: 'débil — llana',
+      bad: ['debil — aguda', 'débil — esdrújula', 'debil — llana'],
+      e: '"Débil" es llana y lleva tilde porque acaba en -l.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      type: 'fill',
+      prompt: 'joven',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "joven" con tilde si corresponde e indica de qué tipo es:',
+      acceptWords: ['joven'],
+      acceptTypes: ['llana'],
+      ok: 'joven — llana',
+      bad: ['jóven — llana', 'joven — aguda', 'joven — esdrújula'],
+      e: '"Joven" es llana y no lleva tilde porque acaba en -n.'
     },
     {
       block: 'acentuacion',
@@ -475,10 +558,19 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'acentuacion',
       subtopic: 'llanas',
       topic: 'Acentuación de palabras llanas',
-      q: 'Completa la oración del examen: "Mi primo juega muy bien al ___."',
+      q: 'Completa la oración: "Mi primo juega muy bien al ___ los viernes."',
       ok: 'fútbol',
       bad: ['almacén', 'helicóptero', 'sofá'],
       e: '"Fútbol" es palabra llana terminada en -l y lleva tilde.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      q: 'Completa la oración: "En el ___ pegamos las fotos del viaje."',
+      ok: 'álbum',
+      bad: ['almacén', 'sofá', 'reloj'],
+      e: '"Álbum" es palabra llana terminada en -m y lleva tilde.'
     },
     {
       block: 'acentuacion',
@@ -488,6 +580,15 @@ window.ASIGNATURAS_MODULOS.lengua = {
       ok: 'Fernández',
       bad: ['Belén', 'Álvaro', 'Mónica'],
       e: 'Fer-NÁN-dez es palabra llana terminada en -z y lleva tilde.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas · Apellidos',
+      q: '¿Por qué "López" y "Ramírez" llevan tilde?',
+      ok: 'Porque son palabras llanas acabadas en -z',
+      bad: ['Porque son agudas acabadas en -z', 'Porque son esdrújulas', 'Porque empiezan por mayúscula'],
+      e: 'Tanto "López" como "Ramírez" tienen la sílaba tónica en la penúltima sílaba y acaban en -z.'
     },
     {
       block: 'acentuacion',
@@ -509,18 +610,29 @@ window.ASIGNATURAS_MODULOS.lengua = {
     },
     {
       block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas · Singular de plurales',
+      q: 'Juego singular/plural: ¿Cómo se escribe en singular "resúmenes"?',
+      ok: 'resumen (sin tilde, porque es llana acabada en -n)',
+      bad: ['resúmen (con tilde)', 'resumén (aguda con tilde)', 'resumenes'],
+      e: 'Al quitar -es queda "resumen": llana acabada en -n, sin tilde.'
+    },
+
+    // ================= ESDRÚJULAS (12 preguntas) =================
+    {
+      block: 'acentuacion',
       subtopic: 'esdrujulas',
       topic: 'Acentuación de palabras esdrújulas',
       type: 'fill',
       prompt: 'lampara',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "lampara" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "lampara" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['lampara', 'lámpara'],
       acceptTypes: ['esdrujula', 'esdrújula'],
       ok: 'lámpara — esdrújula',
       bad: ['lampara — llana', 'lámpara — aguda', 'lampara — esdrújula'],
-      e: '"Lampara" (lámpara) es esdrújula y lleva tilde siempre.'
+      e: '"Lámpara" es esdrújula y lleva tilde siempre.'
     },
     {
       block: 'acentuacion',
@@ -528,14 +640,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras esdrújulas',
       type: 'fill',
       prompt: 'pajaro',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "pajaro" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "pajaro" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['pajaro', 'pájaro'],
       acceptTypes: ['esdrujula', 'esdrújula'],
       ok: 'pájaro — esdrújula',
       bad: ['pajaro — llana', 'pájaro — aguda', 'pajaro — esdrújula'],
-      e: '"Pajaro" (pájaro) es esdrújula y lleva tilde siempre en la antepenúltima sílaba.'
+      e: '"Pájaro" es esdrújula y lleva tilde siempre en la antepenúltima sílaba.'
     },
     {
       block: 'acentuacion',
@@ -543,14 +655,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras esdrújulas',
       type: 'fill',
       prompt: 'sabado',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "sabado" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "sabado" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['sabado', 'sábado'],
       acceptTypes: ['esdrujula', 'esdrújula'],
       ok: 'sábado — esdrújula',
       bad: ['sabado — aguda', 'sábado — llana', 'sabado — esdrújula'],
-      e: '"Sabado" (sábado) es esdrújula y lleva tilde en la antepenúltima sílaba.'
+      e: '"Sábado" es esdrújula y lleva tilde en la antepenúltima sílaba.'
     },
     {
       block: 'acentuacion',
@@ -558,14 +670,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras esdrújulas',
       type: 'fill',
       prompt: 'jovenes',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "jovenes" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      q: 'Escribe "jovenes" con tilde si corresponde e indica de qué tipo es:',
       acceptWords: ['jovenes', 'jóvenes'],
       acceptTypes: ['esdrujula', 'esdrújula'],
       ok: 'jóvenes — esdrújula',
       bad: ['jovenes — llana', 'jóvenes — aguda', 'jovenes — esdrújula'],
-      e: '"Jovenes" (jóvenes) es esdrújula y lleva tilde en la antepenúltima sílaba.'
+      e: '"Jóvenes" es esdrújula y lleva tilde en la antepenúltima sílaba.'
     },
     {
       block: 'acentuacion',
@@ -573,14 +685,14 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras esdrújulas',
       type: 'fill',
       prompt: 'musica',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "musica" con su tilde correspondiente e indica qué tipo de palabra es:',
+      q: 'Escribe "musica" con tilde si corresponde e indica qué tipo de palabra es:',
       acceptWords: ['musica', 'música'],
       acceptTypes: ['esdrujula', 'esdrújula'],
       ok: 'música — esdrújula',
       bad: ['musica — aguda', 'música — llana', 'musica — esdrújula'],
-      e: '"Musica" (música) es esdrújula y todas las palabras esdrújulas llevan tilde.'
+      e: '"Música" es esdrújula y todas las palabras esdrújulas llevan tilde.'
     },
     {
       block: 'acentuacion',
@@ -588,14 +700,29 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Acentuación de palabras esdrújulas',
       type: 'fill',
       prompt: 'brujula',
-      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
       placeholderType: 'aguda, llana o esdrújula',
-      q: 'Escribe "brujula" con su tilde e indica qué tipo de palabra es:',
+      q: 'Escribe "brujula" con tilde si corresponde e indica qué tipo de palabra es:',
       acceptWords: ['brujula', 'brújula'],
       acceptTypes: ['esdrujula', 'esdrújula'],
       ok: 'brújula — esdrújula',
       bad: ['brujula — aguda', 'brújula — llana', 'brujula — esdrújula'],
-      e: '"Brujula" (brújula) es palabra esdrújula y lleva tilde en la antepenúltima sílaba.'
+      e: '"Brújula" es palabra esdrújula y lleva tilde en la antepenúltima sílaba.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      type: 'fill',
+      prompt: 'libelula',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "libelula" con tilde si corresponde e indica qué tipo de palabra es:',
+      acceptWords: ['libelula', 'libélula'],
+      acceptTypes: ['esdrujula', 'esdrújula'],
+      ok: 'libélula — esdrújula',
+      bad: ['libelula — aguda', 'libélula — llana', 'libelula — esdrújula'],
+      e: '"Libélula" es palabra esdrújula y lleva tilde en la antepenúltima sílaba.'
     },
     {
       block: 'acentuacion',
@@ -619,10 +746,19 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'acentuacion',
       subtopic: 'esdrujulas',
       topic: 'Acentuación de palabras esdrújulas',
-      q: 'Completa la oración del examen: "El ___ aterrizó en la pista."',
+      q: 'Completa la oración: "El ___ aterrizó suavemente en la pista."',
       ok: 'helicóptero',
       bad: ['fútbol', 'almacén', 'lápiz'],
       e: '"Helicóptero" es palabra esdrújula y lleva tilde en la antepenúltima sílaba.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      q: 'Completa la oración: "Paramos en el cruce porque el ___ estaba en rojo."',
+      ok: 'semáforo',
+      bad: ['camión', 'fútbol', 'reloj'],
+      e: '"Semáforo" es esdrújula y lleva tilde en la antepenúltima sílaba.'
     },
     {
       block: 'acentuacion',
@@ -633,6 +769,8 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['camión', 'fútbol', 'reloj'],
       e: 'Se-MÁ-fo-ro tiene la sílaba tónica en la antepenúltima sílaba: es esdrújula y lleva tilde.'
     },
+
+    // ================= DIPTONGOS E HIATOS (7 preguntas) =================
     {
       block: 'acentuacion',
       subtopic: 'diptongos_hiatos',
@@ -661,6 +799,44 @@ window.ASIGNATURAS_MODULOS.lengua = {
       e: 'En "baúl" las vocales se separan en dos sílabas (ba-úl): es un hiato con tilde en la ú.'
     },
     {
+      block: 'acentuacion',
+      subtopic: 'diptongos_hiatos',
+      topic: 'Diptongos e hiatos',
+      q: 'Juego diptongo o hiato: ¿Cómo se separa en sílabas la palabra "teatro"?',
+      ok: 'te-a-tro (hiato)',
+      bad: ['tea-tro (diptongo)', 'teat-ro (diptongo)', 'te-at-ro (esdrújula)'],
+      e: 'La "e" y la "a" son dos vocales abiertas y se separan en sílabas distintas: te-a-tro (hiato).'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'diptongos_hiatos',
+      topic: 'Diptongos e hiatos',
+      q: 'Juego diptongo o hiato: ¿Cuál de estas palabras contiene un DIPTONGO?',
+      ok: 'puerta',
+      bad: ['poeta', 'aéreo', 'baúl'],
+      e: 'Puer-ta une "ue" en una misma sílaba formando un diptongo.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'diptongos_hiatos',
+      topic: 'Diptongos e hiatos',
+      q: '¿Cuáles son las vocales abiertas en español?',
+      ok: 'a, e, o',
+      bad: ['i, u', 'a, i, u', 'e, o, u'],
+      e: 'Las vocales abiertas (o fuertes) son a, e, o; las cerradas (o débiles) son i, u.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'diptongos_hiatos',
+      topic: 'Diptongos e hiatos',
+      q: '¿Cuál de estas palabras forma un HIATO?',
+      ok: 'alegría',
+      bad: ['ciudad', 'peine', 'cielo'],
+      e: 'A-le-grí-a separa la "i" y la "a" en sílabas distintas (hiato) con tilde en la "í".'
+    },
+
+    // ================= ORTOGRAFÍA 4º (10 preguntas) =================
+    {
       block: 'ortografia',
       subtopic: 'ortografia',
       topic: 'Ortografía · 4º Primaria',
@@ -668,7 +844,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'equipaje',
       placeholderWord: 'Escribe la palabra correcta',
       placeholderType: '',
-      q: 'Juego de ortografía: Escribe correctamente la palabra terminada en -aje que significa maletas o bultos:',
+      q: 'Completa la oración con la palabra terminada en -aje: "Subimos todo el ___ al maletero antes de salir."',
       acceptWords: ['equipaje'],
       acceptTypes: [],
       ok: 'equipaje',
@@ -680,15 +856,75 @@ window.ASIGNATURAS_MODULOS.lengua = {
       subtopic: 'ortografia',
       topic: 'Ortografía · 4º Primaria',
       type: 'fill',
+      prompt: 'garaje',
+      placeholderWord: 'Escribe la palabra correcta',
+      placeholderType: '',
+      q: 'Completa la oración con la palabra terminada en -aje: "Guardamos el coche en el ___ de casa."',
+      acceptWords: ['garaje'],
+      acceptTypes: [],
+      ok: 'garaje',
+      bad: ['garáje', 'garagje', 'garaxe'],
+      e: 'Las palabras acabadas en -aje se escriben con j: garaje.'
+    },
+    {
+      block: 'ortografia',
+      subtopic: 'ortografia',
+      topic: 'Ortografía · 4º Primaria',
+      type: 'fill',
       prompt: 'escribir',
       placeholderWord: 'Escribe la palabra correcta',
       placeholderType: '',
-      q: 'Juego de ortografía: Escribe el verbo acabado en -bir que significa redactar en papel o pantalla:',
+      q: 'Completa la oración con el verbo acabado en -bir: "En clase vamos a ___ un cuento corto."',
       acceptWords: ['escribir'],
       acceptTypes: [],
       ok: 'escribir',
       bad: ['escrivir', 'eskribir', 'escribír'],
       e: 'Los verbos acabados en -bir se escriben con b (salvo hervir, servir y vivir).'
+    },
+    {
+      block: 'ortografia',
+      subtopic: 'ortografia',
+      topic: 'Ortografía · 4º Primaria',
+      type: 'fill',
+      prompt: 'recibir',
+      placeholderWord: 'Escribe la palabra correcta',
+      placeholderType: '',
+      q: 'Completa la oración con el verbo acabado en -bir: "Mañana vamos a ___ una visita muy especial."',
+      acceptWords: ['recibir'],
+      acceptTypes: [],
+      ok: 'recibir',
+      bad: ['recivir', 'resivir', 'recibír'],
+      e: 'Los verbos acabados en -bir se escriben con b: recibir.'
+    },
+    {
+      block: 'ortografia',
+      subtopic: 'ortografia',
+      topic: 'Ortografía · 4º Primaria',
+      type: 'fill',
+      prompt: 'suave',
+      placeholderWord: 'Escribe la palabra correcta',
+      placeholderType: '',
+      q: 'Completa la oración con el adjetivo acabado en -ave: "Este jersey de lana es muy ___ al tacto."',
+      acceptWords: ['suave'],
+      acceptTypes: [],
+      ok: 'suave',
+      bad: ['suabe', 'suavee', 'suábe'],
+      e: 'Los adjetivos acabados en -avo, -ave, -ivo se escriben con v: suave.'
+    },
+    {
+      block: 'ortografia',
+      subtopic: 'ortografia',
+      topic: 'Ortografía · 4º Primaria',
+      type: 'fill',
+      prompt: 'hormiga',
+      placeholderWord: 'Escribe la palabra correcta',
+      placeholderType: '',
+      q: 'Completa la oración con una palabra que empieza por horm-: "Una pequeña ___ cargaba una miga de pan."',
+      acceptWords: ['hormiga'],
+      acceptTypes: [],
+      ok: 'hormiga',
+      bad: ['ormiga', 'hormíga', 'ormíga'],
+      e: 'Las palabras que empiezan por hum-, horm- e hist- se escriben con h: hormiga.'
     },
     {
       block: 'ortografia',
@@ -703,16 +939,36 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'ortografia',
       subtopic: 'ortografia',
       topic: 'Ortografía · 4º Primaria',
+      q: 'Completa la frase: "El agua está hirviendo en la olla, pero el verbo vivir se escribe con ___."',
+      ok: 'v (es una de las excepciones de los verbos en -bir)',
+      bad: ['b (porque acaba en -ir)', 'j', 'h'],
+      e: 'Los verbos en -bir llevan b, excepto hervir, servir y vivir (que van con v).'
+    },
+    {
+      block: 'ortografia',
+      subtopic: 'ortografia',
+      topic: 'Ortografía · 4º Primaria',
       q: 'Juego de puntuación: ¿Qué signo se escribe tras el saludo de una carta ("Querida Ana___")?',
       ok: 'Dos puntos (:)',
       bad: ['Punto y coma (;)', 'Signo de exclamación único', 'Comillas'],
       e: 'Tras el saludo de una carta se escriben dos puntos (:) y se empieza en la línea siguiente.'
     },
     {
+      block: 'ortografia',
+      subtopic: 'ortografia',
+      topic: 'Ortografía · 4º Primaria',
+      q: '¿Qué opción completa bien: "___ un golpe fuerte y ___ que avisar al técnico"?',
+      ok: 'Hubo / tuvo',
+      bad: ['Ubo / tubo', 'Hubo / tubo', 'Ubo / tuvo'],
+      e: '"Hubo" (del verbo haber) lleva h y b; "tuvo" (del verbo tener) va con v.'
+    },
+
+    // ================= DEMOSTRATIVOS (13 preguntas) =================
+    {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
-      q: 'Analiza el demostrativo en el examen "este libro":',
+      q: 'Analiza el demostrativo en "este libro":',
       ok: 'Determinante demostrativo, masculino, singular, cercania',
       bad: ['Determinante demostrativo, femenino, plural, lejania', 'Determinante demostrativo, masculino, singular, distancia media', 'Determinante posesivo, masculino, singular'],
       e: '"Este" acompaña a "libro" (masculino, singular) e indica cercanía.'
@@ -721,7 +977,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
-      q: 'Analiza el demostrativo en el examen "aquellas montañas":',
+      q: 'Analiza el demostrativo en "aquellas montañas":',
       ok: 'Determinante demostrativo, femenino, plural, lejania',
       bad: ['Determinante demostrativo, masculino, plural, cercania', 'Determinante demostrativo, femenino, singular, distancia media', 'Determinante demostrativo, femenino, plural, cercania'],
       e: '"Aquellas" concuerda con "montañas" (femenino, plural) e indica lejanía.'
@@ -730,7 +986,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
-      q: 'Analiza el demostrativo en el examen "ese balon":',
+      q: 'Analiza el demostrativo en "ese balon":',
       ok: 'Determinante demostrativo, masculino, singular, distancia media',
       bad: ['Determinante demostrativo, masculino, singular, cercania', 'Determinante demostrativo, femenino, singular, lejania', 'Determinante demostrativo, masculino, plural, distancia media'],
       e: '"Ese" acompaña a "balón" (masculino, singular) e indica distancia media.'
@@ -739,10 +995,28 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
-      q: 'Analiza el demostrativo en el examen "estas zapatillas":',
+      q: 'Analiza el demostrativo en "estas zapatillas":',
       ok: 'Determinante demostrativo, femenino, plural, cercania',
       bad: ['Determinante demostrativo, femenino, plural, lejania', 'Determinante demostrativo, masculino, plural, cercania', 'Determinante demostrativo, femenino, singular, distancia media'],
       e: '"Estas" concuerda con "zapatillas" (femenino, plural) e indica cercanía.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: 'Analiza el demostrativo en "aquel regalo":',
+      ok: 'Determinante demostrativo, masculino, singular, lejanía',
+      bad: ['Determinante demostrativo, femenino, singular, cercanía', 'Determinante demostrativo, masculino, plural, distancia media', 'Determinante posesivo, masculino, singular'],
+      e: '"Aquel" acompaña a "regalo" (masculino, singular) e indica lejanía.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: 'Analiza el demostrativo en "esa bicicleta":',
+      ok: 'Determinante demostrativo, femenino, singular, distancia media',
+      bad: ['Determinante demostrativo, masculino, singular, cercanía', 'Determinante demostrativo, femenino, plural, lejanía', 'Determinante demostrativo, femenino, singular, cercanía'],
+      e: '"Esa" concuerda con "bicicleta" (femenino, singular) e indica distancia media.'
     },
     {
       block: 'gramatica',
@@ -784,11 +1058,31 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
+      q: 'Completa la frase: "Cruza por ___ paso de peatones que ves ahí delante."',
+      ok: 'ese',
+      bad: ['aquellas', 'estas', 'aquellos'],
+      e: '"Ese" concuerda con "paso" (masculino singular) e indica distancia media.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: 'Completa la frase: "___ nubes que se ven a lo lejos anuncian lluvia."',
+      ok: 'Aquellas',
+      bad: ['Este', 'Ese', 'Estos'],
+      e: '"Aquellas" concuerda con "nubes" (femenino plural) e indica lejanía.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
       q: 'Juego de distancias: ¿Qué demostrativo indica LEJANÍA en masculino singular?',
       ok: 'aquel',
       bad: ['este', 'ese', 'aquellas'],
       e: '"Aquel" es demostrativo de lejanía, masculino y singular.'
     },
+
+    // ================= POSESIVOS (12 preguntas) =================
     {
       block: 'gramatica',
       subtopic: 'posesivos',
@@ -797,7 +1091,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'sus',
       placeholderWord: 'Escribe el posesivo',
       placeholderType: '',
-      q: 'Completa el hueco del examen: "Ayer vimos a Carlos y a Jimena con ___ (de ellos/ellas) mochilas."',
+      q: 'Completa el hueco: "Ayer vimos a Carlos y a Jimena con ___ mochilas en la espalda."',
       acceptWords: ['sus'],
       acceptTypes: [],
       ok: 'sus',
@@ -812,7 +1106,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'tu',
       placeholderWord: 'Escribe el posesivo',
       placeholderType: '',
-      q: 'Completa el hueco del examen: "¿Has traído ___ (de ti) estuche de colores?"',
+      q: 'Completa el hueco: "¿Has traído ___ estuche de colores para plástica?"',
       acceptWords: ['tu'],
       acceptTypes: [],
       ok: 'tu',
@@ -827,7 +1121,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'nuestra',
       placeholderWord: 'Escribe el posesivo',
       placeholderType: '',
-      q: 'Completa el hueco del examen: "En ___ (de nosotros) casa tenemos un perro muy juguetón."',
+      q: 'Completa el hueco: "En ___ casa tenemos un perro muy juguetón."',
       acceptWords: ['nuestra'],
       acceptTypes: [],
       ok: 'nuestra',
@@ -842,12 +1136,72 @@ window.ASIGNATURAS_MODULOS.lengua = {
       prompt: 'su',
       placeholderWord: 'Escribe el posesivo',
       placeholderType: '',
-      q: 'Completa el hueco del examen: "Marta perdió ___ (de ella) chaqueta azul en el patio."',
+      q: 'Completa el hueco: "Marta perdió ___ chaqueta azul en el patio."',
       acceptWords: ['su'],
       acceptTypes: [],
       ok: 'su',
       bad: ['tu', 'nuestra', 'mis'],
       e: 'Para un poseedor de tercera persona (ella) delante de "chaqueta" corresponde "su".'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      type: 'fill',
+      prompt: 'nuestro',
+      placeholderWord: 'Escribe el posesivo',
+      placeholderType: '',
+      q: 'Completa el hueco: "Todos los alumnos cuidamos ___ colegio cada día."',
+      acceptWords: ['nuestro'],
+      acceptTypes: [],
+      ok: 'nuestro',
+      bad: ['tus', 'vuestras', 'su'],
+      e: 'Delante de "colegio" (masculino singular) y para "nosotros" corresponde "nuestro".'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      type: 'fill',
+      prompt: 'mi',
+      placeholderWord: 'Escribe el posesivo',
+      placeholderType: '',
+      q: 'Completa el hueco: "Dejé ___ maleta preparada junto a la puerta."',
+      acceptWords: ['mi'],
+      acceptTypes: [],
+      ok: 'mi',
+      bad: ['nuestros', 'vuestras', 'sus'],
+      e: 'Para un poseedor (yo) delante de "maleta" corresponde "mi".'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      type: 'fill',
+      prompt: 'vuestras',
+      placeholderWord: 'Escribe el posesivo',
+      placeholderType: '',
+      q: 'Completa el hueco: "Vosotros ya habéis inflado ___ bicicletas para la excursión."',
+      acceptWords: ['vuestras'],
+      acceptTypes: [],
+      ok: 'vuestras',
+      bad: ['mi', 'su', 'nuestro'],
+      e: 'Para varios poseedores de segunda persona (vosotros) y "bicicletas" (femenino plural) corresponde "vuestras".'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      type: 'fill',
+      prompt: 'mis',
+      placeholderWord: 'Escribe el posesivo',
+      placeholderType: '',
+      q: 'Completa el hueco: "He regado ___ plantas del balcón esta tarde."',
+      acceptWords: ['mis'],
+      acceptTypes: [],
+      ok: 'mis',
+      bad: ['tu', 'nuestro', 'su'],
+      e: 'Delante de "plantas" (plural) y para "yo" corresponde "mis".'
     },
     {
       block: 'gramatica',
@@ -871,11 +1225,22 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'gramatica',
       subtopic: 'posesivos',
       topic: 'Los posesivos',
-      q: '¿Qué oración cumple la condición del examen (determinante posesivo plural + palabra aguda con tilde)?',
-      ok: 'Nuestros amigos llegaron en camion puntual.',
-      bad: ['Mi hermano juega en el parque.', 'Aquel arbol tiene hojas verdes.', 'Estas zapatillas son azules.'],
-      e: '"Nuestros" es determinante posesivo plural y "camión" es palabra aguda con tilde.'
+      q: '¿Qué oración contiene un determinante posesivo plural?',
+      ok: 'Nuestros amigos llegaron en camión puntual.',
+      bad: ['Mi hermano juega en el parque.', 'Aquel árbol tiene hojas verdes.', 'Estas zapatillas son azules.'],
+      e: '"Nuestros" es determinante posesivo masculino plural.'
     },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      q: '¿Cuál es el determinante posesivo femenino plural de varios poseedores (nosotros)?',
+      ok: 'nuestras',
+      bad: ['nuestros', 'vuestro', 'sus'],
+      e: '"Nuestras" concuerda en género femenino y número plural (ej.: nuestras amigas).'
+    },
+
+    // ================= VERBOS, PRONOMBRES Y SINTAXIS (6 preguntas) =================
     {
       block: 'gramatica',
       subtopic: 'verbos_sintaxis',
@@ -890,6 +1255,21 @@ window.ASIGNATURAS_MODULOS.lengua = {
       ok: 'Mis abuelos',
       bad: ['viven en Alicante', 'Alicante', 'viven'],
       e: '¿Quiénes viven en Alicante? Mis abuelos (sujeto).'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'verbos_sintaxis',
+      topic: 'Verbos, pronombres y sintaxis',
+      type: 'fill',
+      prompt: 'El perro',
+      placeholderWord: 'Escribe el sujeto',
+      placeholderType: '',
+      q: 'Juego de sintaxis: Escribe el SUJETO de la oración "El perro ladra en el jardín":',
+      acceptWords: ['el perro', 'perro'],
+      acceptTypes: [],
+      ok: 'El perro',
+      bad: ['ladra en el jardín', 'el jardín', 'ladra'],
+      e: '¿Quién ladra en el jardín? El perro (sujeto).'
     },
     {
       block: 'gramatica',
@@ -910,60 +1290,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
       e: '"Aquí" indica lugar y es un adverbio invariable.'
     },
     {
-      block: 'vocabulario',
-      subtopic: 'vocabulario',
-      topic: 'Vocabulario y Literatura',
-      q: '¿Qué recurso literario aparece en: "Los arboles bailaban alegres con la brisa"?',
-      ok: 'Personificacion',
-      bad: ['Comparacion', 'Adivinanza', 'Refran'],
-      e: 'Atribuye una acción humana (bailar alegres) a los árboles.'
-    },
-    {
-      block: 'vocabulario',
-      subtopic: 'vocabulario',
-      topic: 'Vocabulario y Literatura',
-      q: 'Juego de recursos literarios: ¿Qué recurso aparece en "Sus ojos brillaban como estrellas"?',
-      ok: 'Comparacion (símil)',
-      bad: ['Personificacion', 'Trabalenguas', 'Acróstico'],
-      e: 'Compara los ojos con estrellas utilizando el nexo "como".'
-    },
-    {
-      block: 'acentuacion',
-      subtopic: 'diptongos_hiatos',
-      topic: 'Diptongos e hiatos',
-      q: 'Juego diptongo o hiato: ¿Cómo se separa en sílabas la palabra "teatro"?',
-      ok: 'te-a-tro (hiato)',
-      bad: ['tea-tro (diptongo)', 'teat-ro (diptongo)', 'te-at-ro (esdrújula)'],
-      e: 'La "e" y la "a" son dos vocales abiertas y se separan en sílabas distintas: te-a-tro (hiato).'
-    },
-    {
-      block: 'acentuacion',
-      subtopic: 'diptongos_hiatos',
-      topic: 'Diptongos e hiatos',
-      q: 'Juego diptongo o hiato: ¿Cuál de estas palabras contiene un DIPTONGO?',
-      ok: 'puerta',
-      bad: ['poeta', 'aéreo', 'baúl'],
-      e: 'Puer-ta une "ue" en una misma sílaba formando un diptongo.'
-    },
-    {
-      block: 'gramatica',
-      subtopic: 'demostrativos',
-      topic: 'Los demostrativos',
-      q: 'Analiza el demostrativo en "aquel regalo":',
-      ok: 'Determinante demostrativo, masculino, singular, lejanía',
-      bad: ['Determinante demostrativo, femenino, singular, cercanía', 'Determinante demostrativo, masculino, plural, distancia media', 'Determinante posesivo, masculino, singular'],
-      e: '"Aquel" acompaña a "regalo" (masculino, singular) e indica lejanía.'
-    },
-    {
-      block: 'gramatica',
-      subtopic: 'posesivos',
-      topic: 'Los posesivos',
-      q: '¿Cuál es el determinante posesivo femenino plural de varios poseedores (nosotros)?',
-      ok: 'nuestras',
-      bad: ['nuestros', 'vuestro', 'sus'],
-      e: '"Nuestras" concuerda en género femenino y número plural (ej.: nuestras amigas).'
-    },
-    {
       block: 'gramatica',
       subtopic: 'verbos_sintaxis',
       topic: 'Verbos, pronombres y sintaxis',
@@ -973,6 +1299,35 @@ window.ASIGNATURAS_MODULOS.lengua = {
       e: 'El núcleo del predicado es siempre el verbo de la oración: "leen".'
     },
     {
+      block: 'gramatica',
+      subtopic: 'verbos_sintaxis',
+      topic: 'Verbos, pronombres y sintaxis',
+      q: '¿Cuál de estas palabras es un PRONOMBRE PERSONAL?',
+      ok: 'nosotros',
+      bad: ['nuestro', 'este', 'ayer'],
+      e: '"Nosotros" es pronombre personal de primera persona del plural.'
+    },
+
+    // ================= VOCABULARIO Y LITERATURA (5 preguntas) =================
+    {
+      block: 'vocabulario',
+      subtopic: 'vocabulario',
+      topic: 'Vocabulario y Literatura',
+      q: '¿Qué recurso literario aparece en: "Los árboles bailaban alegres con la brisa"?',
+      ok: 'Personificación',
+      bad: ['Comparación', 'Adivinanza', 'Refrán'],
+      e: 'Atribuye una acción humana (bailar alegres) a los árboles.'
+    },
+    {
+      block: 'vocabulario',
+      subtopic: 'vocabulario',
+      topic: 'Vocabulario y Literatura',
+      q: 'Juego de recursos literarios: ¿Qué recurso aparece en "Sus ojos brillaban como estrellas"?',
+      ok: 'Comparación (símil)',
+      bad: ['Personificación', 'Trabalenguas', 'Acróstico'],
+      e: 'Compara los ojos con estrellas utilizando el nexo "como".'
+    },
+    {
       block: 'vocabulario',
       subtopic: 'vocabulario',
       topic: 'Vocabulario y Literatura',
@@ -980,11 +1335,30 @@ window.ASIGNATURAS_MODULOS.lengua = {
       ok: 'tubo / tuvo',
       bad: ['rápido / veloz', 'alto / bajo', 'sol / luna'],
       e: '"Tubo" y "tuvo" suenan igual al pronunciarse, pero se escriben distinto y tienen distinto significado.'
+    },
+    {
+      block: 'vocabulario',
+      subtopic: 'vocabulario',
+      topic: 'Vocabulario y Literatura',
+      q: '¿Qué palabra es POLISÉMICA (tiene varios significados)?',
+      ok: 'banco',
+      bad: ['helicóptero', 'brújula', 'semáforo'],
+      e: '"Banco" puede ser un asiento, un lugar donde se guarda dinero o un grupo de peces.'
+    },
+    {
+      block: 'vocabulario',
+      subtopic: 'vocabulario',
+      topic: 'Vocabulario y Literatura',
+      q: '¿Qué palabra lleva un PREFIJO que indica negación o contrariedad?',
+      ok: 'desorden',
+      bad: ['panadero', 'librería', 'camión'],
+      e: 'El prefijo "des-" va delante de "orden" y expresa lo contrario.'
     }
   ],
 
   _lastFilterKey: '',
-  _seenByFilter: {},
+  _queueByFilter: {},
+  _lastQuestionObj: null,
 
   _normalizeFilterKey: function (filterInput) {
     if (!filterInput) return '__all__';
@@ -999,6 +1373,31 @@ window.ASIGNATURAS_MODULOS.lengua = {
       return parts.join('|') || '__all__';
     }
     return '__all__';
+  },
+
+  _shuffleArray: function (arr, shuffleFn) {
+    if (typeof shuffleFn === 'function') {
+      return shuffleFn(arr.slice());
+    }
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  },
+
+  _buildFreshQueue: function (pool, shuffleFn, avoidFirstItem) {
+    const queue = this._shuffleArray(pool, shuffleFn);
+    if (avoidFirstItem && queue.length > 1 && queue[0] === avoidFirstItem) {
+      const swapIdx = 1 + Math.floor(Math.random() * (queue.length - 1));
+      const tmp = queue[0];
+      queue[0] = queue[swapIdx];
+      queue[swapIdx] = tmp;
+    }
+    return queue;
   },
 
   _resolvePool: function (filterInput) {
@@ -1066,9 +1465,11 @@ window.ASIGNATURAS_MODULOS.lengua = {
   },
 
   startTopicPractice: function (filterInput) {
+    const utils = window.APP_UTILS || {};
     const key = this._normalizeFilterKey(filterInput);
+    const pool = this._resolvePool(filterInput);
     this._lastFilterKey = key;
-    this._seenByFilter[key] = new Set();
+    this._queueByFilter[key] = this._buildFreshQueue(pool, utils.shuffle, this._lastQuestionObj);
     return this.generateQuestion(filterInput);
   },
 
@@ -1095,32 +1496,28 @@ window.ASIGNATURAS_MODULOS.lengua = {
       wordCorrect: wOk,
       typeCorrect: tOk,
       expected: question.ok,
-      explanation: question.explanation
+      explanation: question.explanation || question.e
     };
   },
 
   generateQuestion: function (filterInput) {
-    const { pick, shuffle } = window.APP_UTILS;
+    const utils = window.APP_UTILS || {};
     const pool = this._resolvePool(filterInput);
     const key = this._normalizeFilterKey(filterInput);
 
-    if (key !== this._lastFilterKey) {
+    if (key !== this._lastFilterKey || !Array.isArray(this._queueByFilter[key])) {
       this._lastFilterKey = key;
-      this._seenByFilter[key] = new Set();
+      this._queueByFilter[key] = this._buildFreshQueue(pool, utils.shuffle, this._lastQuestionObj);
     }
 
-    const seen = this._seenByFilter[key];
-    let candidates = pool.filter((_, idx) => !seen.has(idx));
-    if (candidates.length === 0) {
-      seen.clear();
-      candidates = pool;
+    let queue = this._queueByFilter[key];
+    if (queue.length === 0) {
+      queue = this._buildFreshQueue(pool, utils.shuffle, this._lastQuestionObj);
+      this._queueByFilter[key] = queue;
     }
 
-    const it = pick(candidates);
-    const poolIdx = pool.indexOf(it);
-    if (poolIdx !== -1) {
-      seen.add(poolIdx);
-    }
+    const it = queue.pop();
+    this._lastQuestionObj = it;
 
     if (it.type === 'fill') {
       return {
@@ -1140,7 +1537,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       };
     }
 
-    const opts = shuffle([it.ok, it.bad[0], it.bad[1], it.bad[2]]);
+    const opts = this._shuffleArray([it.ok, it.bad[0], it.bad[1], it.bad[2]], utils.shuffle);
     return {
       subject: 'lengua',
       block: it.block,

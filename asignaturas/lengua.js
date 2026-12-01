@@ -1,14 +1,19 @@
 /* =========================================================================
    ASIGNATURA: LENGUA CASTELLANA · 4º PRIMARIA (asignaturas/lengua.js)
    - Acentuación (agudas, llanas, esdrújulas), diptongos e hiatos, ortografía
-     (b/v, g/j, h, ll/y, puntuación), categorías gramaticales, verbo (presente,
-     pasado, futuro), sujeto y predicado, polisemia, homófonas, prefijos/sufijos.
+     (b/v, g/j, h, ll/y, puntuación), categorías gramaticales (demostrativos,
+     posesivos, pronombres, adverbios, preposiciones), verbo (presente,
+     pasado, futuro), sujeto y predicado, polisemia, homófonas,
+     prefijos/sufijos y recursos literarios.
+   - Incluye bloques visuales con orientación/guías para repaso por temas y
+     ejercicios inspirados en las fichas de 4º Primaria sin perder el
+     contenido original existente.
    ========================================================================= */
 window.ASIGNATURAS_MODULOS.lengua = {
   id: 'lengua',
   name: 'Lengua',
   icon: '📝',
-  desc: 'Tildes, diptongos, verbos y sintaxis',
+  desc: 'Tildes, diptongos, demostrativos, posesivos, verbos y sintaxis',
   bg: 'bg-lengua',
 
   studyTitle: '📝 Repaso de Lengua · 4º Primaria',
@@ -16,21 +21,35 @@ window.ASIGNATURAS_MODULOS.lengua = {
     acentuacion: {
       label: '🎯 Acentuación e Hiatos',
       title: '🎯 Reglas de acentuación, diptongos e hiatos',
+      guide: {
+        type: 'syllable-stress',
+        caption: 'Orientación de sílaba tónica: AGUDAS (última) · LLANAS (penúltima) · ESDRÚJULAS (antepenúltima)',
+        svg: '<svg viewBox="0 0 360 72" width="100%" height="72" role="img" aria-label="Guía visual de sílaba tónica en agudas, llanas y esdrújulas"><rect x="6" y="8" width="108" height="56" rx="10" fill="#eef6ff" stroke="#3b82f6" stroke-width="1.5"/><text x="60" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">AGUDA</text><text x="34" y="46" text-anchor="middle" font-size="12" fill="#64748b">co</text><text x="56" y="46" text-anchor="middle" font-size="12" fill="#64748b">ra</text><rect x="70" y="33" width="34" height="20" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="87" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">ZÓN</text><rect x="126" y="8" width="108" height="56" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/><text x="180" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">LLANA</text><text x="150" y="46" text-anchor="middle" font-size="12" fill="#64748b">cés</text><rect x="136" y="33" width="28" height="20" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="150" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">CÉS</text><text x="180" y="46" text-anchor="middle" font-size="12" fill="#64748b">ped</text><rect x="246" y="8" width="108" height="56" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/><text x="300" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#a16207">ESDRÚJULA</text><rect x="253" y="33" width="32" height="20" rx="5" fill="#fef08a" stroke="#ca8a04"/><text x="269" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#713f12">BRÚ</text><text x="297" y="46" text-anchor="middle" font-size="12" fill="#64748b">ju</text><text x="320" y="46" text-anchor="middle" font-size="12" fill="#64748b">la</text></svg>'
+      },
       items: [
-        { es: 'Agudas (última sílaba tónica)', va: 'Llevan tilde si acaban en vocal, -n o -s (café, canción)' },
-        { es: 'Llanas (penúltima sílaba tónica)', va: 'Llevan tilde si NO acaban en vocal, -n ni -s (árbol, césped)' },
-        { es: 'Esdrújulas (antepenúltima sílaba)', va: 'Llevan tilde SIEMPRE (brújula, teléfono)' },
+        { es: 'Agudas (última sílaba tónica)', va: 'Llevan tilde si acaban en vocal, -n o -s (café, canción, bambú, menú, desván, almacén, esquí)' },
+        { es: 'Agudas sin tilde', va: 'No llevan tilde si acaban en otra consonante (amistad, color, andador, pared)' },
+        { es: 'Llanas (penúltima sílaba tónica)', va: 'Llevan tilde si NO acaban en vocal, -n ni -s (árbol, césped, néctar, portátil, tórax, alcázar, cárcel, versátil)' },
+        { es: 'Llanas sin tilde', va: 'No llevan tilde si acaban en vocal, -n o -s (amarillo, servilleta, jueves, examen, margen, joven, resumen)' },
+        { es: 'Singular de llanas en -ces / -es', va: 'Al pasar a singular often mantienen o pierden tilde según la regla (lápices → lápiz, márgenes → margen)' },
+        { es: 'Esdrújulas (antepenúltima sílaba)', va: 'Llevan tilde SIEMPRE (brújula, teléfono, helicóptero, lámpara, semáforo, libélula, público, sábado)' },
+        { es: 'Nombres propios esdrújulos', va: 'También llevan tilde siempre (Álvaro, Mónica, Ángeles, Íñigo, Bárbara, Mérida, Atlántida)' },
         { es: 'Vocales abiertas vs cerradas', va: 'Abiertas: a, e, o  ·  Cerradas: i, u' },
-        { es: 'Diptongo (dos vocales juntas)', va: 'Se pronuncian en la misma sílaba (cie-lo, cui-da-do)' },
-        { es: 'Hiato (dos vocales separadas)', va: 'Se separan en sílabas distintas (a-é-re-o, rí-o, pa-ís)' },
-        { es: 'Hiato con vocal cerrada tónica', va: 'Siempre lleva tilde (Ma-rí-a, ba-úl, grú-a)' }
+        { es: 'Diptongo (dos vocales juntas)', va: 'Se pronuncian en la misma sílaba (cie-lo, cui-da-do, ciu-dad, puer-ta, pei-ne, hue-vo)' },
+        { es: 'Hiato (dos vocales separadas)', va: 'Se separan en sílabas distintas (a-é-re-o, rí-o, pa-ís, po-e-ta, te-a-tro, a-le-grí-a)' },
+        { es: 'Hiato con vocal cerrada tónica', va: 'Siempre lleva tilde (Ma-rí-a, ba-úl, grú-a, pa-ís)' }
       ]
     },
     ortografia: {
       label: '✍️ Ortografía 4º',
       title: '✍️ Uso de B/V, G/J, H, LL/Y y signos de puntuación',
+      guide: {
+        type: 'orthography-compass',
+        caption: 'Pista rápida: fíjate en la terminación (-bir, -aje/-eje, -ivo) y en los pares homófonos',
+        svg: '<svg viewBox="0 0 360 64" width="100%" height="64" role="img" aria-label="Guía visual de ortografía"><rect x="10" y="8" width="164" height="48" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="92" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">B / V / G / J</text><text x="92" y="45" text-anchor="middle" font-size="11" fill="#475569">-bir (B) · -aje (J) · -ivo (V)</text><rect x="186" y="8" width="164" height="48" rx="10" fill="#fdf4ff" stroke="#c084fc" stroke-width="1.5"/><text x="268" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#6b21a8">PUNTUACIÓN Y PARES</text><text x="268" y="45" text-anchor="middle" font-size="11" fill="#7e22ce">Saludo carta → : · tubo / tuvo</text></svg>'
+      },
       items: [
-        { es: 'Verbos acabados en -bir', va: 'Con B (escribir, recibir) excepto hervir, servir y vivir' },
+        { es: 'Verbos acabados en -bir', va: 'Con B (escribir, recibir, subir) excepto hervir, servir y vivir' },
         { es: 'Adjetivos acabados en -avo, -ave, -ivo', va: 'Con V (suave, nuevo, deportivo, octavo)' },
         { es: 'Terminaciones -aje y -eje', va: 'Con J (equipaje, garaje, viaje, despeje)' },
         { es: 'Verbos acabados en -ger / -gir', va: 'Con G (coger, proteger, dirigir) excepto tejer y crujir' },
@@ -41,10 +60,20 @@ window.ASIGNATURAS_MODULOS.lengua = {
     },
     gramatica: {
       label: '🧩 Gramática y Oración',
-      title: '🧩 Clases de palabras, tiempos verbales, sujeto y predicado',
+      title: '🧩 Clases de palabras, demostrativos, posesivos, verbos y sintaxis',
+      guide: {
+        type: 'distance-scale',
+        caption: 'Orientación de distancia y pertenencia: CERCA (este) · MEDIA (ese) · LEJOS (aquel) · DUEÑO (mi/tu/su/nuestro/vuestro)',
+        svg: '<svg viewBox="0 0 360 68" width="100%" height="68" role="img" aria-label="Guía visual de distancia de demostrativos"><line x1="28" y1="36" x2="332" y2="36" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/><circle cx="48" cy="36" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="48" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">ESTE</text><text x="48" y="60" text-anchor="middle" font-size="10" fill="#1e40af">Cerca</text><circle cx="180" cy="36" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="180" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">ESE</text><text x="180" y="60" text-anchor="middle" font-size="10" fill="#92400e">Distancia media</text><circle cx="312" cy="36" r="14" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/><text x="312" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="#9d174d">AQUEL</text><text x="312" y="60" text-anchor="middle" font-size="10" fill="#9d174d">Lejanía</text></svg>'
+      },
       items: [
-        { es: 'Determinantes demostrativos', va: 'Este, ese, aquel (indican distancia)' },
-        { es: 'Determinantes posesivos', va: 'Mi, tu, su, nuestro, vuestro (indican pertenencia)' },
+        { es: 'Demostrativos · Cercanía', va: 'este, esta, estos, estas (indican que está cerca del hablante)' },
+        { es: 'Demostrativos · Distancia media', va: 'ese, esa, esos, esas (distancia intermedia)' },
+        { es: 'Demostrativos · Lejanía', va: 'aquel, aquella, aquellos, aquellas (lejos del hablante)' },
+        { es: 'Concordancia de demostrativos', va: 'Concuerdan en género y número con el sustantivo (estos guantes, aquellas cigüeñas, esta bicicleta, aquel regalo, ese monopatín)' },
+        { es: 'Posesivos · Formas singulares', va: 'Masculino: mi, tu, su, nuestro, vuestro, mío, tuyo, suyo · Femenino: mi, tu, su, nuestra, vuestra, mía, tuya, suya' },
+        { es: 'Posesivos · Formas plurales', va: 'Masculino: mis, tus, sus, nuestros, vuestros, míos, tuyos, suyos · Femenino: mis, tus, sus, nuestras, vuestras, mías, tuyas, suyas' },
+        { es: 'Posesivo vs. Pronombre personal', va: 'El posesivo acompaña o se refiere a posesión (tu perro, mi puerta); el pronombre sustituye al nombre (tú tienes, a mí)' },
         { es: 'Pronombres personales', va: 'Yo, tú, él/ella, nosotros/as, vosotros/as, ellos/as' },
         { es: 'Adverbios (palabras invariables)', va: 'Lugar (aquí), tiempo (ayer), modo (bien), cantidad (mucho)' },
         { es: 'Preposiciones más usadas', va: 'A, ante, bajo, con, contra, de, desde, en, entre, hacia, hasta, para, por, sin, sobre' },
@@ -77,12 +106,17 @@ window.ASIGNATURAS_MODULOS.lengua = {
         { q: '¿Cuál de estas palabras contiene un DIPTONGO (dos vocales en la misma sílaba)?', ok: 'ciudad', bad: ['poeta', 'teatro', 'alegría'], e: 'Ciu-dad une dos vocales cerradas (i + u) en una sola sílaba.' },
         { q: '¿Cuál de estas palabras contiene un HIATO (vocales en sílabas separadas)?', ok: 'baúl', bad: ['puerta', 'peine', 'huevo'], e: 'Ba-úl tiene vocal abierta (a) y vocal cerrada tónica (ú), por lo que se separan.' },
         { q: '¿Cuál de estas palabras es AGUDA y debe llevar tilde?', ok: 'corazón', bad: ['examen', 'volumen', 'reloj'], e: 'Co-ra-zón es aguda y acaba en -n, así que lleva tilde.' },
-        { q: '¿Cuál de estas palabras es LLANA sin tilde?', ok: 'examen', bad: ['árbol', 'azúcar', 'fácil'], e: 'E-xa-men es llana y acaba en -n, por lo tanto NO lleva tilde.' }
+        { q: '¿Cuál de estas palabras es AGUDA y NO lleva tilde?', ok: 'amistad', bad: ['bambú', 'menú', 'desván'], e: 'A-mis-tad es aguda y termina en -d (no en vocal, -n ni -s), por eso no lleva tilde.' },
+        { q: '¿Cuál de estas palabras es LLANA sin tilde?', ok: 'examen', bad: ['árbol', 'azúcar', 'fácil'], e: 'E-xa-men es llana y acaba en -n, por lo tanto NO lleva tilde.' },
+        { q: '¿Cuál de estas palabras LLANAS debe llevar tilde?', ok: 'néctar', bad: ['amarillo', 'servilleta', 'jueves'], e: 'Néc-tar es llana y acaba en -r (distinta de -n o -s), así que lleva tilde.' },
+        { q: '¿Cuál es el SINGULAR de la palabra llana "lápices"?', ok: 'lápiz', bad: ['lapiz', 'lápice', 'lápices'], e: 'El singular de "lápices" es "lápiz", palabra llana acabada en -z que lleva tilde.' },
+        { q: '¿Cuál de estas palabras es ESDRÚJULA (y lleva tilde siempre)?', ok: 'helicóptero', bad: ['camioneta', 'ordenador', 'pantalón'], e: 'He-li-cóp-te-ro tiene la sílaba tónica en la antepenúltima posición: es esdrújula.' },
+        { q: '¿Qué nombre propio está bien escrito con tilde por ser esdrújulo?', ok: 'Mónica', bad: ['Monica', 'Moníca', 'Móníca'], e: 'Mó-ni-ca es esdrújula y todos los nombres esdrújulos llevan tilde.' }
       ];
       const it = pick(items);
       const opts = shuffle([it.ok, it.bad[0], it.bad[1], it.bad[2]]);
       return {
-        subject: 'lengua', type: 'choice', topic: 'Acentuación · Diptongos e Hiatos',
+        subject: 'lengua', type: 'choice', topic: 'Acentuación · Agudas, Llanas, Esdrújulas e Hiatos',
         q: it.q, options: opts, answer: opts.indexOf(it.ok), explanation: it.e
       };
     } else if (cat === 2) {
@@ -103,6 +137,10 @@ window.ASIGNATURAS_MODULOS.lengua = {
     } else if (cat === 3) {
       const items = [
         { q: 'En la oración "Aquellos perros ladran mucho", ¿qué clase de palabra es "Aquellos"?', ok: 'Determinante demostrativo', bad: ['Determinante posesivo', 'Adverbio', 'Preposición'], e: '"Aquellos" indica lejanía respecto al sustantivo: es un determinante demostrativo.' },
+        { q: 'En el sintagma "esta bicicleta", ¿qué expresa el demostrativo "esta"?', ok: 'Cercanía, femenino, singular', bad: ['Lejanía, femenino, singular', 'Distancia media, masculino, plural', 'Cercanía, masculino, singular'], e: '"Esta" acompaña a "bicicleta" (femenino singular) e indica cercanía.' },
+        { q: '¿Qué demostrativo corresponde a distancia media, masculino y plural?', ok: 'esos', bad: ['aquellos', 'estos', 'esas'], e: 'Cercanía: estos · Distancia media: esos · Lejanía: aquellos.' },
+        { q: 'En "Dejad vuestras bicicletas en mi jardín", ¿cuáles son los posesivos?', ok: 'vuestras y mi', bad: ['dejad y jardín', 'bicicletas y en', 'vuestras y jardín'], e: '"Vuestras" y "mi" expresan pertenencia y acompañan a los sustantivos "bicicletas" y "jardín".' },
+        { q: '¿En qué oración aparece un POSESIVO y no un pronombre personal?', ok: 'Tu perro es muy cariñoso.', bad: ['Tú tienes un perro cariñoso.', 'Me han llamado a mí.', 'Él salió temprano.'], e: 'En "Tu perro", "tu" es un determinante posesivo; en "Tú tienes", "tú" es un pronombre personal.' },
         { q: 'En "Nosotros llegaremos mañana", ¿qué clase de palabra es "Nosotros"?', ok: 'Pronombre personal', bad: ['Sustantivo común', 'Adjetivo', 'Preposición'], e: '"Nosotros" sustituye al nombre de las personas que hablan: es un pronombre personal.' },
         { q: '¿En qué tiempo verbal está la forma "estudiábamos"?', ok: 'Pasado (pretérito imperfecto)', bad: ['Presente', 'Futuro', 'Infinitivo'], e: '"Estudiábamos" expresa una acción ocurrida en el pasado.' },
         { q: '¿Cuál de estas palabras es un ADVERBIO de tiempo?', ok: 'ayer', bad: ['rápido', 'mesa', 'desde'], e: '"Ayer" indica cuándo ocurre la acción y es invariable: adverbio de tiempo.' },
@@ -112,7 +150,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       const it = pick(items);
       const opts = shuffle([it.ok, it.bad[0], it.bad[1], it.bad[2]]);
       return {
-        subject: 'lengua', type: 'choice', topic: 'Gramática y Sintaxis',
+        subject: 'lengua', type: 'choice', topic: 'Gramática, Demostrativos, Posesivos y Sintaxis',
         q: it.q, options: opts, answer: opts.indexOf(it.ok), explanation: it.e
       };
     } else if (cat === 4) {

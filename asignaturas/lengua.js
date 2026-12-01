@@ -36,7 +36,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
         { es: 'Agudas · Regla sin tilde', va: 'No llevan tilde si terminan en otra consonante (amistad, color, andador, cortes, pared, reloj)' },
         { es: 'Llanas · Regla con tilde', va: 'Llevan tilde si terminan en consonante distinta de -n o -s (azucar/azúcar, arbol/árbol, debil/débil, nectar/néctar, portatil/portátil, torax/tórax, alcazar/alcázar, carcel/cárcel, versatil/versátil, futbol/fútbol, album/álbum, crater/cráter, comic/cómic, lapiz/lápiz, facil/fácil)' },
         { es: 'Llanas · Regla sin tilde', va: 'No llevan tilde si terminan en vocal, -n o -s (amarillo, servilleta, elegante, jueves, tomate, col, queso, uvas, examen, margen, joven, resumen, cuaderno, mesa)' },
-        { es: 'Apellidos llanos con tilde', va: 'Llevan tilde por acabar en -z: Ramirez/Ramírez, Lopez/López, Fernandez/Fernández, Martinez/Martínez' },
+        { es: 'Llanas terminadas en -z con tilde', va: 'Llevan tilde por acabar en -z: lápiz, pez, cáliz, raíz, maíz' },
         { es: 'Singular de llanas en plural', va: 'Al pasar del plural al singular se comprueba la terminación: lapices -> lapiz (con tilde), mastiles -> mastil (con tilde), margenes -> margen (sin tilde), jovenes -> joven (sin tilde), automoviles -> automovil (con tilde), resumenes -> resumen (sin tilde), cocteles -> coctel (con tilde), marmoles -> marmol (con tilde), carceles -> carcel (con tilde), fosiles -> fosil (con tilde)' },
         { es: 'Esdrújulas · Regla general', va: 'Llevan tilde SIEMPRE en la antepenúltima sílaba (exotico/exótico, brujula/brújula, helicoptero/helicóptero, telefono/teléfono, lampara/lámpara, semaforo/semáforo, fantasticos/fantásticos, magnificos/magníficos, libelula/libélula, publico/público, sabado/sábado, pajaro/pájaro, jovenes/jóvenes, musica/música)' },
         { es: 'Nombres propios esdrújulos', va: 'Llevan tilde SIEMPRE: Alvaro/Álvaro, Monica/Mónica, Angeles/Ángeles, Iñigo/Íñigo, Barbara/Bárbara, Merida/Mérida, Atlantida/Atlántida, Belen/Belén (aguda con tilde)' },
@@ -104,14 +104,11 @@ window.ASIGNATURAS_MODULOS.lengua = {
 
   topicOptions: [
     { id: 'acentuacion', label: '🎯 Acentuación e Hiatos (todas)' },
-    { id: 'agudas', label: '⚡ Palabras agudas' },
-    { id: 'llanas', label: '📐 Palabras llanas y apellidos' },
-    { id: 'esdrujulas', label: '✨ Palabras esdrújulas' },
+    { id: 'agudas_llanas_esdrujulas', label: '⚡ Palabras agudas, llanas y esdrújulas' },
     { id: 'diptongos_hiatos', label: '🔤 Diptongos e hiatos' },
     { id: 'ortografia', label: '✍️ Ortografía 4º' },
     { id: 'gramatica', label: '🧩 Gramática y Oración (todas)' },
-    { id: 'demostrativos', label: '📍 Los demostrativos' },
-    { id: 'posesivos', label: '🎒 Los posesivos' },
+    { id: 'demostrativos_posesivos', label: '📍🎒 Demostrativos y posesivos' },
     { id: 'verbos_sintaxis', label: '🗣️ Verbos, pronombres y sintaxis' },
     { id: 'vocabulario', label: '📚 Vocabulario y Literatura' }
   ],
@@ -576,20 +573,20 @@ window.ASIGNATURAS_MODULOS.lengua = {
     {
       block: 'acentuacion',
       subtopic: 'llanas',
-      topic: 'Acentuación de palabras llanas · Apellidos',
-      q: 'Juego de apellidos: ¿Cuál de estos apellidos es LLANO y lleva tilde?',
-      ok: 'Fernández',
+      topic: 'Acentuación de palabras llanas',
+      q: 'Juego de llanas en -z: ¿Cuál de estas palabras es LLANA y lleva tilde?',
+      ok: 'lápiz',
       bad: ['Belén', 'Álvaro', 'Mónica'],
-      e: 'Fer-NÁN-dez es palabra llana terminada en -z y lleva tilde.'
+      e: 'LÁ-piz es palabra llana terminada en -z y lleva tilde.'
     },
     {
       block: 'acentuacion',
       subtopic: 'llanas',
-      topic: 'Acentuación de palabras llanas · Apellidos',
-      q: '¿Por qué "López" y "Ramírez" llevan tilde?',
+      topic: 'Acentuación de palabras llanas',
+      q: '¿Por qué "lápiz" y "cáliz" llevan tilde?',
       ok: 'Porque son palabras llanas acabadas en -z',
       bad: ['Porque son agudas acabadas en -z', 'Porque son esdrújulas', 'Porque empiezan por mayúscula'],
-      e: 'Tanto "López" como "Ramírez" tienen la sílaba tónica en la penúltima sílaba y acaban en -z.'
+      e: 'Tanto "lápiz" como "cáliz" tienen la sílaba tónica en la penúltima sílaba y acaban en -z.'
     },
     {
       block: 'acentuacion',
@@ -1391,11 +1388,21 @@ window.ASIGNATURAS_MODULOS.lengua = {
   },
 
   _buildFreshQueue: function (pool, shuffleFn, avoidFirstItem) {
-    const queue = this._shuffleArray(pool, shuffleFn);
-    if (avoidFirstItem && queue.length > 1 && queue[0] === avoidFirstItem) {
-      const swapIdx = 1 + Math.floor(Math.random() * (queue.length - 1));
-      const tmp = queue[0];
-      queue[0] = queue[swapIdx];
+    let queue = this._shuffleArray(pool, shuffleFn);
+    // Segunda pasada de barajado Fisher-Yates para garantizar mezcla aleatoria real
+    for (let i = queue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = queue[i];
+      queue[i] = queue[j];
+      queue[j] = tmp;
+    }
+    // Como generateQuestion extrae con queue.pop(), el primer elemento en salir es queue[queue.length - 1].
+    // Evitamos que coincida con avoidFirstItem si hay más de 1 elemento.
+    if (avoidFirstItem && queue.length > 1 && queue[queue.length - 1] === avoidFirstItem) {
+      const swapIdx = Math.floor(Math.random() * (queue.length - 1));
+      const lastIdx = queue.length - 1;
+      const tmp = queue[lastIdx];
+      queue[lastIdx] = queue[swapIdx];
       queue[swapIdx] = tmp;
     }
     return queue;
@@ -1420,14 +1427,23 @@ window.ASIGNATURAS_MODULOS.lengua = {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
 
-    if (['agudas', 'palabras agudas', 'acentuacion de palabras agudas'].includes(norm)) {
-      return bank.filter(item => item.subtopic === 'agudas');
-    }
-    if (['llanas', 'palabras llanas', 'acentuacion de palabras llanas', 'apellidos', 'singular de llanas'].includes(norm)) {
-      return bank.filter(item => item.subtopic === 'llanas');
-    }
-    if (['esdrujulas', 'palabras esdrujulas', 'acentuacion de palabras esdrujulas', 'nombres propios esdrujulos'].includes(norm)) {
-      return bank.filter(item => item.subtopic === 'esdrujulas');
+    if ([
+      'agudas_llanas_esdrujulas',
+      'palabras agudas, llanas y esdrujulas',
+      'agudas, llanas y esdrujulas',
+      'agudas',
+      'palabras agudas',
+      'acentuacion de palabras agudas',
+      'llanas',
+      'palabras llanas',
+      'acentuacion de palabras llanas',
+      'singular de llanas',
+      'esdrujulas',
+      'palabras esdrujulas',
+      'acentuacion de palabras esdrujulas',
+      'nombres propios esdrujulos'
+    ].includes(norm)) {
+      return bank.filter(item => ['agudas', 'llanas', 'esdrujulas'].includes(item.subtopic));
     }
     if (['diptongos', 'hiatos', 'diptongos_hiatos', 'diptongos e hiatos'].includes(norm)) {
       return bank.filter(item => item.subtopic === 'diptongos_hiatos');
@@ -1438,11 +1454,19 @@ window.ASIGNATURAS_MODULOS.lengua = {
     if (['ortografia', 'ortografia 4o', 'ortografia 4º', 'uso de b/v, g/j, h, ll/y y signos de puntuacion'].includes(norm)) {
       return bank.filter(item => item.block === 'ortografia');
     }
-    if (['demostrativos', 'los demostrativos', 'cercania', 'distancia media', 'lejania'].includes(norm)) {
-      return bank.filter(item => item.subtopic === 'demostrativos');
-    }
-    if (['posesivos', 'los posesivos'].includes(norm)) {
-      return bank.filter(item => item.subtopic === 'posesivos');
+    if ([
+      'demostrativos_posesivos',
+      'demostrativos y posesivos',
+      'los demostrativos y los posesivos',
+      'demostrativos',
+      'los demostrativos',
+      'cercania',
+      'distancia media',
+      'lejania',
+      'posesivos',
+      'los posesivos'
+    ].includes(norm)) {
+      return bank.filter(item => ['demostrativos', 'posesivos'].includes(item.subtopic));
     }
     if (['verbos_sintaxis', 'verbos', 'sintaxis', 'verbos, pronombres y sintaxis', 'pronombres', 'adverbios', 'preposiciones', 'sujeto y predicado'].includes(norm)) {
       return bank.filter(item => item.subtopic === 'verbos_sintaxis');

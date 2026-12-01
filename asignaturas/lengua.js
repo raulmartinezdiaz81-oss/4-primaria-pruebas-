@@ -114,9 +114,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
   ],
 
   _questionBank: [
-    // =====================================================================
-    // 1. PALABRAS AGUDAS (ESCRIBIR + CLASIFICAR + JUEGOS DE REGLAS Y HUECOS)
-    // =====================================================================
     {
       block: 'acentuacion',
       subtopic: 'agudas',
@@ -321,10 +318,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['camión', 'reloj', 'sofá'],
       e: '"Lámpara" es esdrújula (LÁM-pa-ra); "camión", "reloj" y "sofá" son agudas.'
     },
-
-    // =====================================================================
-    // 2. PALABRAS LLANAS Y APELLIDOS (ESCRIBIR + CLASIFICAR + SINGULAR/PLURAL)
-    // =====================================================================
     {
       block: 'acentuacion',
       subtopic: 'llanas',
@@ -514,10 +507,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['No, porque termina en -l', 'No, porque es aguda', 'Solo en plural'],
       e: '"Mástil" es palabra llana acabada en consonante distinta de -n o -s (-l), así que lleva tilde.'
     },
-
-    // =====================================================================
-    // 3. PALABRAS ESDRÚJULAS (ESCRIBIR + CLASIFICAR + JUEGOS)
-    // =====================================================================
     {
       block: 'acentuacion',
       subtopic: 'esdrujulas',
@@ -644,10 +633,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['camión', 'fútbol', 'reloj'],
       e: 'Se-MÁ-fo-ro tiene la sílaba tónica en la antepenúltima sílaba: es esdrújula y lleva tilde.'
     },
-
-    // =====================================================================
-    // 4. DIPTONGOS, HIATOS Y ORTOGRAFÍA (JUEGOS + RELLENAR)
-    // =====================================================================
     {
       block: 'acentuacion',
       subtopic: 'diptongos_hiatos',
@@ -723,10 +708,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['Punto y coma (;)', 'Signo de exclamación único', 'Comillas'],
       e: 'Tras el saludo de una carta se escriben dos puntos (:) y se empieza en la línea siguiente.'
     },
-
-    // =====================================================================
-    // 5. DEMOSTRATIVOS (ANÁLISIS + JUEGOS DE COMPLETAR Y DISTANCIAS)
-    // =====================================================================
     {
       block: 'gramatica',
       subtopic: 'demostrativos',
@@ -808,10 +789,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['este', 'ese', 'aquellas'],
       e: '"Aquel" es demostrativo de lejanía, masculino y singular.'
     },
-
-    // =====================================================================
-    // 6. POSESIVOS (HUECOS + RELLENAR + CAZAR POSESIVO VS PRONOMBRE)
-    // =====================================================================
     {
       block: 'gramatica',
       subtopic: 'posesivos',
@@ -899,10 +876,6 @@ window.ASIGNATURAS_MODULOS.lengua = {
       bad: ['Mi hermano juega en el parque.', 'Aquel arbol tiene hojas verdes.', 'Estas zapatillas son azules.'],
       e: '"Nuestros" es determinante posesivo plural y "camión" es palabra aguda con tilde.'
     },
-
-    // =====================================================================
-    // 7. VERBOS, SINTAXIS Y VOCABULARIO (JUEGOS + RELLENAR SUJETO)
-    // =====================================================================
     {
       block: 'gramatica',
       subtopic: 'verbos_sintaxis',

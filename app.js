@@ -959,48 +959,6 @@ document.addEventListener('DOMContentLoaded', function () {
     hideBtn.textContent = state.hideValenciaResults ? 'Desactivar' : 'Activar';
     hideBtn.classList.toggle('active-green', state.hideValenciaResults);
 
-  function renderLenguaTopicBar(show) {
-    const genBar = document.getElementById('subject-study-toolbar');
-    if (!genBar) return;
-    let bar = document.getElementById('lengua-topics-bar');
-    const mod = MODULES.lengua;
-    if (!show || !mod || !Array.isArray(mod.topicOptions)) {
-      if (bar) bar.style.display = 'none';
-      return;
-    }
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.id = 'lengua-topics-bar';
-      bar.style.display = 'flex';
-      bar.style.flexWrap = 'wrap';
-      bar.style.gap = '6px';
-      bar.style.marginTop = '8px';
-      bar.style.width = '100%';
-      genBar.parentNode.insertBefore(bar, genBar.nextSibling);
-    }
-    bar.style.display = 'flex';
-    const allOpts = [{ id: 'all', label: '🎲 Todos los temas' }].concat(mod.topicOptions);
-    bar.innerHTML = allOpts.map(function (opt) {
-      const active = state.lenguaTopicFilter === opt.id;
-      return (
-        '<button type="button" class="pill-btn' + (active ? ' active' : '') + '" data-ltopic="' + opt.id + '">' +
-          opt.label +
-        '</button>'
-      );
-    }).join('');
-
-    bar.querySelectorAll('[data-ltopic]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const chosen = btn.getAttribute('data-ltopic') || 'all';
-        state.lenguaTopicFilter = chosen;
-        if (typeof mod.startTopicPractice === 'function') {
-          mod.startTopicPractice(chosen);
-        }
-        startRound('subject', 'lengua');
-      });
-    });
-  }
-
     const currentCat = blocks[state.valenciaStudyCat] || blocks[keys[0]];
     document.getElementById('valencia-study-title').textContent = currentCat.title;
 
@@ -1048,6 +1006,48 @@ document.addEventListener('DOMContentLoaded', function () {
         const rIdx = parseInt(rb.getAttribute('data-vrow'), 10);
         state.revealedValenciaCells[rIdx] = !state.revealedValenciaCells[rIdx];
         renderSubjectStudyView();
+      });
+    });
+  }
+
+  function renderLenguaTopicBar(show) {
+    const genBar = document.getElementById('subject-study-toolbar');
+    if (!genBar) return;
+    let bar = document.getElementById('lengua-topics-bar');
+    const mod = MODULES.lengua;
+    if (!show || !mod || !Array.isArray(mod.topicOptions)) {
+      if (bar) bar.style.display = 'none';
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'lengua-topics-bar';
+      bar.style.display = 'flex';
+      bar.style.flexWrap = 'wrap';
+      bar.style.gap = '6px';
+      bar.style.marginTop = '8px';
+      bar.style.width = '100%';
+      genBar.parentNode.insertBefore(bar, genBar.nextSibling);
+    }
+    bar.style.display = 'flex';
+    const allOpts = [{ id: 'all', label: '🎲 Todos los temas' }].concat(mod.topicOptions);
+    bar.innerHTML = allOpts.map(function (opt) {
+      const active = state.lenguaTopicFilter === opt.id;
+      return (
+        '<button type="button" class="pill-btn' + (active ? ' active' : '') + '" data-ltopic="' + opt.id + '">' +
+          opt.label +
+        '</button>'
+      );
+    }).join('');
+
+    bar.querySelectorAll('[data-ltopic]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const chosen = btn.getAttribute('data-ltopic') || 'all';
+        state.lenguaTopicFilter = chosen;
+        if (typeof mod.startTopicPractice === 'function') {
+          mod.startTopicPractice(chosen);
+        }
+        startRound('subject', 'lengua');
       });
     });
   }

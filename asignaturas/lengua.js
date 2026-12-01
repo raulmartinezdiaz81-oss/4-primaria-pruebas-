@@ -1,16 +1,18 @@
 /* =========================================================================
    ASIGNATURA: LENGUA CASTELLANA · 4º PRIMARIA (asignaturas/lengua.js)
-   - Acentuación de palabras agudas, llanas y esdrújulas; diptongos e hiatos;
-     ortografía (b/v, g/j, h, ll/y, puntuación); demostrativos (cercanía,
-     distancia media, lejanía; singular/plural; masculino/femenino);
-     posesivos (singular/plural; masculino/femenino; con sustantivos y
-     frente a pronombres personales); pronombres, adverbios, preposiciones,
-     verbos, sujeto y predicado; polisemia, homófonas, prefijos/sufijos y
-     recursos literarios.
+   - Integra el contenido de las 5 fichas del libro (palabras agudas, llanas,
+     esdrújulas, demostrativos y posesivos) junto con los ejercicios del
+     examen de repaso (sin dar pistas visuales de tilde en las opciones de
+     elección cuando se pregunta por acentuación/tilde).
+   - Incluye preguntas de tipo 'fill' (rellenar / escribir respuesta: poner
+     tilde o escribir la palabra con su tilde correspondiente y clasificar
+     el tipo: aguda, llana o esdrújula; completar determinantes demostrativos
+     y posesivos, etc.) compatibles tanto con interfaces que rendericen
+     inputs/campos de escritura como con las que usan opciones.
    - Al pulsar un tema o bloque ("Practicar este tema" o selección de tema),
      generateQuestion devuelve preguntas exclusivamente de ese tema/bloque
-     (además de exponer getQuestionsByTopic y topicOptions para selectores
-     de tema en la interfaz).
+     y garantiza que la primera pregunta de la práctica corresponda al tema o
+     bloque seleccionado.
    ========================================================================= */
 window.ASIGNATURAS_MODULOS.lengua = {
   id: 'lengua',
@@ -30,18 +32,18 @@ window.ASIGNATURAS_MODULOS.lengua = {
         svg: '<svg viewBox="0 0 360 76" width="100%" height="76" role="img" aria-label="Esquema visual de sílaba tónica en agudas, llanas y esdrújulas"><rect x="6" y="8" width="108" height="60" rx="10" fill="#eef6ff" stroke="#3b82f6" stroke-width="1.5"/><text x="60" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">AGUDA · ÚLTIMA</text><text x="34" y="46" text-anchor="middle" font-size="12" fill="#64748b">co</text><text x="56" y="46" text-anchor="middle" font-size="12" fill="#64748b">ra</text><rect x="70" y="33" width="34" height="20" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="87" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">ZÓN</text><text x="60" y="62" text-anchor="middle" font-size="9" fill="#1e40af">Tilde: vocal, -n, -s</text><rect x="126" y="8" width="108" height="60" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/><text x="180" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">LLANA · PENÚLTIMA</text><rect x="135" y="33" width="30" height="20" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="150" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">CÉS</text><text x="182" y="46" text-anchor="middle" font-size="12" fill="#64748b">ped</text><text x="180" y="62" text-anchor="middle" font-size="9" fill="#166534">Tilde: NO -n, -s, vocal</text><rect x="246" y="8" width="108" height="60" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/><text x="300" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="#a16207">ESDRÚJULA · ANTEP.</text><rect x="253" y="33" width="32" height="20" rx="5" fill="#fef08a" stroke="#ca8a04"/><text x="269" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#713f12">BRÚ</text><text x="297" y="46" text-anchor="middle" font-size="12" fill="#64748b">ju</text><text x="320" y="46" text-anchor="middle" font-size="12" fill="#64748b">la</text><text x="300" y="62" text-anchor="middle" font-size="9" fill="#854d0e">Tilde: SIEMPRE</text></svg>'
       },
       items: [
-        { es: 'Agudas · Regla con tilde', va: 'Llevan tilde si acaban en vocal, -n o -s (regaló, celebración, yoyó, corazón, bambú, desván, almacén, menú, pantalón, cinturón, botón, calcetín, melocotón, esquí, balón, bastón)' },
-        { es: 'Agudas · Regla sin tilde', va: 'No llevan tilde si terminan en otra consonante (amistad, color, andador, cortes, pared)' },
-        { es: 'Llanas · Regla con tilde', va: 'Llevan tilde si terminan en consonante distinta de -n o -s (azúcar, árbol, débil, néctar, portátil, tórax, alcázar, cárcel, versátil, fútbol, álbum, cráter, cómic)' },
-        { es: 'Llanas · Regla sin tilde', va: 'No llevan tilde si terminan en vocal, -n o -s (amarillo, servilleta, elegante, jueves, tomate, col, queso, uvas, examen, margen, joven, resumen)' },
-        { es: 'Apellidos llanos con tilde', va: 'Llevan tilde por acabar en -z: Ramírez, López, Fernández, Martínez' },
-        { es: 'Singular de llanas en plural', va: 'Al pasar del plural al singular se comprueba la terminación: lápices → lápiz (con tilde), mástiles → mástil (con tilde), márgenes → margen (sin tilde), jóvenes → joven (sin tilde), automóviles → automóvil (con tilde), resúmenes → resumen (sin tilde), cócteles → cóctel (con tilde), mármoles → mármol (con tilde), cárceles → cárcel (con tilde), fósiles → fósil (con tilde)' },
-        { es: 'Esdrújulas · Regla general', va: 'Llevan tilde SIEMPRE en la antepenúltima sílaba (exótico, brújula, helicóptero, teléfono, lámpara, semáforo, fantásticos, magníficos, libélula, público, sábado)' },
-        { es: 'Nombres propios esdrújulos', va: 'Llevan tilde SIEMPRE: Álvaro, Mónica, Ángeles, Íñigo, Bárbara, Mérida, Atlántida, Belén (aguda con tilde)' },
+        { es: 'Agudas · Regla con tilde', va: 'Llevan tilde si acaban en vocal, -n o -s (regalo/regaló, celebracion/celebración, yoyo/yoyó, corazon/corazón, bambu/bambú, desvan/desván, almacen/almacén, menu/menú, pantalon/pantalón, cinturon/cinturón, boton/botón, calcetin/calcetín, melocoton/melocotón, esqui/esquí, balon/balón, baston/bastón, camion/camión, sofa/sofá)' },
+        { es: 'Agudas · Regla sin tilde', va: 'No llevan tilde si terminan en otra consonante (amistad, color, andador, cortes, pared, reloj)' },
+        { es: 'Llanas · Regla con tilde', va: 'Llevan tilde si terminan en consonante distinta de -n o -s (azucar/azúcar, arbol/árbol, debil/débil, nectar/néctar, portatil/portátil, torax/tórax, alcazar/alcázar, carcel/cárcel, versatil/versátil, futbol/fútbol, album/álbum, crater/cráter, comic/cómic, lapiz/lápiz, facil/fácil)' },
+        { es: 'Llanas · Regla sin tilde', va: 'No llevan tilde si terminan en vocal, -n o -s (amarillo, servilleta, elegante, jueves, tomate, col, queso, uvas, examen, margen, joven, resumen, cuaderno, mesa)' },
+        { es: 'Apellidos llanos con tilde', va: 'Llevan tilde por acabar en -z: Ramirez/Ramírez, Lopez/López, Fernandez/Fernández, Martinez/Martínez' },
+        { es: 'Singular de llanas en plural', va: 'Al pasar del plural al singular se comprueba la terminación: lapices -> lapiz (con tilde), mastiles -> mastil (con tilde), margenes -> margen (sin tilde), jovenes -> joven (sin tilde), automoviles -> automovil (con tilde), resumenes -> resumen (sin tilde), cocteles -> coctel (con tilde), marmoles -> marmol (con tilde), carceles -> carcel (con tilde), fosiles -> fosil (con tilde)' },
+        { es: 'Esdrújulas · Regla general', va: 'Llevan tilde SIEMPRE en la antepenúltima sílaba (exotico/exótico, brujula/brújula, helicoptero/helicóptero, telefono/teléfono, lampara/lámpara, semaforo/semáforo, fantasticos/fantásticos, magnificos/magníficos, libelula/libélula, publico/público, sabado/sábado, pajaro/pájaro, jovenes/jóvenes, musica/música)' },
+        { es: 'Nombres propios esdrújulos', va: 'Llevan tilde SIEMPRE: Alvaro/Álvaro, Monica/Mónica, Angeles/Ángeles, Iñigo/Íñigo, Barbara/Bárbara, Merida/Mérida, Atlantida/Atlántida, Belen/Belén (aguda con tilde)' },
         { es: 'Vocales abiertas vs cerradas', va: 'Abiertas: a, e, o  ·  Cerradas: i, u' },
         { es: 'Diptongo (dos vocales juntas)', va: 'Se pronuncian en la misma sílaba (cie-lo, cui-da-do, ciu-dad, puer-ta, pei-ne, hue-vo)' },
-        { es: 'Hiato (dos vocales separadas)', va: 'Se separan en sílabas distintas (a-é-re-o, rí-o, pa-ís, po-e-ta, te-a-tro, a-le-grí-a)' },
-        { es: 'Hiato con vocal cerrada tónica', va: 'Siempre lleva tilde (Ma-rí-a, ba-úl, grú-a, pa-ís)' }
+        { es: 'Hiato (dos vocales separadas)', va: 'Se separan en sílabas distintas (a-e-re-o, ri-o/rí-o, pa-is/pa-ís, po-e-ta, te-a-tro, a-le-gri-a/a-le-grí-a)' },
+        { es: 'Hiato con vocal cerrada tónica', va: 'Siempre lleva tilde (Ma-ri-a/Ma-rí-a, ba-ul/ba-úl, gru-a/grú-a, pa-is/pa-ís)' }
       ]
     },
     ortografia: {
@@ -50,7 +52,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       guide: {
         type: 'orthography-compass',
         caption: 'Esquema de ortografía: terminaciones clave, puntuación y pares que suenan igual',
-        svg: '<svg viewBox="0 0 360 66" width="100%" height="66" role="img" aria-label="Esquema visual de ortografía"><rect x="8" y="8" width="168" height="50" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="92" y="27" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">B / V / G / J / H</text><text x="92" y="45" text-anchor="middle" font-size="10" fill="#475569">-bir (B) · -avo/-ivo (V) · -aje (J)</text><rect x="184" y="8" width="168" height="50" rx="10" fill="#fdf4ff" stroke="#c084fc" stroke-width="1.5"/><text x="268" y="27" text-anchor="middle" font-size="11" font-weight="bold" fill="#6b21a8">PUNTUACIÓN Y HOMÓFONAS</text><text x="268" y="45" text-anchor="middle" font-size="10" fill="#7e22ce">Saludo carta → : · tubo / tuvo</text></svg>'
+        svg: '<svg viewBox="0 0 360 66" width="100%" height="66" role="img" aria-label="Esquema visual de ortografía"><rect x="8" y="8" width="168" height="50" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="92" y="27" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">B / V / G / J / H</text><text x="92" y="45" text-anchor="middle" font-size="10" fill="#475569">-bir (B) · -avo/-ivo (V) · -aje (J)</text><rect x="184" y="8" width="168" height="50" rx="10" fill="#fdf4ff" stroke="#c084fc" stroke-width="1.5"/><text x="268" y="27" text-anchor="middle" font-size="11" font-weight="bold" fill="#6b21a8">PUNTUACIÓN Y HOMÓFONAS</text><text x="268" y="45" text-anchor="middle" font-size="10" fill="#7e22ce">Saludo carta -> : · tubo / tuvo</text></svg>'
       },
       items: [
         { es: 'Verbos acabados en -bir', va: 'Con B (escribir, recibir, subir) excepto hervir, servir y vivir' },
@@ -74,13 +76,13 @@ window.ASIGNATURAS_MODULOS.lengua = {
         { es: 'Demostrativos · Cercanía', va: 'Singular: este (masculino), esta (femenino) · Plural: estos (masculino), estas (femenino)' },
         { es: 'Demostrativos · Distancia media', va: 'Singular: ese (masculino), esa (femenino) · Plural: esos (masculino), esas (femenino)' },
         { es: 'Demostrativos · Lejanía', va: 'Singular: aquel (masculino), aquella (femenino) · Plural: aquellos (masculino), aquellas (femenino)' },
-        { es: 'Concordancia y análisis de demostrativos', va: 'Concuerdan en género y número con el sustantivo y son determinantes delante de él (ejemplos: estos guantes → masc., plural, cercanía; esas camisetas → fem., plural, dist. media; aquellas cigüeñas → fem., plural, lejanía; esta bicicleta → fem., singular, cercanía; aquel regalo → masc., singular, lejanía; ese monopatín → masc., singular, dist. media)' },
-        { es: 'Posesivos · Singular', va: 'Masculino: mi, tu, su, nuestro, vuestro, mío, tuyo, suyo · Femenino: mi, tu, su, nuestra, vuestra, mía, tuya, suya' },
-        { es: 'Posesivos · Plural', va: 'Masculino: mis, tus, sus, nuestros, vuestros, míos, tuyos, suyos · Femenino: mis, tus, sus, nuestras, vuestras, mías, tuyas, suyas' },
-        { es: 'Posesivos con sustantivos (ficha)', va: 'Expresan a qué persona o personas pertenece un ser u objeto (ejemplos: nuestro colegio, mi maleta, tu idea, nuestro viaje, amiga tuya, vecina nuestra, vuestras bicicletas, mi jardín, sus ojos, su pelo, mi clase, nuestra próxima salida, sus obras, nuestros artistas)' },
-        { es: 'Posesivo vs. Pronombre personal', va: 'El posesivo expresa pertenencia/acompaña al sustantivo (Tu perro es muy cariñoso; Han llamado a mi puerta); el pronombre personal sustituye al nombre (Tú tienes un perro cariñoso; Me han llamado a mí)' },
-        { es: 'Pronombres personales', va: 'Yo, tú, él/ella, nosotros/as, vosotros/as, ellos/as' },
-        { es: 'Adverbios (palabras invariables)', va: 'Lugar (aquí), tiempo (ayer), modo (bien), cantidad (mucho)' },
+        { es: 'Concordancia y análisis de demostrativos', va: 'Concuerdan en género y número con el sustantivo y son determinantes delante de él (ejemplos: estos guantes -> masc., plural, cercanía; esas camisetas -> fem., plural, dist. media; aquellas cigueñas -> fem., plural, lejanía; esta bicicleta -> fem., singular, cercanía; aquel regalo -> masc., singular, lejanía; ese monopatin -> masc., singular, dist. media; este libro -> masc., singular, cercanía; aquellas montañas -> fem., plural, lejanía; ese balon -> masc., singular, distancia media; estas zapatillas -> fem., plural, cercanía)' },
+        { es: 'Posesivos · Singular', va: 'Masculino: mi, tu, su, nuestro, vuestro, mio, tuyo, suyo · Femenino: mi, tu, su, nuestra, vuestra, mia, tuya, suya' },
+        { es: 'Posesivos · Plural', va: 'Masculino: mis, tus, sus, nuestros, vuestros, mios, tuyos, suyos · Femenino: mis, tus, sus, nuestras, vuestras, mias, tuyas, suyas' },
+        { es: 'Posesivos con sustantivos (ficha y examen)', va: 'Expresan a qué persona o personas pertenece un ser u objeto (ejemplos: nuestro colegio, mi maleta, tu idea, nuestro viaje, amiga tuya, vecina nuestra, vuestras bicicletas, mi jardin, sus ojos, su pelo, mi clase, nuestra proxima salida, sus obras, nuestros artistas, sus mochilas, tu estuche, nuestra casa, su chaqueta)' },
+        { es: 'Posesivo vs. Pronombre personal', va: 'El posesivo expresa pertenencia/acompaña al sustantivo (Tu perro es muy cariñoso; Tu hermano juega en el equipo; Me gusta mi bicicleta nueva; Han llamado a mi puerta); el pronombre personal sustituye al nombre (Tu tienes un perro cariñoso; Tu juegas en el equipo; A mi me gusta la bicicleta nueva; Me han llamado a mi)' },
+        { es: 'Pronombres personales', va: 'Yo, tu, el/ella, nosotros/as, vosotros/as, ellos/as' },
+        { es: 'Adverbios (palabras invariables)', va: 'Lugar (aqui), tiempo (ayer), modo (bien), cantidad (mucho)' },
         { es: 'Preposiciones más usadas', va: 'A, ante, bajo, con, contra, de, desde, en, entre, hacia, hasta, para, por, sin, sobre' },
         { es: 'Sujeto de la oración', va: 'Persona, animal o cosa que realiza la acción (concuerda con el verbo)' },
         { es: 'Predicado de la oración', va: 'Lo que se dice del sujeto (su núcleo siempre es un verbo)' }
@@ -93,7 +95,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
         { es: 'Palabras polisémicas', va: 'Tienen varios significados (banco, hoja, sierra, cresta)' },
         { es: 'Palabras homófonas', va: 'Suenan igual pero se escriben distinto (hola/ola, tubo/tuvo, vaca/baca)' },
         { es: 'Prefijos (van delante)', va: 're-, des-, in-/im-, sub- (rehacer, desorden, imposible)' },
-        { es: 'Sufijos (van detrás)', va: '-ero, -ista, -ería, -ito (panadero, artista, librería)' },
+        { es: 'Sufijos (van detrás)', va: '-ero, -ista, -eria, -ito (panadero, artista, libreria)' },
         { es: 'Comparación o símil', va: 'Relaciona dos cosas usando "como" (Sus ojos brillan como estrellas)' },
         { es: 'Personificación', va: 'Da cualidades humanas a animales u objetos (El viento cantaba)' }
       ]
@@ -115,63 +117,213 @@ window.ASIGNATURAS_MODULOS.lengua = {
   ],
 
   _questionBank: [
-    // --- PALABRAS AGUDAS (pág. ortografía: acentuación de palabras agudas) ---
+    // --- PALABRAS AGUDAS (con preguntas 'fill' para que el alumno escriba la palabra con tilde y/o el tipo) ---
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      type: 'fill',
+      prompt: 'balon',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "balon" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['balon', 'balón'],
+      acceptTypes: ['aguda'],
+      ok: 'balón — aguda',
+      bad: ['balon — llana', 'balón — esdrújula', 'balon — aguda'],
+      e: '"Balon" (balón) es una palabra aguda (sílaba tónica en la última) y lleva tilde porque termina en -n.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      type: 'fill',
+      prompt: 'camion',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "camion" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['camion', 'camión'],
+      acceptTypes: ['aguda'],
+      ok: 'camión — aguda',
+      bad: ['camion — llana', 'camión — esdrújula', 'camion — aguda'],
+      e: '"Camion" (camión) es aguda y lleva tilde por terminar en -n.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      type: 'fill',
+      prompt: 'reloj',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "reloj" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['reloj'],
+      acceptTypes: ['aguda'],
+      ok: 'reloj — aguda',
+      bad: ['relój — aguda', 'reloj — llana', 'reloj — esdrújula'],
+      e: '"Reloj" es aguda (fuerza en la última sílaba) y no lleva tilde porque termina en -j (no en vocal, -n ni -s).'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      type: 'fill',
+      prompt: 'sofa',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "sofa" con su tilde correspondiente e indica qué tipo de palabra es:',
+      acceptWords: ['sofa', 'sofá'],
+      acceptTypes: ['aguda'],
+      ok: 'sofá — aguda',
+      bad: ['sofa — llana', 'sofá — esdrújula', 'sofa — aguda'],
+      e: '"Sofa" (sofá) es aguda y lleva tilde porque termina en vocal (-a).'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      type: 'fill',
+      prompt: 'pared',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "pared" (sin tilde porque acaba en -d) e indica qué tipo de palabra es:',
+      acceptWords: ['pared'],
+      acceptTypes: ['aguda'],
+      ok: 'pared — aguda',
+      bad: ['paréd — aguda', 'pared — llana', 'pared — esdrújula'],
+      e: '"Pared" es aguda y no lleva tilde porque termina en -d.'
+    },
     {
       block: 'acentuacion',
       subtopic: 'agudas',
       topic: 'Acentuación de palabras agudas',
       q: '¿Qué regla siguen las palabras agudas para llevar tilde?',
       ok: 'Llevan tilde cuando terminan en vocal, -n o -s',
-      bad: ['Llevan tilde siempre en la última sílaba', 'Llevan tilde solo cuando terminan en consonante distinta de -n o -s', 'Nunca llevan tilde en nombres propios'],
-      e: 'Las palabras agudas tienen la sílaba tónica en la última sílaba y llevan tilde si acaban en vocal, -n o -s (regaló, celebración, yoyó, corazón, bambú).'
+      bad: ['Llevan tilde siempre en la ultima silaba', 'Llevan tilde solo cuando terminan en consonante distinta de -n o -s', 'Nunca llevan tilde en nombres propios'],
+      e: 'Las palabras agudas tienen la silaba tonica en la ultima silaba y llevan tilde si acaban en vocal, -n o -s (regalo -> regaló, celebracion -> celebración, yoyo -> yoyó, corazon -> corazón, bambu -> bambú, camion -> camión, balon -> balón).'
     },
     {
       block: 'acentuacion',
       subtopic: 'agudas',
       topic: 'Acentuación de palabras agudas',
-      q: '¿Cuál de estas palabras agudas de la ficha DEBE llevar tilde?',
-      ok: 'corazón',
+      q: 'En el examen ("balon", "camion", "reloj"), ¿cuáles son palabras agudas que DEBEN llevar tilde?',
+      ok: 'balon y camion (reloj termina en -j y no lleva tilde)',
+      bad: ['balon, camion y reloj', 'solo reloj', 'ninguna de las tres lleva tilde'],
+      e: '"Balon" (balón) y "camion" (camión) son agudas terminadas en -n y llevan tilde; "reloj" es aguda terminada en -j y no lleva tilde.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      q: 'Completa la oración del examen: "En el ___ guardamos las cajas." (palabra aguda que lleva tilde)',
+      ok: 'almacen',
+      bad: ['alcazar', 'cuaderno', 'reloj'],
+      e: '"Almacen" (almacén) es palabra aguda terminada en -n y lleva tilde.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'agudas',
+      topic: 'Acentuación de palabras agudas',
+      q: '¿Cuál de estas palabras agudas de la ficha DEBE llevar tilde al escribirla bien?',
+      ok: 'corazon',
       bad: ['amistad', 'color', 'andador'],
-      e: '"Corazón" es aguda y acaba en -n, por lo que lleva tilde. "Amistad", "color" y "andador" acaban en consonante distinta de -n o -s.'
+      e: '"Corazon" (corazón) es aguda y acaba en -n, por lo que lleva tilde. "Amistad", "color" y "andador" acaban en consonante distinta de -n o -s.'
     },
     {
       block: 'acentuacion',
       subtopic: 'agudas',
       topic: 'Acentuación de palabras agudas',
-      q: '¿Cuál de estas palabras agudas de la ficha NO lleva tilde?',
-      ok: 'pared',
-      bad: ['bambú', 'menú', 'desván'],
-      e: '"Pared" termina en -d (no en vocal, -n ni -s), así que no lleva tilde; "bambú", "menú" y "desván" sí la llevan.'
-    },
-    {
-      block: 'acentuacion',
-      subtopic: 'agudas',
-      topic: 'Acentuación de palabras agudas',
-      q: 'En la ficha "De postre hay ___ en almíbar / Belén perdió un ___ en la nieve", ¿qué palabras agudas con tilde completan las frases?',
-      ok: 'melocotón y esquí',
+      q: 'En la ficha "De postre hay ___ en almibar / Belen perdio un ___ en la nieve", ¿que pareja de palabras agudas con tilde debe llevarla?',
+      ok: 'melocoton y esqui',
       bad: ['amistad y pared', 'andador y cortes', 'color y pared'],
-      e: '"Melocotón" (acaba en -n) y "esquí" (acaba en vocal) son palabras agudas con tilde.'
+      e: '"Melocoton" (melocotón, acaba en -n) y "esqui" (esquí, acaba en vocal) son palabras agudas con tilde.'
     },
     {
       block: 'acentuacion',
       subtopic: 'agudas',
       topic: 'Acentuación de palabras agudas',
-      q: '¿Qué grupo contiene exclusivamente palabras agudas con tilde de las fichas de ropa y deportes?',
-      ok: 'pantalón, cinturón, botón y calcetín',
+      q: '¿Qué grupo contiene palabras agudas que DEBEN llevar tilde en las fichas de ropa?',
+      ok: 'pantalon, cinturon, boton y calcetin',
       bad: ['amistad, cortes, color y pared', 'andador, pared, cortes y amistad', 'cortes, color, pared y andador'],
-      e: '"Pantalón", "cinturón", "botón" y "calcetín" son agudas terminadas en -n y llevan tilde.'
-    },
-    {
-      block: 'acentuacion',
-      subtopic: 'agudas',
-      topic: 'Acentuación de palabras agudas',
-      q: '¿Por qué lleva tilde "Belén" en la oración "Belén perdió un esquí en la nieve"?',
-      ok: 'Porque es palabra aguda terminada en -n',
-      bad: ['Porque es esdrújula', 'Porque es llana terminada en -n', 'Porque tiene un hiato'],
-      e: 'Be-lén tiene la sílaba tónica en la última sílaba y acaba en -n, por eso lleva tilde.'
+      e: '"Pantalon" (pantalón), "cinturon" (cinturón), "boton" (botón) y "calcetin" (calcetín) son agudas terminadas en -n y llevan tilde.'
     },
 
-    // --- PALABRAS LLANAS (pág. 46: acentuación de palabras llanas) ---
+    // --- PALABRAS LLANAS (con preguntas 'fill' + elección) ---
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      type: 'fill',
+      prompt: 'arbol',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "arbol" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['arbol', 'árbol'],
+      acceptTypes: ['llana'],
+      ok: 'árbol — llana',
+      bad: ['arbol — aguda', 'árbol — esdrújula', 'arbol — llana'],
+      e: '"Arbol" (árbol) es llana (sílaba tónica en la penúltima) y lleva tilde por acabar en -l (consonante distinta de -n o -s).'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      type: 'fill',
+      prompt: 'cuaderno',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "cuaderno" (sin tilde porque acaba en vocal) e indica de qué tipo es:',
+      acceptWords: ['cuaderno'],
+      acceptTypes: ['llana'],
+      ok: 'cuaderno — llana',
+      bad: ['cuadérno — llana', 'cuaderno — aguda', 'cuaderno — esdrújula'],
+      e: '"Cuaderno" es llana y no lleva tilde porque termina en vocal (-o).'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      type: 'fill',
+      prompt: 'lapiz',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "lapiz" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['lapiz', 'lápiz'],
+      acceptTypes: ['llana'],
+      ok: 'lápiz — llana',
+      bad: ['lapiz — aguda', 'lápiz — esdrújula', 'lapiz — llana'],
+      e: '"Lapiz" (lápiz) es llana y lleva tilde por terminar en -z.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      type: 'fill',
+      prompt: 'facil',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "facil" con tilde si corresponde e indica qué tipo de palabra es:',
+      acceptWords: ['facil', 'fácil'],
+      acceptTypes: ['llana'],
+      ok: 'fácil — llana',
+      bad: ['facil — aguda', 'fácil — esdrújula', 'facil — llana'],
+      e: '"Facil" (fácil) es llana y lleva tilde por terminar en -l.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      type: 'fill',
+      prompt: 'mesa',
+      placeholderWord: 'Escribe la palabra (con o sin tilde)',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "mesa" (sin tilde porque acaba en vocal) e indica qué tipo de palabra es:',
+      acceptWords: ['mesa'],
+      acceptTypes: ['llana'],
+      ok: 'mesa — llana',
+      bad: ['mésa — llana', 'mesa — aguda', 'mesa — esdrújula'],
+      e: '"Mesa" es llana y no lleva tilde porque termina en vocal (-a).'
+    },
     {
       block: 'acentuacion',
       subtopic: 'llanas',
@@ -179,90 +331,165 @@ window.ASIGNATURAS_MODULOS.lengua = {
       q: '¿Cuándo llevan tilde las palabras llanas?',
       ok: 'Cuando terminan en consonante que no sea -n ni -s',
       bad: ['Cuando terminan en vocal, -n o -s', 'Siempre, en todas las palabras llanas', 'Solo cuando terminan en vocal'],
-      e: 'Las palabras llanas tienen la sílaba tónica en la penúltima sílaba y llevan tilde si acaban en consonante distinta de -n o -s (azúcar, árbol, débil).'
+      e: 'Las palabras llanas tienen la silaba tonica en la penultima silaba y llevan tilde si acaban en consonante distinta de -n o -s (azucar -> azúcar, arbol -> árbol, debil -> débil).'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'llanas',
+      topic: 'Acentuación de palabras llanas',
+      q: 'Completa la oración del examen: "Mi primo juega muy bien al ___." (palabra llana con tilde)',
+      ok: 'futbol',
+      bad: ['balon', 'reloj', 'sabado'],
+      e: '"Futbol" (fútbol) es palabra llana terminada en -l y lleva tilde.'
     },
     {
       block: 'acentuacion',
       subtopic: 'llanas',
       topic: 'Acentuación de palabras llanas',
       q: '¿Cuáles de estas palabras llanas de la ficha DEBEN llevar tilde?',
-      ok: 'néctar, portátil, tórax, alcázar, cárcel y versátil',
+      ok: 'nectar, portatil, torax, alcazar, carcel y versatil',
       bad: ['amarillo, servilleta, elegante y jueves', 'tomate, col, queso y uvas', 'jueves, amarillo, elegante y servilleta'],
-      e: 'Terminan en consonante distinta de -n o -s (-r, -l, -x). "Amarillo", "servilleta", "elegante" y "jueves" acaban en vocal o -s y no llevan tilde.'
-    },
-    {
-      block: 'acentuacion',
-      subtopic: 'llanas',
-      topic: 'Acentuación de palabras llanas',
-      q: '¿Por qué no llevan tilde las palabras llanas "amarillo", "servilleta", "elegante" y "jueves"?',
-      ok: 'Porque terminan en vocal o en -s',
-      bad: ['Porque son palabras agudas', 'Porque terminan en -n', 'Porque son esdrújulas'],
-      e: 'Las palabras llanas terminadas en vocal o en -s no llevan tilde.'
+      e: 'Terminan en consonante distinta de -n o -s (-r, -l, -x): néctar, portátil, tórax, alcázar, cárcel y versátil.'
     },
     {
       block: 'acentuacion',
       subtopic: 'llanas',
       topic: 'Acentuación de palabras llanas · Apellidos',
-      q: '¿Cómo se escriben correctamente los apellidos llanos de la ficha?',
-      ok: 'Ramírez, López, Fernández y Martínez',
-      bad: ['Ramirez, Lopez, Fernandez y Martinez', 'Rámirez, Lópes, Fernándes y Martines', 'Ramiréz, Lopéz, Fernandéz y Martineź'],
-      e: 'Son palabras llanas terminadas en -z (consonante distinta de -n o -s), por lo que llevan tilde en la penúltima sílaba.'
+      q: '¿Qué grupo de apellidos llanos de la ficha DEBE llevar tilde en la penúltima sílaba?',
+      ok: 'Ramirez, Lopez, Fernandez y Martinez',
+      bad: ['Ninguno de estos apellidos lleva tilde', 'Solo los que terminan en vocal', 'Solo los que terminan en -s'],
+      e: 'Ramírez, López, Fernández y Martínez son palabras llanas acabadas en -z (consonante distinta de -n o -s) y llevan tilde.'
     },
     {
       block: 'acentuacion',
       subtopic: 'llanas',
       topic: 'Acentuación de palabras llanas · Singular de plurales',
-      q: '¿Cuál es el SINGULAR de las palabras llanas "lápices", "mástiles" y "automóviles"?',
-      ok: 'lápiz, mástil y automóvil (todos con tilde en singular)',
-      bad: ['lapiz, mastil y automovil (sin tilde)', 'lápice, mástile y automóvil', 'lápiz, mástil y automovíl'],
-      e: 'Al pasar a singular acaban en -z o -l (consonantes distintas de -n o -s) y siguen siendo llanas con tilde: lápiz, mástil, automóvil.'
+      q: 'Al pasar al SINGULAR las palabras "lapices", "mastiles" y "automoviles", ¿cuáles deben llevar tilde?',
+      ok: 'Todas (lapiz, mastil y automovil)',
+      bad: ['Ninguna (lapiz, mastil y automovil sin tilde)', 'Solo lapiz y mastil', 'Solo automovil'],
+      e: 'En singular acaban en -z o -l (consonantes distintas de -n o -s) y son llanas: lápiz, mástil y automóvil llevan tilde.'
     },
     {
       block: 'acentuacion',
       subtopic: 'llanas',
       topic: 'Acentuación de palabras llanas · Singular de plurales',
-      q: '¿Cuál es el SINGULAR de las palabras "márgenes", "jóvenes" y "resúmenes"?',
-      ok: 'margen, joven y resumen (sin tilde en singular)',
-      bad: ['márgen, jóven y resúmen (con tilde)', 'margén, jovén y resumén', 'márgenes, jóvenes y resúmenes'],
+      q: 'Al pasar al SINGULAR las palabras "margenes", "jovenes" y "resumenes", ¿cómo quedan respecto a la tilde?',
+      ok: 'Sin tilde (margen, joven y resumen), porque terminan en -n',
+      bad: ['Con tilde (margen, joven y resumen), porque son llanas', 'Solo margen lleva tilde', 'Solo joven lleva tilde'],
       e: 'En singular terminan en -n (margen, joven, resumen) y las palabras llanas acabadas en -n no llevan tilde.'
     },
 
-    // --- PALABRAS ESDRÚJULAS (pág. 62: acentuación de palabras esdrújulas) ---
+    // --- PALABRAS ESDRÚJULAS (con preguntas 'fill' + elección) ---
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      type: 'fill',
+      prompt: 'lampara',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "lampara" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['lampara', 'lámpara'],
+      acceptTypes: ['esdrujula', 'esdrújula'],
+      ok: 'lámpara — esdrújula',
+      bad: ['lampara — llana', 'lámpara — aguda', 'lampara — esdrújula'],
+      e: '"Lampara" (lámpara) es esdrújula (antepenúltima sílaba tónica) y lleva tilde siempre.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      type: 'fill',
+      prompt: 'pajaro',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "pajaro" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['pajaro', 'pájaro'],
+      acceptTypes: ['esdrujula', 'esdrújula'],
+      ok: 'pájaro — esdrújula',
+      bad: ['pajaro — llana', 'pájaro — aguda', 'pajaro — esdrújula'],
+      e: '"Pajaro" (pájaro) es esdrújula y lleva tilde siempre en la antepenúltima sílaba.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      type: 'fill',
+      prompt: 'sabado',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "sabado" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['sabado', 'sábado'],
+      acceptTypes: ['esdrujula', 'esdrújula'],
+      ok: 'sábado — esdrújula',
+      bad: ['sabado — aguda', 'sábado — llana', 'sabado — esdrújula'],
+      e: '"Sabado" (sábado) es esdrújula y lleva tilde en la antepenúltima sílaba.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      type: 'fill',
+      prompt: 'jovenes',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "jovenes" con tilde si corresponde e indica de qué tipo es (aguda, llana o esdrújula):',
+      acceptWords: ['jovenes', 'jóvenes'],
+      acceptTypes: ['esdrujula', 'esdrújula'],
+      ok: 'jóvenes — esdrújula',
+      bad: ['jovenes — llana', 'jóvenes — aguda', 'jovenes — esdrújula'],
+      e: '"Jovenes" (jóvenes) es esdrújula (jo-ve-nes) y lleva tilde en la antepenúltima sílaba.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      type: 'fill',
+      prompt: 'musica',
+      placeholderWord: 'Escribe la palabra con tilde',
+      placeholderType: 'aguda, llana o esdrújula',
+      q: 'Escribe "musica" con su tilde correspondiente e indica qué tipo de palabra es:',
+      acceptWords: ['musica', 'música'],
+      acceptTypes: ['esdrujula', 'esdrújula'],
+      ok: 'música — esdrújula',
+      bad: ['musica — aguda', 'música — llana', 'musica — esdrújula'],
+      e: '"Musica" (música) es esdrújula y todas las palabras esdrújulas llevan tilde.'
+    },
     {
       block: 'acentuacion',
       subtopic: 'esdrujulas',
       topic: 'Acentuación de palabras esdrújulas',
       q: '¿Cuándo llevan tilde las palabras esdrújulas?',
-      ok: 'Siempre, sobre la vocal de la antepenúltima sílaba',
-      bad: ['Solo cuando terminan en vocal, -n o -s', 'Solo cuando terminan en consonante distinta de -n o -s', 'Únicamente en nombres comunes'],
-      e: 'Todas las palabras esdrújulas llevan tilde sin excepción en la antepenúltima sílaba (exótico, brújula, Mérida).'
+      ok: 'Siempre, sobre la vocal de la antepenultima silaba',
+      bad: ['Solo cuando terminan en vocal, -n o -s', 'Solo cuando terminan en consonante distinta de -n o -s', 'Unicamente en nombres comunes'],
+      e: 'Todas las palabras esdrujulas llevan tilde sin excepcion en la antepenultima silaba (exotico -> exótico, brujula -> brújula, Merida -> Mérida).'
     },
     {
       block: 'acentuacion',
       subtopic: 'esdrujulas',
       topic: 'Acentuación de palabras esdrújulas',
-      q: '¿Qué nombres de objetos de la ficha son palabras esdrújulas con tilde?',
-      ok: 'helicóptero, teléfono, lámpara y semáforo',
-      bad: ['pantalón, cinturón, botón y calcetín', 'néctar, portátil, tórax y cárcel', 'amistad, color, pared y andador'],
-      e: 'He-li-cóp-te-ro, te-lé-fo-no, lám-pa-ra y se-má-fo-ro son esdrújulas y llevan tilde en la antepenúltima sílaba.'
+      q: 'Completa la oración del examen: "El ___ aterrizo en la pista." (palabra esdrujula con tilde)',
+      ok: 'helicoptero',
+      bad: ['avion', 'balon', 'arbol'],
+      e: '"Helicoptero" (helicóptero) es palabra esdrújula y lleva tilde en la antepenultima silaba.'
+    },
+    {
+      block: 'acentuacion',
+      subtopic: 'esdrujulas',
+      topic: 'Acentuación de palabras esdrújulas',
+      q: '¿Qué nombres de objetos de la ficha son palabras esdrújulas y, por tanto, llevan tilde?',
+      ok: 'helicoptero, telefono, lampara y semaforo',
+      bad: ['pantalon, cinturon, boton y calcetin', 'nectar, portatil, torax y carcel', 'amistad, color, pared y andador'],
+      e: 'He-li-cop-te-ro (helicóptero), te-le-fo-no (teléfono), lam-pa-ra (lámpara) y se-ma-fo-ro (semáforo) son esdrújulas.'
     },
     {
       block: 'acentuacion',
       subtopic: 'esdrujulas',
       topic: 'Acentuación de palabras esdrújulas · Nombres propios',
-      q: '¿Cómo se completan correctamente los nombres propios de la ficha?',
-      ok: 'Álvaro, Mónica, Ángeles, Íñigo y Bárbara',
-      bad: ['Alvaro, Monica, Angeles, Iñigo y Barbara', 'Álvaró, Mónicá, Ángelés, Íñigó y Bárbará', 'Alvaró, Monicá, Angelés, Iñigó y Barbará'],
-      e: 'Todos son nombres propios esdrújulos y llevan tilde en su antepenúltima sílaba.'
-    },
-    {
-      block: 'acentuacion',
-      subtopic: 'esdrujulas',
-      topic: 'Acentuación de palabras esdrújulas · Texto',
-      q: '¿Qué grupo incluye palabras esdrújulas del anuncio "Agencia de viajes Atlántida"?',
-      ok: 'Atlántida, fantásticos, magníficos, libélula, público y sábado',
-      bad: ['viajes, calle, horario y lunes', 'destinos, mano, calle y lunes', 'lunes, calle, mano y viajes'],
-      e: 'Atlán-ti-da, fan-tás-ti-cos, mag-ní-fi-cos, li-bé-lu-la, pú-bli-co y sá-ba-do son esdrújulas.'
+      q: '¿Cuáles de estos nombres propios de la ficha son esdrújulos y deben llevar tilde?',
+      ok: 'Alvaro, Monica, Angeles, Iñigo y Barbara',
+      bad: ['Ninguno lleva tilde por ser nombre propio', 'Solo Alvaro y Monica', 'Solo Iñigo y Barbara'],
+      e: 'Álvaro, Mónica, Ángeles, Íñigo y Bárbara son nombres propios esdrújulos y llevan tilde siempre.'
     },
 
     // --- DIPTONGOS E HIATOS ---
@@ -270,10 +497,10 @@ window.ASIGNATURAS_MODULOS.lengua = {
       block: 'acentuacion',
       subtopic: 'diptongos_hiatos',
       topic: 'Diptongos e hiatos',
-      q: '¿Por qué lleva tilde la palabra "país"?',
-      ok: 'Porque hay un hiato formado por vocal abierta + cerrada tónica',
-      bad: ['Porque es aguda acabada en -s', 'Porque es esdrújula', 'Porque tiene un diptongo'],
-      e: 'Pa-ís separa las dos vocales en sílabas distintas (hiato) y la í tónica lleva tilde.'
+      q: '¿Por qué lleva tilde la palabra "pais" (país)?',
+      ok: 'Porque hay un hiato formado por vocal abierta + vocal cerrada tonica',
+      bad: ['Porque es aguda acabada en -s', 'Porque es esdrujula', 'Porque tiene un diptongo'],
+      e: 'Pa-is (pa-ís) separa las dos vocales en silabas distintas (hiato) y la i tonica lleva tilde.'
     },
     {
       block: 'acentuacion',
@@ -281,17 +508,17 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Diptongos e hiatos',
       q: '¿Cuál de estas palabras contiene un DIPTONGO (dos vocales en la misma sílaba)?',
       ok: 'ciudad',
-      bad: ['poeta', 'teatro', 'alegría'],
-      e: 'Ciu-dad une dos vocales cerradas (i + u) en una sola sílaba.'
+      bad: ['poeta', 'teatro', 'alegria'],
+      e: 'Ciu-dad une dos vocales cerradas (i + u) en una sola silaba.'
     },
     {
       block: 'acentuacion',
       subtopic: 'diptongos_hiatos',
       topic: 'Diptongos e hiatos',
       q: '¿Cuál de estas palabras contiene un HIATO (vocales en sílabas separadas)?',
-      ok: 'baúl',
+      ok: 'baul',
       bad: ['puerta', 'peine', 'huevo'],
-      e: 'Ba-úl tiene vocal abierta (a) y vocal cerrada tónica (ú), por lo que se separan.'
+      e: 'Ba-ul (ba-úl) tiene vocal abierta (a) y vocal cerrada tonica (u), por lo que se separan.'
     },
 
     // --- ORTOGRAFÍA (block: ortografia) ---
@@ -329,7 +556,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       q: 'Elige la opción correcta: "Ayer mi hermano ___ que ir al dentista."',
       ok: 'tuvo',
       bad: ['tubo', 'tuvoo', 'tubbo'],
-      e: '"Tuvo" (con v) es del verbo tener; "tubo" (con b) es una pieza cilíndrica hueca.'
+      e: '"Tuvo" (con v) es del verbo tener; "tubo" (con b) es una pieza cilindrica hueca.'
     },
     {
       block: 'ortografia',
@@ -350,7 +577,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       e: 'Tras el encabezado o saludo de una carta se escriben dos puntos (:).'
     },
 
-    // --- LOS DEMOSTRATIVOS (pág. 48: cercanía, distancia media, lejanía; singular/plural) ---
+    // --- LOS DEMOSTRATIVOS ---
     {
       block: 'gramatica',
       subtopic: 'demostrativos',
@@ -358,7 +585,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       q: '¿Cuáles son los demostrativos de CERCANÍA en singular y plural?',
       ok: 'Singular: este, esta · Plural: estos, estas',
       bad: ['Singular: ese, esa · Plural: esos, esas', 'Singular: aquel, aquella · Plural: aquellos, aquellas', 'Singular: este, ese · Plural: estos, esos'],
-      e: 'Cercanía: este (masc. sing.), esta (fem. sing.), estos (masc. pl.), estas (fem. pl.).'
+      e: 'Cercania: este (masc. sing.), esta (fem. sing.), estos (masc. pl.), estas (fem. pl.).'
     },
     {
       block: 'gramatica',
@@ -376,99 +603,144 @@ window.ASIGNATURAS_MODULOS.lengua = {
       q: '¿Cuáles son los demostrativos de LEJANÍA en singular y plural?',
       ok: 'Singular: aquel, aquella · Plural: aquellos, aquellas',
       bad: ['Singular: este, esta · Plural: estos, estas', 'Singular: ese, esa · Plural: esos, esas', 'Singular: aquel, ese · Plural: aquellos, esos'],
-      e: 'Lejanía: aquel (masc. sing.), aquella (fem. sing.), aquellos (masc. pl.), aquellas (fem. pl.).'
+      e: 'Lejania: aquel (masc. sing.), aquella (fem. sing.), aquellos (masc. pl.), aquellas (fem. pl.).'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: 'Analiza el demostrativo en el examen "este libro":',
+      ok: 'Determinante demostrativo, masculino, singular, cercania',
+      bad: ['Determinante demostrativo, femenino, plural, lejania', 'Determinante demostrativo, masculino, singular, distancia media', 'Determinante posesivo, masculino, singular'],
+      e: '"Este" acompana a "libro" (masculino, singular) e indica cercania.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: 'Analiza el demostrativo en el examen "aquellas montañas":',
+      ok: 'Determinante demostrativo, femenino, plural, lejania',
+      bad: ['Determinante demostrativo, masculino, plural, cercania', 'Determinante demostrativo, femenino, singular, distancia media', 'Determinante demostrativo, femenino, plural, cercania'],
+      e: '"Aquellas" concuerda con "montañas" (femenino, plural) e indica lejania.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: 'Analiza el demostrativo en el examen "ese balon":',
+      ok: 'Determinante demostrativo, masculino, singular, distancia media',
+      bad: ['Determinante demostrativo, masculino, singular, cercania', 'Determinante demostrativo, femenino, singular, lejania', 'Determinante demostrativo, masculino, plural, distancia media'],
+      e: '"Ese" acompana a "balon" (masculino, singular) e indica distancia media.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: 'Analiza el demostrativo en el examen "estas zapatillas":',
+      ok: 'Determinante demostrativo, femenino, plural, cercania',
+      bad: ['Determinante demostrativo, femenino, plural, lejania', 'Determinante demostrativo, masculino, plural, cercania', 'Determinante demostrativo, femenino, singular, distancia media'],
+      e: '"Estas" concuerda con "zapatillas" (femenino, plural) e indica cercania.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'demostrativos',
+      topic: 'Los demostrativos',
+      q: '¿Qué oración cumple la condición del examen (demostrativo de lejania + palabra esdrujula)?',
+      ok: 'Aquel arbol tiene hojas verdes el sabado por la mañana.',
+      bad: ['Este libro esta sobre la mesa.', 'Esas zapatillas son nuevas.', 'Mi hermano juega en el parque.'],
+      e: '"Aquel" es demostrativo de lejania y "sabado" (sábado) es una palabra esdrujula.'
     },
     {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
       q: 'En "Este gato negro es Eclipse, esa gata blanca es Luna y aquel gatito es Trasto", ¿qué distancia indica cada demostrativo?',
-      ok: 'este = cercanía, esa = distancia media, aquel = lejanía',
-      bad: ['este = lejanía, esa = cercanía, aquel = distancia media', 'este = distancia media, esa = lejanía, aquel = cercanía', 'todos indican cercanía'],
-      e: '"Este" señala cercanía, "esa" distancia media y "aquel" lejanía.'
+      ok: 'este = cercania, esa = distancia media, aquel = lejania',
+      bad: ['este = lejania, esa = cercania, aquel = distancia media', 'este = distancia media, esa = lejania, aquel = cercania', 'todos indican cercania'],
+      e: '"Este" senala cercania, "esa" distancia media y "aquel" lejania.'
     },
     {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
-      q: 'Analiza el demostrativo en el sintagma "aquellas cigüeñas":',
-      ok: 'Demostrativo, femenino, plural, expresa lejanía',
-      bad: ['Demostrativo, masculino, plural, expresa cercanía', 'Demostrativo, femenino, singular, expresa distancia media', 'Demostrativo, masculino, singular, expresa lejanía'],
-      e: '"Aquellas" concuerda con "cigüeñas" (femenino, plural) e indica lejanía.'
+      q: 'Analiza el demostrativo en el sintagma "aquellas cigueñas":',
+      ok: 'Demostrativo, femenino, plural, expresa lejania',
+      bad: ['Demostrativo, masculino, plural, expresa cercania', 'Demostrativo, femenino, singular, expresa distancia media', 'Demostrativo, masculino, singular, expresa lejania'],
+      e: '"Aquellas" concuerda con "cigueñas" (femenino, plural) e indica lejania.'
     },
     {
       block: 'gramatica',
       subtopic: 'demostrativos',
       topic: 'Los demostrativos',
-      q: 'En "estos guantes", "aquel regalo" y "ese monopatín", ¿qué demostrativo expresa distancia media?',
+      q: 'En "estos guantes", "aquel regalo" y "ese monopatin", ¿qué demostrativo expresa distancia media?',
       ok: 'ese (masculino, singular, distancia media)',
       bad: ['estos (masculino, plural, distancia media)', 'aquel (masculino, singular, distancia media)', 'ninguno expresa distancia media'],
-      e: '"Ese" indica distancia media; "estos" indica cercanía y "aquel" indica lejanía.'
-    },
-    {
-      block: 'gramatica',
-      subtopic: 'demostrativos',
-      topic: 'Los demostrativos',
-      q: 'En la oración "Aquellos perros ladran mucho", ¿qué clase de palabra es "Aquellos"?',
-      ok: 'Determinante demostrativo',
-      bad: ['Determinante posesivo', 'Adverbio', 'Preposición'],
-      e: '"Aquellos" va delante del sustantivo "perros", concuerda con él e indica lejanía.'
-    },
-    {
-      block: 'gramatica',
-      subtopic: 'demostrativos',
-      topic: 'Los demostrativos',
-      q: 'En el sintagma "esta bicicleta", ¿qué expresa el demostrativo "esta"?',
-      ok: 'Cercanía, femenino, singular',
-      bad: ['Lejanía, femenino, singular', 'Distancia media, masculino, plural', 'Cercanía, masculino, singular'],
-      e: '"Esta" acompaña a "bicicleta" (femenino singular) e indica cercanía.'
-    },
-    {
-      block: 'gramatica',
-      subtopic: 'demostrativos',
-      topic: 'Los demostrativos',
-      q: 'En el sintagma "esas camisetas", ¿qué expresa el demostrativo "esas"?',
-      ok: 'Distancia media, femenino, plural',
-      bad: ['Cercanía, femenino, plural', 'Lejanía, masculino, plural', 'Distancia media, masculino, singular'],
-      e: '"Esas" acompaña a "camisetas" (femenino plural) e indica distancia media.'
+      e: '"Ese" indica distancia media; "estos" indica cercania y "aquel" indica lejania.'
     },
 
-    // --- LOS POSESIVOS (pág. 64: formas singular/plural, con sustantivos y vs pronombres) ---
+    // --- LOS POSESIVOS ---
     {
       block: 'gramatica',
       subtopic: 'posesivos',
       topic: 'Los posesivos',
       q: '¿Cuáles son las formas femeninas singulares de los posesivos en la ficha?',
-      ok: 'mi, tu, su, nuestra, vuestra, mía, tuya, suya',
-      bad: ['mis, tus, sus, nuestras, vuestras, mías, tuyas, suyas', 'mi, tu, su, nuestro, vuestro, mío, tuyo, suyo', 'este, esta, ese, esa, aquel, aquella'],
-      e: 'En femenino singular aparecen mi, tu, su, nuestra, vuestra, mía, tuya y suya.'
+      ok: 'mi, tu, su, nuestra, vuestra, mia, tuya, suya',
+      bad: ['mis, tus, sus, nuestras, vuestras, mias, tuyas, suyas', 'mi, tu, su, nuestro, vuestro, mio, tuyo, suyo', 'este, esta, ese, esa, aquel, aquella'],
+      e: 'En femenino singular aparecen mi, tu, su, nuestra, vuestra, mia, tuya y suya.'
     },
     {
       block: 'gramatica',
       subtopic: 'posesivos',
       topic: 'Los posesivos',
-      q: 'En "Dejad vuestras bicicletas en mi jardín", ¿cuáles son los posesivos?',
+      q: 'Completa las oraciones del examen: "Ayer vimos a Carlos y a Jimena con ___ mochilas / En ___ casa tenemos un perro."',
+      ok: 'sus y nuestra',
+      bad: ['nuestros y tu', 'tu y sus', 'misa y vuestro'],
+      e: 'Con "mochilas" (de ellos/ellas) corresponde "sus"; con "casa" (de nosotros) corresponde "nuestra".'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      q: 'Completa las oraciones del examen: "¿Has traido ___ estuche? / Marta perdio ___ chaqueta azul."',
+      ok: 'tu y su',
+      bad: ['nuestros y mi', 'vuestras y tu', 'sus y nuestros'],
+      e: 'Con "estuche" (de ti) corresponde "tu"; con "chaqueta" (de ella) corresponde "su".'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      q: 'En el examen ("Tu hermano juega en el equipo" / "Tu juegas en el equipo"), ¿cuál contiene un determinante posesivo?',
+      ok: '"Tu hermano juega en el equipo" (posesivo: tu)',
+      bad: ['"Tu juegas en el equipo" (posesivo: tu)', 'Ninguna de las dos tiene posesivo', 'Las dos tienen determinante posesivo'],
+      e: 'En "Tu hermano", "tu" es determinante posesivo porque acompana al sustantivo "hermano"; en "Tu juegas", "tu" es pronombre personal.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      q: 'En el examen ("Me gusta mi bicicleta nueva" / "A mi me gusta la bicicleta nueva"), ¿cuál contiene un determinante posesivo?',
+      ok: '"Me gusta mi bicicleta nueva" (posesivo: mi)',
+      bad: ['"A mi me gusta la bicicleta nueva" (posesivo: mi)', 'Ninguna de las dos tiene posesivo', 'Las dos tienen determinante posesivo'],
+      e: 'En "mi bicicleta", "mi" es determinante posesivo delante de "bicicleta"; en "A mi", "mi" es pronombre personal.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      q: '¿Qué oración cumple la condición del examen (determinante posesivo plural + palabra aguda con tilde)?',
+      ok: 'Nuestros amigos llegaron en camion puntual.',
+      bad: ['Mi hermano juega en el parque.', 'Aquel arbol tiene hojas verdes.', 'Estas zapatillas son azules.'],
+      e: '"Nuestros" es determinante posesivo plural y "camion" (camión) es palabra aguda con tilde.'
+    },
+    {
+      block: 'gramatica',
+      subtopic: 'posesivos',
+      topic: 'Los posesivos',
+      q: 'En "Dejad vuestras bicicletas en mi jardin", ¿cuáles son los posesivos?',
       ok: 'vuestras y mi',
-      bad: ['dejad y jardín', 'bicicletas y en', 'vuestras y jardín'],
-      e: '"Vuestras" y "mi" expresan pertenencia y acompañan a los sustantivos "bicicletas" y "jardín".'
-    },
-    {
-      block: 'gramatica',
-      subtopic: 'posesivos',
-      topic: 'Los posesivos',
-      q: '¿En qué oración aparece un POSESIVO y no un pronombre personal?',
-      ok: 'Tu perro es muy cariñoso.',
-      bad: ['Tú tienes un perro cariñoso.', 'Me han llamado a mí.', 'Él salió temprano.'],
-      e: 'En "Tu perro", "tu" es un determinante posesivo; en "Tú tienes", "tú" es un pronombre personal.'
-    },
-    {
-      block: 'gramatica',
-      subtopic: 'posesivos',
-      topic: 'Los posesivos',
-      q: 'En el texto "Visita escolar" ("En mi clase esperamos con ilusión nuestra próxima salida cultural..."), ¿qué análisis corresponde a "mi"?',
-      ok: 'Posesivo, femenino, singular',
-      bad: ['Posesivo, masculino, plural', 'Demostrativo, femenino, singular', 'Pronombre personal, singular'],
-      e: '"Mi" acompaña al sustantivo femenino singular "clase" (como muestra el ejemplo de la ficha).'
+      bad: ['dejad y jardin', 'bicicletas y en', 'vuestras y jardin'],
+      e: '"Vuestras" y "mi" expresan pertenencia y acompanan a los sustantivos "bicicletas" y "jardin".'
     },
 
     // --- VERBOS, PRONOMBRES, ADVERBIOS, PREPOSICIONES Y SINTAXIS ---
@@ -478,17 +750,17 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Verbos, pronombres y sintaxis',
       q: 'En "Nosotros llegaremos mañana", ¿qué clase de palabra es "Nosotros"?',
       ok: 'Pronombre personal',
-      bad: ['Sustantivo común', 'Adjetivo', 'Preposición'],
+      bad: ['Sustantivo comun', 'Adjetivo', 'Preposicion'],
       e: '"Nosotros" sustituye al nombre de las personas que hablan: es un pronombre personal.'
     },
     {
       block: 'gramatica',
       subtopic: 'verbos_sintaxis',
       topic: 'Verbos, pronombres y sintaxis',
-      q: '¿En qué tiempo verbal está la forma "estudiábamos"?',
-      ok: 'Pasado (pretérito imperfecto)',
+      q: '¿En qué tiempo verbal está la forma "estudiabamos"?',
+      ok: 'Pasado (preterito imperfecto)',
       bad: ['Presente', 'Futuro', 'Infinitivo'],
-      e: '"Estudiábamos" expresa una acción ocurrida en el pasado.'
+      e: '"Estudiabamos" expresa una accion ocurrida en el pasado.'
     },
     {
       block: 'gramatica',
@@ -496,8 +768,8 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Verbos, pronombres y sintaxis',
       q: '¿Cuál de estas palabras es un ADVERBIO de tiempo?',
       ok: 'ayer',
-      bad: ['rápido', 'mesa', 'desde'],
-      e: '"Ayer" indica cuándo ocurre la acción y es invariable: adverbio de tiempo.'
+      bad: ['rapido', 'mesa', 'desde'],
+      e: '"Ayer" indica cuando ocurre la accion y es invariable: adverbio de tiempo.'
     },
     {
       block: 'gramatica',
@@ -505,8 +777,8 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Verbos, pronombres y sintaxis',
       q: '¿Cuál de estas palabras es una PREPOSICIÓN?',
       ok: 'hacia',
-      bad: ['allí', 'alegre', 'cantar'],
-      e: '"Hacia" es una preposición (a, ante, bajo, con, de, desde, en, hacia, para, por...).'
+      bad: ['alli', 'alegre', 'cantar'],
+      e: '"Hacia" es una preposicion (a, ante, bajo, con, de, desde, en, hacia, para, por...).'
     },
     {
       block: 'gramatica',
@@ -515,7 +787,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
       q: 'En "Mis abuelos viven en Alicante", ¿cuál es el SUJETO de la oración?',
       ok: 'Mis abuelos',
       bad: ['viven en Alicante', 'en Alicante', 'viven'],
-      e: '¿Quiénes viven en Alicante? Mis abuelos (sujeto).'
+      e: '¿Quienes viven en Alicante? Mis abuelos (sujeto).'
     },
 
     // --- VOCABULARIO, LITERATURA Y MORFOLOGÍA (block: vocabulario) ---
@@ -526,15 +798,15 @@ window.ASIGNATURAS_MODULOS.lengua = {
       q: '¿Qué prefijo debemos añadir a "hacer" para indicar que se vuelve a hacer?',
       ok: 're- (rehacer)',
       bad: ['des- (deshacer)', 'in- (inhacer)', 'sub- (subhacer)'],
-      e: 'El prefijo re- indica repetición: rehacer = volver a hacer.'
+      e: 'El prefijo re- indica repeticion: rehacer = volver a hacer.'
     },
     {
       block: 'vocabulario',
       subtopic: 'vocabulario',
       topic: 'Vocabulario y Literatura',
-      q: '¿Cuál es la palabra PRIMITIVA de la familia: "panadero, panadería, empanada, panecillo"?',
+      q: '¿Cuál es la palabra PRIMITIVA de la familia: "panadero, panaderia, empanada, panecillo"?',
       ok: 'pan',
-      bad: ['panadero', 'panadería', 'empanada'],
+      bad: ['panadero', 'panaderia', 'empanada'],
       e: 'Todas derivan de la palabra primitiva "pan".'
     },
     {
@@ -543,26 +815,26 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Vocabulario y Literatura',
       q: '¿Qué significa que "ola" y "hola" son palabras homófonas?',
       ok: 'Que se pronuncian igual pero se escriben distinto y tienen distinto significado',
-      bad: ['Que significan exactamente lo mismo', 'Que son antónimos', 'Que son palabras esdrújulas'],
-      e: 'Homófonas = igual sonido (homo- igual, -fono sonido), distinta escritura y significado.'
+      bad: ['Que significan exactamente lo mismo', 'Que son antonimos', 'Que son palabras esdrujulas'],
+      e: 'Homofonas = igual sonido (homo- igual, -fono sonido), distinta escritura y significado.'
     },
     {
       block: 'vocabulario',
       subtopic: 'vocabulario',
       topic: 'Vocabulario y Literatura',
       q: '¿Qué recurso literario aparece en: "Sus dientes eran como perlas blancas"?',
-      ok: 'Comparación (o símil)',
-      bad: ['Personificación', 'Onomatopeya', 'Trabalenguas'],
+      ok: 'Comparacion (o simil)',
+      bad: ['Personificacion', 'Onomatopeya', 'Trabalenguas'],
       e: 'Compara los dientes con perlas utilizando el nexo "como".'
     },
     {
       block: 'vocabulario',
       subtopic: 'vocabulario',
       topic: 'Vocabulario y Literatura',
-      q: '¿Qué recurso literario aparece en: "Los árboles bailaban alegres con la brisa"?',
-      ok: 'Personificación',
-      bad: ['Comparación', 'Adivinanza', 'Refrán'],
-      e: 'Atribuye una acción humana (bailar alegres) a los árboles.'
+      q: '¿Qué recurso literario aparece en: "Los arboles bailaban alegres con la brisa"?',
+      ok: 'Personificacion',
+      bad: ['Comparacion', 'Adivinanza', 'Refran'],
+      e: 'Atribuye una accion humana (bailar alegres) a los arboles.'
     },
     {
       block: 'vocabulario',
@@ -578,9 +850,9 @@ window.ASIGNATURAS_MODULOS.lengua = {
       subtopic: 'vocabulario',
       topic: 'Morfología y Sílabas',
       q: '¿Cuál es el superlativo de "fuerte"?',
-      ok: 'fortísimo / muy fuerte',
-      bad: ['más fuerte que', 'menos fuerte', 'fuertito'],
-      e: 'El grado superlativo expresa la cualidad en su grado máximo (fortísimo).'
+      ok: 'fortisimo / muy fuerte',
+      bad: ['mas fuerte que', 'menos fuerte', 'fuertito'],
+      e: 'El grado superlativo expresa la cualidad en su grado maximo (fortisimo).'
     },
     {
       block: 'vocabulario',
@@ -588,19 +860,37 @@ window.ASIGNATURAS_MODULOS.lengua = {
       topic: 'Morfología y Sílabas',
       q: '¿Cuál de estas palabras es un sustantivo COLECTIVO (en singular nombra un conjunto)?',
       ok: 'rebaño',
-      bad: ['ovejas', 'perro', 'árboles'],
-      e: '"Rebaño" está en singular pero designa un conjunto de ovejas.'
+      bad: ['ovejas', 'perro', 'arboles'],
+      e: '"Rebaño" esta en singular pero designa un conjunto de ovejas.'
     },
     {
       block: 'vocabulario',
       subtopic: 'vocabulario',
       topic: 'Morfología y Sílabas',
       q: '¿Qué palabra está bien dividida en sílabas?',
-      ok: 'mur-cié-la-go',
-      bad: ['mur-ci-é-la-go', 'murc-ié-la-go', 'mur-cié-lag-o'],
-      e: 'Cié forma un diptongo (vocal cerrada + abierta tónica), así que no se separa.'
+      ok: 'mur-cie-la-go',
+      bad: ['mur-ci-e-la-go', 'murc-ie-la-go', 'mur-cie-lag-o'],
+      e: 'Cie forma un diptongo (vocal cerrada + abierta tonica), asi que no se separa.'
     }
   ],
+
+  _lastFilterKey: '',
+  _seenByFilter: {},
+
+  _normalizeFilterKey: function (filterInput) {
+    if (!filterInput) return '__all__';
+    if (typeof filterInput === 'string') {
+      const s = filterInput.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return s || '__all__';
+    }
+    if (typeof filterInput === 'object') {
+      const parts = [filterInput.subtopic, filterInput.topicId, filterInput.block, filterInput.topic]
+        .filter(Boolean)
+        .map(v => String(v).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+      return parts.join('|') || '__all__';
+    }
+    return '__all__';
+  },
 
   _resolvePool: function (filterInput) {
     const bank = this._questionBank;
@@ -666,14 +956,81 @@ window.ASIGNATURAS_MODULOS.lengua = {
     return matched.length > 0 ? matched : bank;
   },
 
+  startTopicPractice: function (filterInput) {
+    const key = this._normalizeFilterKey(filterInput);
+    this._lastFilterKey = key;
+    this._seenByFilter[key] = new Set();
+    return this.generateQuestion(filterInput);
+  },
+
   getQuestionsByTopic: function (filterInput) {
     return this._resolvePool(filterInput).slice();
+  },
+
+  checkFillAnswer: function (question, userWord, userType) {
+    const norm = v => String(v || '')
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    const wOk = Array.isArray(question.acceptWords) && question.acceptWords.length > 0
+      ? question.acceptWords.map(norm).includes(norm(userWord))
+      : true;
+    const tOk = Array.isArray(question.acceptTypes) && question.acceptTypes.length > 0
+      ? question.acceptTypes.map(norm).includes(norm(userType))
+      : true;
+
+    return {
+      correct: wOk && tOk,
+      wordCorrect: wOk,
+      typeCorrect: tOk,
+      expected: question.ok,
+      explanation: question.explanation
+    };
   },
 
   generateQuestion: function (filterInput) {
     const { pick, shuffle } = window.APP_UTILS;
     const pool = this._resolvePool(filterInput);
-    const it = pick(pool);
+    const key = this._normalizeFilterKey(filterInput);
+
+    if (key !== this._lastFilterKey) {
+      this._lastFilterKey = key;
+      this._seenByFilter[key] = new Set();
+    }
+
+    const seen = this._seenByFilter[key];
+    let candidates = pool.filter((_, idx) => !seen.has(idx));
+    if (candidates.length === 0) {
+      seen.clear();
+      candidates = pool;
+    }
+
+    const it = pick(candidates);
+    const poolIdx = pool.indexOf(it);
+    if (poolIdx !== -1) {
+      seen.add(poolIdx);
+    }
+
+    if (it.type === 'fill') {
+      return {
+        subject: 'lengua',
+        block: it.block,
+        subtopic: it.subtopic,
+        type: 'fill',
+        topic: it.topic,
+        prompt: it.prompt,
+        placeholderWord: it.placeholderWord || 'Escribe la palabra',
+        placeholderType: it.placeholderType || 'aguda, llana o esdrújula',
+        acceptWords: it.acceptWords || [],
+        acceptTypes: it.acceptTypes || [],
+        q: it.q,
+        answer: it.ok,
+        explanation: it.e
+      };
+    }
+
     const opts = shuffle([it.ok, it.bad[0], it.bad[1], it.bad[2]]);
     return {
       subject: 'lengua',

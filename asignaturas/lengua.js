@@ -12,6 +12,7 @@
      tema/bloque y evita repetir hasta agotar el bloque de forma estricta
      (sin reciclar preguntas ya vistas hasta terminar todas las del pool
      activo y con barajado Fisher-Yates para evitar repeticiones seguidas).
+   - Ningún enunciado (q) contiene pistas ni respuestas entre corchetes.
    ========================================================================= */
 window.ASIGNATURAS_MODULOS.lengua = {
   id: 'lengua',
@@ -116,7 +117,7 @@ window.ASIGNATURAS_MODULOS.lengua = {
   ],
 
   _questionBank: [
-    // ================= AGUDAS (18 preguntas) =================
+    // ================= AGUDAS (20 preguntas) =================
     {
       block: 'acentuacion',
       subtopic: 'agudas',
